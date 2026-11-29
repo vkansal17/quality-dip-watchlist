@@ -744,12 +744,12 @@
   "sell_val": 0
  },
  "BLDR": {
-  "asof": "2026-11-22",
+  "asof": "2026-11-29",
   "buyers": 1,
   "buy_val": 4386500,
   "last_buy": "2026-03-13",
   "sellers": 1,
-  "sell_val": 390850
+  "sell_val": 591120
  },
  "ADEA": {
   "asof": "2026-11-24",
