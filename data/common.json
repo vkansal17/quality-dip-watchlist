@@ -1,11 +1,11 @@
 {
  "meta": {
-  "asof": "2026-11-27",
-  "generated": "2026-11-30 13:04",
-  "universe_n": 1645,
-  "screened": 1635,
-  "candidates": 591,
-  "spy_mom20": -5.33430108255375,
+  "asof": "2026-11-30",
+  "generated": "2026-12-01 13:14",
+  "universe_n": 1650,
+  "screened": 1642,
+  "candidates": 626,
+  "spy_mom20": -3.0169889214063716,
   "keep_extra": [
    "HCI",
    "UFCS",
@@ -17,8 +17,8 @@
    "PIPR",
    "INCY",
    "RNR",
-   "FOXA",
    "NEM",
+   "FOXA",
    "MCY",
    "PTCT",
    "WFRD",
@@ -26,37 +26,37 @@
    "FAF",
    "PRDO",
    "YOU",
-   "LPG",
-   "CARG",
    "RGA",
-   "SIG",
+   "CARG",
+   "LPG",
    "CRUS",
-   "PRI",
-   "WT",
+   "SIG",
    "PGR",
+   "PRI",
    "KNSL",
+   "DECK",
    "ANIP",
+   "MUSA",
    "VRRM",
    "RRC",
-   "DECK",
-   "MUSA",
+   "WT",
    "MD",
    "TRV",
-   "THG",
    "TILE",
+   "THG",
    "TRN",
-   "VCYT",
    "USLM",
    "RDDT",
    "PLMR",
+   "VCYT",
    "INVA",
    "INTU",
-   "PJT",
    "SEZL",
+   "PJT",
    "THC",
    "HLNE",
-   "NTCT",
-   "FHI",
+   "ALL",
+   "SPSC",
    "EXE",
    "APA",
    "RGA",
@@ -173,16 +173,6 @@
   },
   {
    "rank": 2,
-   "ticker": "AMZN",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "Vetted Buys",
-    "Most Discussed"
-   ]
-  },
-  {
-   "rank": 3,
    "ticker": "APA",
    "count": 3,
    "tabs": [
@@ -192,7 +182,7 @@
    ]
   },
   {
-   "rank": 4,
+   "rank": 3,
    "ticker": "AXP",
    "count": 3,
    "tabs": [
@@ -202,7 +192,7 @@
    ]
   },
   {
-   "rank": 5,
+   "rank": 4,
    "ticker": "BAC",
    "count": 3,
    "tabs": [
@@ -212,13 +202,23 @@
    ]
   },
   {
-   "rank": 6,
+   "rank": 5,
    "ticker": "BKNG",
    "count": 3,
    "tabs": [
     "Quality Dips",
     "The Bench",
     "Fallen & Cheap"
+   ]
+  },
+  {
+   "rank": 6,
+   "ticker": "CSCO",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "Vetted Buys",
+    "Theme Buys"
    ]
   },
   {
@@ -283,16 +283,6 @@
   },
   {
    "rank": 13,
-   "ticker": "SCHW",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "Vetted Buys",
-    "Theme Buys"
-   ]
-  },
-  {
-   "rank": 14,
    "ticker": "SFM",
    "count": 3,
    "tabs": [
