@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CVS — CVS Health · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab active" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../index.html">← Back to Quality Dips</a></p>
+<h1>CVS — CVS Health</h1>
+<div class="sub">
+· Rank #43 on today's list</div>
+<div><span class="price">$84.20</span>
+<span class="up" style="font-size:17px">+3.95% today</span>
+<span class="muted"> · as of 2026-12-02 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-23.9%</div><div class="l">vs 52w high ($110.60)</div></div><div class="kpi"><div class="v ">35%</div><div class="l">of 52w range (low $70.08)</div></div><div class="kpi"><div class="v ">48</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v dn">-7.9%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v dn">-5.8%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v up">+12.3%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">51.2%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">26.6</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v dn">-41%</div><div class="l">VPT trend (20d)</div></div><div class="kpi"><div class="v ">2.9%</div><div class="l">ROIC (SEC filings)</div></div><div class="kpi"><div class="v ">$1,133M</div><div class="l">Avg daily $ volume (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $110.60</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $70.08</text><polyline points="0.0,210.0 3.4,200.8 6.9,206.7 10.3,201.9 13.8,192.9 17.2,189.0 20.6,179.2 24.1,186.7 27.5,185.2 31.0,192.6 34.4,194.8 37.8,195.3 41.3,195.7 44.7,192.3 48.2,194.0 51.6,188.3 55.0,185.7 58.5,183.5 61.9,184.4 65.4,187.0 68.8,182.9 72.2,181.4 75.7,179.9 79.1,184.7 82.6,180.4 86.0,182.0 89.4,181.7 92.9,180.0 96.3,187.1 99.8,176.4 103.2,191.0 106.6,183.1 110.1,175.7 113.5,169.5 117.0,167.7 120.4,163.2 123.8,225.9 127.3,215.1 130.7,213.0 134.2,212.6 137.6,207.8 141.0,200.4 144.5,208.7 147.9,203.0 151.4,192.3 154.8,205.9 158.2,206.3 161.7,199.3 165.1,194.5 168.6,191.6 172.0,193.1 175.4,195.5 178.9,197.8 182.3,201.1 185.8,199.5 189.2,214.3 192.6,203.7 196.1,194.1 199.5,184.1 203.0,174.8 206.4,181.0 209.8,180.6 213.3,190.5 216.7,194.6 220.2,192.8 223.6,203.0 227.0,206.2 230.5,204.4 233.9,204.0 237.4,205.6 240.8,211.0 244.2,220.5 247.7,226.6 251.1,228.6 254.6,229.6 258.0,221.6 261.4,224.9 264.9,230.2 268.3,236.0 271.8,235.7 275.2,226.8 278.6,223.3 282.1,218.0 285.5,219.1 289.0,193.0 292.4,190.0 295.8,189.7 299.3,187.1 302.7,193.7 306.2,196.2 309.6,210.1 313.0,200.6 316.5,197.9 319.9,201.7 323.4,197.6 326.8,202.5 330.2,189.6 333.7,194.5 337.1,192.3 340.6,178.4 344.0,163.0 347.4,166.2 350.9,172.6 354.3,173.0 357.8,180.0 361.2,147.4 364.6,144.7 368.1,127.9 371.5,119.1 375.0,103.6 378.4,88.0 381.8,93.0 385.3,99.7 388.7,99.2 392.2,108.7 395.6,113.5 399.0,113.3 402.5,113.6 405.9,126.9 409.4,119.9 412.8,115.1 416.2,125.6 419.7,127.5 423.1,133.4 426.6,123.6 430.0,105.3 433.4,99.5 436.9,93.4 440.3,93.5 443.8,88.4 447.2,75.4 450.6,67.6 454.1,74.4 457.5,74.2 461.0,82.4 464.4,86.9 467.8,71.1 471.3,69.7 474.7,68.1 478.2,53.4 481.6,55.1 485.0,59.1 488.5,59.8 491.9,52.6 495.4,53.1 498.8,67.0 502.2,55.1 505.7,54.4 509.1,63.1 512.6,56.1 516.0,46.8 519.4,45.3 522.9,46.8 526.3,43.7 529.8,38.5 533.2,37.8 536.6,22.0 540.1,35.3 543.5,41.6 547.0,37.1 550.4,40.6 553.8,28.7 557.3,46.7 560.7,50.4 564.2,54.6 567.6,49.6 571.0,54.6 574.5,82.6 577.9,97.9 581.4,100.7 584.8,100.9 588.2,112.3 591.7,105.9 595.1,104.4 598.6,93.0 602.0,109.6 605.4,104.9 608.9,111.5 612.3,111.5 615.8,114.8 619.2,109.1 622.6,115.5 626.1,108.0 629.5,115.4 633.0,114.6 636.4,110.1 639.8,90.7 643.3,92.6 646.7,92.8 650.2,95.2 653.6,98.7 657.0,102.4 660.5,102.9 663.9,106.2 667.4,101.5 670.8,107.1 674.2,121.7 677.7,129.4 681.1,136.9 684.6,143.5 688.0,146.1 691.4,152.7 694.9,156.9 698.3,135.4 701.8,142.2 705.2,146.1 708.6,153.6 712.1,156.1 715.5,149.5 719.0,146.6 722.4,149.7 725.8,141.6 729.3,142.4 732.7,151.1 736.2,142.7 739.6,143.7 743.0,128.7 746.5,117.2 749.9,118.3 753.4,116.6 756.8,105.7 760.2,112.6 763.7,107.1 767.1,112.5 770.6,117.4 774.0,124.8 777.4,131.1 780.9,129.1 784.3,129.5 787.8,138.7 791.2,123.3 794.6,183.8 798.1,176.6 801.5,163.3 805.0,155.9 808.4,136.0 811.8,133.3 815.3,131.9 818.7,134.2 822.2,138.2 825.6,152.9 829.0,176.5 832.5,183.4 835.9,179.2 839.4,185.5 842.8,180.0 846.2,178.0 849.7,169.8 853.1,170.1 856.6,178.3 860.0,161.4" fill="none" stroke="#34d399" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>Why it's on this list</h2><p>Down 24% from its 52-week high of $110.60, trading at 35% of its 52-week range. 20-day momentum is -7.9% — easing, inside the screen's not-in-freefall limit. RSI 48 says washed out rather than euphoric, and $1,133M of average daily dollar volume makes it a large, liquid name — the dip is in the price, screened against evidence the business itself is broken.</p></section>
+<section><h2>Research depth</h2><p class='muted'>This name entered via the quantitative screen and carries aggregator consensus data. The ★ names on the list carry full hand-researched briefs (dip cause, business pulse, buzz, risks).</p></section>
+<section><h2>🏦 Professional lens</h2><p>Graded in the professional pool but outside its Top 50</p><p><span class="fgrade chip r" title="Profitability">Prof D-</span> <span class="fgrade chip b" title="Revisions">Revi B</span> <span class="fgrade chip h" title="Value">Valu C+</span> <span class="fgrade chip r" title="Safety">Safe D+</span> <span class="fgrade chip r" title="Growth">Grow D+</span></p><p>Piotroski F-score <b>6/9</b> · FCF yield <b>7.3%</b> · net debt/EBITDA <b>-1.2×</b> · avg EPS surprise (last 3) <b>+27.8%</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Quality: Piotroski F-score slips below 4 (now 6/9).</li><li>Profitability: gross margin compresses for two straight fiscal years.</li><li>Price structure: a weekly close below the 52-week low of $70.08 — structure break, not noise.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>🔬 Research verdict</h2><p><span class='chip h' style='font-size:15px'>HOLD</span> <span class='muted'>deep-researched 2026-10-25 · Dip Top 50 #46</span></p><p>CVS's Aetna recovery is real: Q2 2026 adjusted EPS of $2.58 crushed the $1.87 consensus, the medical benefit ratio improved to 87.4% from 89.9%, and management raised FY26 adjusted EPS guidance to $7.90–8.10 (from $7.30–7.50) with revenue of at least $414B and operating cash flow of at least $11.5B. At $93.47 (~12x the raised EPS guide, −15.5% vs the 52-week high) valuation is undemanding. What holds it at HOLD is the 2027 overhang stack: Caremark 340B pressure and below-normal client retention, plus an Aetna Medicare Advantage Star Ratings drop (69% of members in 4+ star plans for 2027 vs 81% for 2026) that TD Cowen estimates as a ~$720M unmitigated 2028 headwind.</p><div class='tablewrap'><table><thead><tr><th>Rubric leg</th><th>Finding</th><th>Evidence</th></tr></thead><tbody><tr><td style='text-transform:capitalize'>catalyst</td><td><span class='chip sb'>pass</span></td><td>Q3 2026 earnings on Nov 4, 2026, and management's preliminary 2027 framing of adjusted EPS of at least $8.44 give dated checkpoints inside two quarters</td></tr><tr><td style='text-transform:capitalize'>quality</td><td><span class='chip sb'>pass</span></td><td>Q2 2026 adj. EPS $2.58 vs $1.87 consensus, revenue $106.1B (+7.3%), MBR improved to 87.4% from 89.9%, FY26 EPS guidance raised twice in 2026 to $7.90–8.10 (Zacks/Simply Wall St)</td></tr><tr><td style='text-transform:capitalize'>risk</td><td><span class='chip h'>mixed</span></td><td>~3.5x leverage and flagged 2027 headwinds: Caremark 340B pressure, retention below historical levels, and the MA Star Ratings drop implying a ~$720M unmitigated 2028 headwind (TD Cowen); ~$500M of Q2 upside also came from prior-year reserve development</td></tr><tr><td style='text-transform:capitalize'>sector</td><td><span class='chip h'>mixed</span></td><td>Map area #7 (financials/insurers) is Mixed/High; managed-care evidence is improving (UNH and Cigna also raised 2026 outlooks after Q2) but the sector is still normalizing from the 2024–25 medical-cost shock</td></tr><tr><td style='text-transform:capitalize'>valuation</td><td><span class='chip sb'>pass</span></td><td>$93.47 is −15.5% vs the $110.68 high and ~11.7x the $8.00 midpoint of raised FY26 adj. EPS guidance, with a ~3% dividend yield; consensus target ~$107–115 is crowd context only (Finnhub/MarketBeat)</td></tr></tbody></table></div><p style='margin-top:10px'><b>Key risks:</b></p><ul><li>Second-half medical costs re-accelerate — full-year MBR guidance of ~89.75% already assumes H2 worsens from Q2's 87.4%</li><li>Caremark client losses and 340B pressure make 2027 earnings decline despite the 'at least $8.44' framing</li><li>PBM regulation or drug-pricing reform compresses Health Services economics</li></ul><p><b>What would change this verdict:</b> A Nov 4 print holding the guide with credible mitigation of the Stars/340B headwinds would lift risk to pass and clear BUY; an MBR blowout or guidance cut would argue SELL.</p><p style='margin-top:10px'><b>Evidence — sources behind this card:</b></p><ul class='srcs'><li><a href='https://WWW.ZACKS.COM/stock/news/2969956/cvs-q2-earnings-call-pairs-aetna-recovery-with-2027-pbm-risks' target='_blank' rel='noopener'>CVS Q2 Earnings Call Pairs Aetna Recovery With 2027 PBM Risks — Zacks</a> <span class='dom'>WWW.ZACKS.COM</span></li><li><a href='https://simplywall.st/community/narratives/us/healthcare/nyse-cvs/cvs-health/vfd5227r-aetnas-margin-recovery-is-real-and-the-market-is-still-pricing-the-old-insurance-scare' target='_blank' rel='noopener'>Aetna's Margin Recovery Is Real — and the Market Is Still Pricing the Old Insurance Scare — Simply Wall St</a> <span class='dom'>simplywall.st</span></li><li><a href='https://tickeron.com/ticker/CVS/' target='_blank' rel='noopener'>CVS Health (CVS) Stock Analysis: Aetna Margin Recovery Fuels a Rebound Off September Lows — Tickeron</a> <span class='dom'>tickeron.com</span></li><li><a href='https://www.ad-hoc-news.de/boerse/corporate-news/cvs-health-stock-rbc-set-a-usd-113-00-target-for-cvs-health-stock/70375627' target='_blank' rel='noopener'>CVS Health stock: RBC set a USD 113.00 target for CVS Health stock</a> <span class='dom'>ad-hoc-news.de</span></li><li><a href='https://finnhub.io/?q=%22CVS%22' target='_blank' rel='noopener'>CVS Health Corp (CVS): Financial Market Data — price $93.47 at Oct 23, 2026 close</a> <span class='dom'>finnhub.io</span></li></ul><p class='muted'>A structured research verdict from public sources, not a trade instruction.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/CVS" target="_blank" rel="noopener">Yahoo Finance — CVS</a> ·
+<a href="https://stockanalysis.com/stocks/cvs/" target="_blank" rel="noopener">StockAnalysis — CVS</a> ·
+<a href="https://www.google.com/finance/quote/CVS:NASDAQ" target="_blank" rel="noopener">Google Finance — CVS</a></p>
+<p class="muted">Data: Yahoo Finance daily bars, Nasdaq earnings calendar, SEC EDGAR, aggregator
+analyst consensus (curated). Research and education only — not investment advice.</p></section>
+</main></div></body></html>
