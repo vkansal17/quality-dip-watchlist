@@ -56,7 +56,7 @@
   "sell_val": 423344
  },
  "FISV": {
-  "asof": "2026-11-21",
+  "asof": "2026-12-04",
   "buyers": 7,
   "buy_val": 2242901,
   "last_buy": "2026-08-07",
@@ -696,7 +696,7 @@
   "sell_val": 14672728
  },
  "JBSS": {
-  "asof": "2026-11-27",
+  "asof": "2026-12-04",
   "buyers": 1,
   "buy_val": 27586,
   "last_buy": "2026-11-05",
@@ -840,7 +840,7 @@
   "sell_val": 614646329
  },
  "KMT": {
-  "asof": "2026-11-27",
+  "asof": "2026-12-04",
   "buyers": 4,
   "buy_val": 677258,
   "last_buy": "2026-11-23",
@@ -848,7 +848,7 @@
   "sell_val": 5728991
  },
  "OII": {
-  "asof": "2026-11-27",
+  "asof": "2026-12-04",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -856,7 +856,7 @@
   "sell_val": 11562525
  },
  "STRA": {
-  "asof": "2026-11-27",
+  "asof": "2026-12-04",
   "buyers": 3,
   "buy_val": 269499,
   "last_buy": "2026-11-10",
@@ -984,7 +984,7 @@
   "sell_val": 496939
  },
  "CASH": {
-  "asof": "2026-11-27",
+  "asof": "2026-12-04",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -992,7 +992,7 @@
   "sell_val": 2683433
  },
  "SIG": {
-  "asof": "2026-11-20",
+  "asof": "2026-12-04",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1008,12 +1008,12 @@
   "sell_val": 899836830
  },
  "ECPG": {
-  "asof": "2026-11-21",
+  "asof": "2026-12-04",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
   "sellers": 4,
-  "sell_val": 3033120
+  "sell_val": 2906000
  },
  "LAZ": {
   "asof": "2026-11-21",
