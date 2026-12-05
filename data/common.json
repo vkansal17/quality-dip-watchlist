@@ -1,62 +1,62 @@
 {
  "meta": {
-  "asof": "2026-12-03",
-  "generated": "2026-12-04 13:04",
+  "asof": "2026-12-04",
+  "generated": "2026-12-05 13:04",
   "universe_n": 1650,
   "screened": 1637,
-  "candidates": 611,
-  "spy_mom20": -3.6032400426157962,
+  "candidates": 601,
+  "spy_mom20": -0.6712118567743897,
   "keep_extra": [
    "HCI",
    "UFCS",
    "YELP",
-   "SPNT",
    "TPR",
+   "SPNT",
    "APA",
    "MLI",
    "PIPR",
    "INCY",
    "RNR",
    "FOXA",
-   "NEM",
    "MCY",
-   "PTCT",
+   "NEM",
    "WFRD",
+   "PTCT",
    "FAF",
-   "LRN",
    "PRDO",
+   "LRN",
    "RGA",
    "YOU",
-   "CARG",
    "SIG",
-   "LPG",
+   "CARG",
    "CRUS",
+   "LPG",
    "PRI",
    "PGR",
    "KNSL",
    "DECK",
-   "VRRM",
    "RRC",
+   "VRRM",
    "WT",
    "MUSA",
-   "MD",
    "ANIP",
+   "MD",
    "TRV",
    "TILE",
    "THG",
    "TRN",
    "RDDT",
    "PLMR",
-   "INTU",
    "INVA",
+   "SEZL",
+   "INTU",
+   "PJT",
+   "BKE",
    "USLM",
    "THC",
-   "PJT",
-   "SEZL",
    "HLNE",
-   "BKE",
+   "VCYT",
    "ALL",
-   "SIGI",
    "EXE",
    "APA",
    "RGA",
@@ -173,6 +173,16 @@
   },
   {
    "rank": 2,
+   "ticker": "AMZN",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "Vetted Buys",
+    "Most Discussed"
+   ]
+  },
+  {
+   "rank": 3,
    "ticker": "APA",
    "count": 3,
    "tabs": [
@@ -182,7 +192,7 @@
    ]
   },
   {
-   "rank": 3,
+   "rank": 4,
    "ticker": "AXP",
    "count": 3,
    "tabs": [
@@ -192,7 +202,7 @@
    ]
   },
   {
-   "rank": 4,
+   "rank": 5,
    "ticker": "BKNG",
    "count": 3,
    "tabs": [
@@ -202,7 +212,7 @@
    ]
   },
   {
-   "rank": 5,
+   "rank": 6,
    "ticker": "EXE",
    "count": 3,
    "tabs": [
@@ -212,7 +222,7 @@
    ]
   },
   {
-   "rank": 6,
+   "rank": 7,
    "ticker": "HBAN",
    "count": 3,
    "tabs": [
@@ -222,7 +232,7 @@
    ]
   },
   {
-   "rank": 7,
+   "rank": 8,
    "ticker": "PSX",
    "count": 3,
    "tabs": [
@@ -232,7 +242,7 @@
    ]
   },
   {
-   "rank": 8,
+   "rank": 9,
    "ticker": "RGA",
    "count": 3,
    "tabs": [
@@ -242,7 +252,7 @@
    ]
   },
   {
-   "rank": 9,
+   "rank": 10,
    "ticker": "RRC",
    "count": 3,
    "tabs": [
@@ -252,7 +262,7 @@
    ]
   },
   {
-   "rank": 10,
+   "rank": 11,
    "ticker": "SCHW",
    "count": 3,
    "tabs": [
@@ -262,7 +272,7 @@
    ]
   },
   {
-   "rank": 11,
+   "rank": 12,
    "ticker": "SFM",
    "count": 3,
    "tabs": [
