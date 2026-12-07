@@ -1,7 +1,7 @@
 {
  "meta": {
   "asof": "2026-12-04",
-  "generated": "2026-12-06 13:07",
+  "generated": "2026-12-07 13:04",
   "universe_n": 1650,
   "screened": 1636,
   "candidates": 601,
@@ -12703,7 +12703,7 @@
    "rank": 38,
    "ticker": "AXP",
    "company": "American Express Company Common Stock",
-   "earnings": "",
+   "earnings": "2027-01-29",
    "pe": 16.8,
    "roic": null,
    "rs20": -4.2,
@@ -14753,7 +14753,7 @@
    "rank": 44,
    "ticker": "XOM",
    "company": "ExxonMobil Holdings Corporation Common Stock",
-   "earnings": "",
+   "earnings": "2027-01-29",
    "pe": 15.3,
    "roic": null,
    "rs20": -1.1,
