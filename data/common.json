@@ -1,11 +1,11 @@
 {
  "meta": {
-  "asof": "2026-12-04",
-  "generated": "2026-12-07 13:04",
+  "asof": "2026-12-07",
+  "generated": "2026-12-08 13:04",
   "universe_n": 1650,
-  "screened": 1636,
-  "candidates": 601,
-  "spy_mom20": -0.6712118567743897,
+  "screened": 1637,
+  "candidates": 632,
+  "spy_mom20": -1.9244058537106867,
   "keep_extra": [
    "HCI",
    "UFCS",
@@ -17,44 +17,44 @@
    "PIPR",
    "INCY",
    "RNR",
-   "FOXA",
    "MCY",
+   "FOXA",
    "NEM",
    "WFRD",
-   "PTCT",
    "FAF",
+   "PTCT",
    "PRDO",
    "LRN",
-   "RGA",
+   "CRUS",
    "YOU",
+   "RGA",
    "SIG",
    "CARG",
-   "CRUS",
-   "LPG",
+   "DECK",
    "PRI",
+   "LPG",
    "PGR",
    "KNSL",
-   "DECK",
    "RRC",
    "VRRM",
    "WT",
    "MUSA",
-   "MD",
    "ANIP",
+   "MD",
    "TRV",
    "TILE",
    "THG",
    "TRN",
    "RDDT",
-   "PLMR",
    "INVA",
-   "SEZL",
+   "PLMR",
+   "BKE",
    "INTU",
    "PJT",
-   "BKE",
    "USLM",
    "HLNE",
    "THC",
+   "SEZL",
    "VCYT",
    "ALL",
    "EXE",
@@ -223,6 +223,16 @@
   },
   {
    "rank": 7,
+   "ticker": "HALO",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "Vetted Buys",
+    "Theme Buys"
+   ]
+  },
+  {
+   "rank": 8,
    "ticker": "HBAN",
    "count": 3,
    "tabs": [
@@ -232,7 +242,7 @@
    ]
   },
   {
-   "rank": 8,
+   "rank": 9,
    "ticker": "PSX",
    "count": 3,
    "tabs": [
@@ -242,7 +252,7 @@
    ]
   },
   {
-   "rank": 9,
+   "rank": 10,
    "ticker": "RGA",
    "count": 3,
    "tabs": [
@@ -252,7 +262,7 @@
    ]
   },
   {
-   "rank": 10,
+   "rank": 11,
    "ticker": "RRC",
    "count": 3,
    "tabs": [
@@ -262,7 +272,7 @@
    ]
   },
   {
-   "rank": 11,
+   "rank": 12,
    "ticker": "SCHW",
    "count": 3,
    "tabs": [
@@ -272,7 +282,7 @@
    ]
   },
   {
-   "rank": 12,
+   "rank": 13,
    "ticker": "SFM",
    "count": 3,
    "tabs": [

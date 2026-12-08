@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSCO — Tractor Supply Company · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab active" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../skin.html">← Back to Skin in the Game</a></p>
+<h1>TSCO — Tractor Supply Company</h1>
+<div class="sub">
+· Skin in the Game — daily screen #8</div>
+<div><span class="price">$34.79</span>
+<span class="dn" style="font-size:17px">-6.95% today</span>
+<span class="muted"> · as of 2026-12-07 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-37.6%</div><div class="l">vs 52w high ($55.73)</div></div><div class="kpi"><div class="v ">21%</div><div class="l">of 52w range (low $29.14)</div></div><div class="kpi"><div class="v ">39</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v dn">-4.3%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v dn">-2.4%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v dn">-34.8%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">43.7%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">16.9</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v dn">-5%</div><div class="l">VPT trend (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $55.73</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $29.14</text><polyline points="0.0,41.2 3.4,49.2 6.9,45.1 10.3,53.5 13.8,52.3 17.2,44.5 20.6,46.9 24.1,40.0 27.5,49.4 31.0,56.8 34.4,54.3 37.8,59.4 41.3,54.8 44.7,56.9 48.2,61.6 51.6,65.2 55.0,68.0 58.5,61.4 61.9,69.5 65.4,65.6 68.8,69.0 72.2,56.8 75.7,56.0 79.1,62.6 82.6,54.0 86.0,58.8 89.4,62.2 92.9,60.0 96.3,60.3 99.8,42.6 103.2,40.8 106.6,30.4 110.1,23.4 113.5,22.0 117.0,26.7 120.4,60.4 123.8,61.0 127.3,44.1 130.7,40.2 134.2,25.6 137.6,32.1 141.0,23.0 144.5,37.7 147.9,35.5 151.4,31.7 154.8,32.6 158.2,27.6 161.7,46.5 165.1,47.7 168.6,52.3 172.0,44.3 175.4,36.8 178.9,41.8 182.3,53.9 185.8,58.6 189.2,53.3 192.6,49.8 196.1,55.2 199.5,63.4 203.0,64.0 206.4,66.8 209.8,62.7 213.3,65.4 216.7,72.4 220.2,83.4 223.6,90.3 227.0,77.9 230.5,87.8 233.9,100.7 237.4,98.9 240.8,102.2 244.2,103.0 247.7,104.4 251.1,100.6 254.6,101.2 258.0,109.4 261.4,105.1 264.9,105.9 268.3,112.1 271.8,117.9 275.2,105.2 278.6,119.3 282.1,106.1 285.5,103.2 289.0,108.1 292.4,104.8 295.8,108.2 299.3,110.4 302.7,111.3 306.2,108.3 309.6,109.9 313.0,152.1 316.5,157.0 319.9,163.3 323.4,174.8 326.8,183.4 330.2,184.1 333.7,190.7 337.1,188.0 340.6,198.3 344.0,210.5 347.4,207.5 350.9,208.7 354.3,215.1 357.8,223.8 361.2,227.1 364.6,224.3 368.1,230.3 371.5,225.1 375.0,224.5 378.4,215.2 381.8,219.9 385.3,215.5 388.7,215.6 392.2,216.0 395.6,230.7 399.0,223.7 402.5,218.1 405.9,216.8 409.4,214.8 412.8,229.0 416.2,236.0 419.7,234.1 423.1,230.8 426.6,228.0 430.0,229.4 433.4,222.9 436.9,218.9 440.3,219.0 443.8,222.0 447.2,227.4 450.6,231.1 454.1,227.1 457.5,230.6 461.0,231.7 464.4,228.6 467.8,223.0 471.3,219.3 474.7,219.4 478.2,216.1 481.6,210.9 485.0,214.9 488.5,227.3 491.9,225.6 495.4,232.5 498.8,228.1 502.2,225.6 505.7,227.1 509.1,224.7 512.6,227.7 516.0,220.9 519.4,225.0 522.9,226.7 526.3,232.0 529.8,234.2 533.2,226.5 536.6,220.9 540.1,214.6 543.5,217.3 547.0,221.0 550.4,227.4 553.8,222.9 557.3,212.1 560.7,204.0 564.2,201.6 567.6,196.2 571.0,192.4 574.5,191.9 577.9,186.5 581.4,177.3 584.8,179.4 588.2,182.2 591.7,191.4 595.1,191.1 598.6,185.3 602.0,188.4 605.4,189.0 608.9,181.4 612.3,185.8 615.8,188.8 619.2,191.3 622.6,191.1 626.1,189.6 629.5,191.2 633.0,190.0 636.4,192.1 639.8,188.9 643.3,186.5 646.7,196.9 650.2,200.7 653.6,204.9 657.0,198.3 660.5,204.7 663.9,206.7 667.4,206.4 670.8,211.3 674.2,210.3 677.7,206.2 681.1,210.6 684.6,217.5 688.0,210.8 691.4,212.4 694.9,216.9 698.3,218.7 701.8,215.2 705.2,220.3 708.6,217.7 712.1,210.6 715.5,208.8 719.0,201.1 722.4,199.3 725.8,201.3 729.3,199.3 732.7,207.0 736.2,202.0 739.6,203.6 743.0,206.5 746.5,205.7 749.9,207.4 753.4,191.0 756.8,201.6 760.2,208.7 763.7,211.1 767.1,216.1 770.6,199.7 774.0,197.4 777.4,186.3 780.9,188.0 784.3,176.1 787.8,175.9 791.2,178.0 794.6,169.5 798.1,168.7 801.5,174.8 805.0,175.7 808.4,177.2 811.8,165.1 815.3,160.7 818.7,156.6 822.2,158.7 825.6,161.2 829.0,168.2 832.5,153.0 835.9,145.6 839.4,148.5 842.8,157.0 846.2,159.8 849.7,166.9 853.1,166.7 856.6,169.6 860.0,190.5" fill="none" stroke="#f87171" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>🤝 Skin in the Game — daily screen</h2><p>Qualifies at #8 on the daily re-screen: <b>37.6% below its 52-week high</b>, EV/EBITDA <b>10.4×</b> vs 15.8× a year ago, net debt/EBITDA 1.0×, free cash flow $740M — and the signature gate: <b>3 distinct open-market insider buyers, $652,394</b> bought in the last 12 months.</p><p>Insider record (SEC Form 4, last 12 months): <b>3 open-market buyer(s), $652,394</b>, most recent 2026-08-04; 5 seller(s), $11,959,625.</p><p class='muted'>Membership is mechanical and re-screened daily (fallen + cheap, compressing multiple + survivability + a verified insider cluster). Brand and turnaround judgments are not part of the screen — where a hand-researched scorecard exists it appears below as a separate, dated layer.</p></section>
+<section><h2>🏦 Professional lens</h2><p>Graded in the professional pool but outside its Top 50</p><p><span class="fgrade chip h" title="Profitability">Prof C</span> <span class="fgrade chip r" title="Revisions">Revi F</span> <span class="fgrade chip h" title="Value">Valu C+</span> <span class="fgrade chip h" title="Safety">Safe C+</span> <span class="fgrade chip r" title="Growth">Grow D+</span></p><p>Piotroski F-score <b>6/9</b> · FCF yield <b>4.0%</b> · net debt/EBITDA <b>1.0×</b> · avg EPS surprise (last 4) <b>-3.2%</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Quality: Piotroski F-score slips below 4 (now 6/9).</li><li>Price structure: a weekly close below the 52-week low of $29.14 — structure break, not noise.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/TSCO" target="_blank" rel="noopener">Yahoo Finance — TSCO</a> ·
+<a href="https://stockanalysis.com/stocks/tsco/" target="_blank" rel="noopener">StockAnalysis — TSCO</a></p>
+<p class="muted">Research and education only — not investment advice.</p></section>
+</main></div></body></html>
