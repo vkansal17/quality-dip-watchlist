@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EFX — Equifax · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab active" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../index.html">← Back to Quality Dips</a></p>
+<h1>EFX — Equifax</h1>
+<div class="sub">
+· Rank #46 on today's list</div>
+<div><span class="price">$182.81</span>
+<span class="up" style="font-size:17px">+0.51% today</span>
+<span class="muted"> · as of 2026-12-08 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-19.5%</div><div class="l">vs 52w high ($226.96)</div></div><div class="kpi"><div class="v ">51%</div><div class="l">of 52w range (low $137.24)</div></div><div class="kpi"><div class="v ">54</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v dn">-2.9%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v up">+0.9%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v dn">-12.5%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">32.4%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">30.3</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v dn">-14%</div><div class="l">VPT trend (20d)</div></div><div class="kpi"><div class="v ">8.6%</div><div class="l">ROIC (SEC filings)</div></div><div class="kpi"><div class="v ">$203M</div><div class="l">Avg daily $ volume (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $226.96</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $137.24</text><polyline points="0.0,64.8 3.4,50.1 6.9,37.2 10.3,36.6 13.8,45.7 17.2,42.1 20.6,43.0 24.1,40.0 27.5,40.6 31.0,37.5 34.4,38.6 37.8,37.3 41.3,33.7 44.7,33.5 48.2,36.8 51.6,45.8 55.0,52.8 58.5,36.7 61.9,57.1 65.4,54.1 68.8,43.3 72.2,22.0 75.7,34.7 79.1,44.4 82.6,39.1 86.0,40.5 89.4,39.6 92.9,66.4 96.3,57.7 99.8,52.7 103.2,63.1 106.6,51.7 110.1,67.2 113.5,73.6 117.0,76.8 120.4,83.0 123.8,88.3 127.3,145.8 130.7,131.5 134.2,107.7 137.6,96.8 141.0,87.3 144.5,79.8 147.9,92.0 151.4,114.5 154.8,103.5 158.2,103.7 161.7,104.0 165.1,97.5 168.6,92.4 172.0,113.9 175.4,99.9 178.9,90.8 182.3,67.6 185.8,64.9 189.2,67.2 192.6,71.0 196.1,70.6 199.5,69.9 203.0,67.6 206.4,75.3 209.8,96.0 213.3,106.5 216.7,128.1 220.2,123.8 223.6,121.7 227.0,116.5 230.5,125.0 233.9,130.4 237.4,138.7 240.8,134.8 244.2,159.1 247.7,151.8 251.1,147.1 254.6,153.4 258.0,140.2 261.4,133.8 264.9,134.8 268.3,128.3 271.8,129.1 275.2,129.6 278.6,123.6 282.1,129.5 285.5,138.9 289.0,118.6 292.4,118.7 295.8,117.7 299.3,109.3 302.7,95.3 306.2,90.0 309.6,104.4 313.0,137.2 316.5,146.1 319.9,152.0 323.4,156.5 326.8,153.8 330.2,151.8 333.7,148.5 337.1,148.7 340.6,152.5 344.0,157.8 347.4,150.2 350.9,144.5 354.3,144.0 357.8,163.1 361.2,165.6 364.6,181.9 368.1,187.2 371.5,185.6 375.0,171.6 378.4,179.7 381.8,170.1 385.3,174.3 388.7,172.1 392.2,175.0 395.6,172.9 399.0,172.6 402.5,167.9 405.9,149.3 409.4,143.3 412.8,157.5 416.2,155.5 419.7,152.8 423.1,162.9 426.6,161.7 430.0,167.3 433.4,182.7 436.9,172.9 440.3,169.5 443.8,164.7 447.2,194.0 450.6,196.2 454.1,197.2 457.5,199.5 461.0,187.4 464.4,201.0 467.8,185.3 471.3,185.1 474.7,184.8 478.2,176.5 481.6,152.9 485.0,153.2 488.5,146.9 491.9,164.8 495.4,165.8 498.8,166.4 502.2,151.6 505.7,165.2 509.1,154.0 512.6,134.9 516.0,141.0 519.4,133.8 522.9,150.7 526.3,156.8 529.8,165.7 533.2,151.8 536.6,140.4 540.1,117.3 543.5,117.2 547.0,143.2 550.4,151.6 553.8,148.1 557.3,140.9 560.7,140.3 564.2,144.1 567.6,127.9 571.0,131.5 574.5,129.3 577.9,132.9 581.4,120.7 584.8,132.0 588.2,141.6 591.7,129.6 595.1,105.1 598.6,104.4 602.0,103.9 605.4,99.1 608.9,105.6 612.3,108.8 615.8,109.3 619.2,99.8 622.6,112.2 626.1,119.2 629.5,120.9 633.0,112.3 636.4,141.0 639.8,154.0 643.3,162.4 646.7,162.5 650.2,160.2 653.6,152.4 657.0,164.8 660.5,172.6 663.9,178.9 667.4,184.4 670.8,185.0 674.2,182.2 677.7,192.9 681.1,208.4 684.6,210.1 688.0,215.6 691.4,227.4 694.9,236.0 698.3,230.1 701.8,229.4 705.2,223.2 708.6,223.5 712.1,223.6 715.5,216.2 719.0,215.6 722.4,211.9 725.8,207.8 729.3,204.7 732.7,178.7 736.2,178.7 739.6,185.1 743.0,142.3 746.5,144.6 749.9,117.0 753.4,128.4 756.8,137.4 760.2,144.2 763.7,143.5 767.1,135.5 770.6,123.0 774.0,104.2 777.4,115.6 780.9,104.9 784.3,101.0 787.8,111.1 791.2,114.1 794.6,114.4 798.1,113.9 801.5,117.8 805.0,114.6 808.4,111.3 811.8,133.3 815.3,134.8 818.7,142.3 822.2,140.7 825.6,135.2 829.0,127.6 832.5,120.5 835.9,121.0 839.4,137.4 842.8,143.6 846.2,131.4 849.7,141.0 853.1,136.9 856.6,129.5 860.0,127.3" fill="none" stroke="#f87171" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>Why it's on this list</h2><p>Down 20% from its 52-week high of $226.96, trading at 51% of its 52-week range. 20-day momentum is -2.9% — easing, inside the screen's not-in-freefall limit. RSI 54 says washed out rather than euphoric, and $203M of average daily dollar volume makes it a large, liquid name — the dip is in the price, screened against evidence the business itself is broken.</p></section>
+<section><h2>Research depth</h2><p class='muted'>This name entered via the quantitative screen and carries aggregator consensus data. The ★ names on the list carry full hand-researched briefs (dip cause, business pulse, buzz, risks).</p></section>
+<section><h2>🏦 Professional lens</h2><p>Graded in the professional pool but outside its Top 50</p><p><span class="fgrade chip h" title="Profitability">Prof C+</span> <span class="fgrade chip h" title="Revisions">Revi C</span> <span class="fgrade chip r" title="Value">Valu D+</span> <span class="fgrade chip r" title="Safety">Safe D+</span> <span class="fgrade chip h" title="Growth">Grow C</span></p><p>Piotroski F-score <b>7/9</b> · net debt/EBITDA <b>2.9×</b> · avg EPS surprise (last 4) <b>+4.3%</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Balance sheet: net debt/EBITDA rises above 4.4× (now 2.9×).</li><li>Price structure: a weekly close below the 52-week low of $137.24 — structure break, not noise.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/EFX" target="_blank" rel="noopener">Yahoo Finance — EFX</a> ·
+<a href="https://stockanalysis.com/stocks/efx/" target="_blank" rel="noopener">StockAnalysis — EFX</a> ·
+<a href="https://www.google.com/finance/quote/EFX:NASDAQ" target="_blank" rel="noopener">Google Finance — EFX</a></p>
+<p class="muted">Data: Yahoo Finance daily bars, Nasdaq earnings calendar, SEC EDGAR, aggregator
+analyst consensus (curated). Research and education only — not investment advice.</p></section>
+</main></div></body></html>
