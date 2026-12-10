@@ -1,11 +1,11 @@
 {
  "meta": {
-  "asof": "2026-12-08",
-  "generated": "2026-12-09 13:07",
+  "asof": "2026-12-09",
+  "generated": "2026-12-10 13:04",
   "universe_n": 1650,
   "screened": 1636,
-  "candidates": 621,
-  "spy_mom20": -3.763835974697849,
+  "candidates": 617,
+  "spy_mom20": -3.3563558091199375,
   "keep_extra": [
    "HCI",
    "UFCS",
@@ -18,45 +18,45 @@
    "INCY",
    "RNR",
    "MCY",
-   "NEM",
    "FOXA",
    "PTCT",
+   "NEM",
    "FAF",
    "WFRD",
+   "PRDO",
    "LRN",
    "CRUS",
-   "PRDO",
-   "YOU",
    "RGA",
+   "YOU",
    "SIG",
    "CARG",
    "PRI",
-   "DECK",
    "PGR",
+   "DECK",
    "KNSL",
    "LPG",
-   "RRC",
-   "WT",
    "VRRM",
+   "WT",
+   "RRC",
    "MUSA",
-   "MD",
    "ANIP",
+   "MD",
    "TRV",
-   "TILE",
    "THG",
+   "TILE",
    "TRN",
    "RDDT",
    "PLMR",
-   "INVA",
    "SEZL",
+   "INVA",
    "PJT",
    "HLNE",
    "THC",
-   "USLM",
    "BKE",
    "INTU",
    "ALL",
-   "VCYT",
+   "USLM",
+   "SIGI",
    "EXE",
    "APA",
    "RGA",
@@ -162,17 +162,6 @@
  "rows": [
   {
    "rank": 1,
-   "ticker": "EQT",
-   "count": 4,
-   "tabs": [
-    "Quality Dips",
-    "Vetted Buys",
-    "Theme Buys",
-    "Fallen & Cheap"
-   ]
-  },
-  {
-   "rank": 2,
    "ticker": "APA",
    "count": 3,
    "tabs": [
@@ -182,7 +171,7 @@
    ]
   },
   {
-   "rank": 3,
+   "rank": 2,
    "ticker": "AXP",
    "count": 3,
    "tabs": [
@@ -192,13 +181,23 @@
    ]
   },
   {
-   "rank": 4,
+   "rank": 3,
    "ticker": "BKNG",
    "count": 3,
    "tabs": [
     "Quality Dips",
     "The Bench",
     "Fallen & Cheap"
+   ]
+  },
+  {
+   "rank": 4,
+   "ticker": "EQT",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "Vetted Buys",
+    "Theme Buys"
    ]
   },
   {
