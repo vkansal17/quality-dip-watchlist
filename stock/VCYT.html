@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VCYT — Veracyte · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab" href="../index.html">📉 Quality Dips</a><a class="tab active" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../pro.html">← Back to Factor Grades</a></p>
+<h1>VCYT — Veracyte</h1>
+<div class="sub">
+· Professional rank #49 · composite grade A</div>
+<div><span class="price">$29.48</span>
+<span class="dn" style="font-size:17px">-7.41% today</span>
+<span class="muted"> · as of 2026-12-10 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-51.3%</div><div class="l">vs 52w high ($60.49)</div></div><div class="kpi"><div class="v ">15%</div><div class="l">of 52w range (low $24.00)</div></div><div class="kpi"><div class="v ">46</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v up">+17.4%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v up">+24.8%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v dn">-30.2%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">237.2%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">35.8</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v ">A</div><div class="l">Professional composite grade</div></div><div class="kpi"><div class="v ">7/9</div><div class="l">Piotroski F-score</div></div><div class="kpi"><div class="v up">+44%</div><div class="l">VPT trend (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $60.49</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $24.00</text><polyline points="0.0,129.1 3.4,125.5 6.9,121.5 10.3,123.3 13.8,129.2 17.2,130.2 20.6,125.0 24.1,124.0 27.5,125.0 31.0,125.9 34.4,127.6 37.8,125.3 41.3,128.8 44.7,129.9 48.2,128.1 51.6,120.9 55.0,109.1 58.5,112.2 61.9,121.3 65.4,130.2 68.8,121.9 72.2,124.3 75.7,127.8 79.1,136.3 82.6,133.0 86.0,132.3 89.4,122.8 92.9,119.9 96.3,128.9 99.8,138.8 103.2,143.3 106.6,151.1 110.1,149.6 113.5,153.4 117.0,153.0 120.4,155.4 123.8,165.0 127.3,172.3 130.7,164.5 134.2,161.3 137.6,159.6 141.0,165.7 144.5,170.6 147.9,167.0 151.4,165.4 154.8,162.0 158.2,164.0 161.7,167.8 165.1,167.1 168.6,167.4 172.0,167.3 175.4,149.5 178.9,162.2 182.3,165.6 185.8,171.0 189.2,164.0 192.6,173.4 196.1,178.2 199.5,181.0 203.0,184.5 206.4,186.4 209.8,195.4 213.3,188.3 216.7,183.7 220.2,180.4 223.6,181.6 227.0,184.5 230.5,190.0 233.9,180.1 237.4,183.6 240.8,184.4 244.2,184.4 247.7,200.8 251.1,198.2 254.6,187.9 258.0,186.7 261.4,187.6 264.9,187.2 268.3,188.2 271.8,185.2 275.2,192.9 278.6,194.4 282.1,186.5 285.5,175.6 289.0,177.1 292.4,183.0 295.8,178.5 299.3,180.6 302.7,180.2 306.2,179.1 309.6,182.3 313.0,175.4 316.5,178.2 319.9,180.7 323.4,190.4 326.8,183.7 330.2,182.7 333.7,180.6 337.1,183.4 340.6,135.2 344.0,137.7 347.4,139.7 350.9,143.9 354.3,144.7 357.8,152.4 361.2,148.6 364.6,151.1 368.1,133.4 371.5,132.3 375.0,111.7 378.4,111.7 381.8,112.7 385.3,117.5 388.7,115.8 392.2,95.3 395.6,105.0 399.0,94.2 402.5,96.4 405.9,91.2 409.4,83.9 412.8,91.0 416.2,99.5 419.7,88.0 423.1,94.3 426.6,98.7 430.0,99.2 433.4,88.5 436.9,78.1 440.3,76.0 443.8,62.2 447.2,64.8 450.6,61.3 454.1,43.9 457.5,33.4 461.0,22.0 464.4,23.8 467.8,32.3 471.3,25.8 474.7,42.0 478.2,36.7 481.6,47.4 485.0,47.6 488.5,29.0 491.9,42.6 495.4,39.7 498.8,44.7 502.2,27.7 505.7,29.4 509.1,30.0 512.6,40.9 516.0,27.6 519.4,36.5 522.9,37.3 526.3,44.8 529.8,50.6 533.2,50.4 536.6,50.0 540.1,26.2 543.5,105.1 547.0,113.7 550.4,104.6 553.8,106.1 557.3,106.1 560.7,99.8 564.2,105.4 567.6,104.6 571.0,114.7 574.5,126.9 577.9,134.8 581.4,130.0 584.8,138.2 588.2,129.3 591.7,131.7 595.1,128.6 598.6,133.5 602.0,118.5 605.4,117.0 608.9,111.4 612.3,122.6 615.8,123.5 619.2,122.1 622.6,113.5 626.1,114.8 629.5,127.3 633.0,127.8 636.4,119.5 639.8,130.3 643.3,137.1 646.7,135.1 650.2,141.3 653.6,151.0 657.0,138.8 660.5,143.4 663.9,133.3 667.4,122.5 670.8,119.8 674.2,92.1 677.7,110.3 681.1,111.5 684.6,106.5 688.0,106.7 691.4,117.6 694.9,108.1 698.3,97.2 701.8,114.9 705.2,123.6 708.6,121.1 712.1,111.5 715.5,118.6 719.0,123.9 722.4,121.6 725.8,116.4 729.3,123.9 732.7,119.9 736.2,114.1 739.6,105.7 743.0,106.7 746.5,95.7 749.9,94.1 753.4,81.9 756.8,81.7 760.2,70.8 763.7,83.5 767.1,89.4 770.6,81.8 774.0,68.7 777.4,236.0 780.9,235.1 784.3,224.7 787.8,235.6 791.2,229.5 794.6,232.3 798.1,234.1 801.5,235.9 805.0,234.7 808.4,226.8 811.8,229.9 815.3,229.4 818.7,224.6 822.2,220.8 825.6,224.6 829.0,224.1 832.5,216.1 835.9,208.6 839.4,196.5 842.8,197.0 846.2,199.9 849.7,203.7 853.1,197.6 856.6,190.0 860.0,203.9" fill="none" stroke="#f87171" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>🏦 Professional lens</h2><p>Professional rank #49 · composite grade <b>A</b></p><p><span class="fgrade chip h" title="Profitability">Prof C</span> <span class="fgrade chip sb" title="Revisions">Revi A+</span> <span class="fgrade chip r" title="Value">Valu D</span> <span class="fgrade chip sb" title="Safety">Safe A</span> <span class="fgrade chip sb" title="Growth">Grow A</span></p><p>Piotroski F-score <b>7/9</b> · FCF yield <b>5.3%</b> · net debt/EBITDA <b>-3.8×</b> · avg EPS surprise (last 4) <b>+34.7%</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Price structure: a weekly close below the 52-week low of $24.00 — structure break, not noise.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/VCYT" target="_blank" rel="noopener">Yahoo Finance — VCYT</a> ·
+<a href="https://stockanalysis.com/stocks/vcyt/" target="_blank" rel="noopener">StockAnalysis — VCYT</a> ·
+<a href="https://www.google.com/finance/quote/VCYT:NASDAQ" target="_blank" rel="noopener">Google Finance — VCYT</a></p>
+<p class="muted">Data: Yahoo Finance daily bars, Nasdaq earnings calendar, SEC EDGAR.
+Research and education only — not investment advice.</p></section>
+</main></div></body></html>

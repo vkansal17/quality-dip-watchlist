@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE — GE Aerospace · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab active" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../index.html">← Back to Quality Dips</a></p>
+<h1>GE — GE Aerospace</h1>
+<div class="sub">Aerospace & Defense · Fortune 500 #101
+· Rank #6 on today's list</div>
+<div><span class="price">$335.00</span>
+<span class="dn" style="font-size:17px">-3.21% today</span>
+<span class="muted"> · as of 2026-12-10 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-12.1%</div><div class="l">vs 52w high ($381.22)</div></div><div class="kpi"><div class="v ">57%</div><div class="l">of 52w range (low $273.25)</div></div><div class="kpi"><div class="v ">54</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v dn">-2.3%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v up">+5.1%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v up">+16.2%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">40.2%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">40.4</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">2027-01-28</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v dn">-14%</div><div class="l">VPT trend (20d)</div></div><div class="kpi"><div class="v ">—</div><div class="l">ROIC (SEC filings)</div></div><div class="kpi"><div class="v ">$1,284M</div><div class="l">Avg daily $ volume (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $381.22</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $273.25</text><polyline points="0.0,205.9 3.4,183.4 6.9,181.0 10.3,185.5 13.8,198.5 17.2,179.6 20.6,168.7 24.1,153.8 27.5,152.2 31.0,149.8 34.4,153.0 37.8,160.0 41.3,159.6 44.7,167.1 48.2,141.9 51.6,134.8 55.0,128.4 58.5,136.1 61.9,154.4 65.4,140.2 68.8,135.1 72.2,129.0 75.7,145.6 79.1,143.5 82.6,133.2 86.0,158.5 89.4,146.3 92.9,192.9 96.3,195.1 99.8,192.8 103.2,188.0 106.6,197.9 110.1,185.2 113.5,169.5 117.0,165.7 120.4,163.3 123.8,166.5 127.3,170.4 130.7,141.4 134.2,149.8 137.6,150.6 141.0,155.8 144.5,157.4 147.9,152.4 151.4,129.3 154.8,124.4 158.2,114.1 161.7,97.3 165.1,105.7 168.6,92.5 172.0,98.0 175.4,102.0 178.9,99.2 182.3,92.3 185.8,115.3 189.2,104.1 192.6,129.5 196.1,137.2 199.5,139.5 203.0,130.4 206.4,133.1 209.8,169.7 213.3,183.6 216.7,175.1 220.2,178.8 223.6,181.1 227.0,199.6 230.5,209.2 233.9,199.7 237.4,201.6 240.8,189.8 244.2,212.2 247.7,217.1 251.1,236.0 254.6,215.1 258.0,197.5 261.4,220.3 264.9,205.4 268.3,205.6 271.8,167.0 275.2,157.2 278.6,166.4 282.1,159.4 285.5,147.3 289.0,155.4 292.4,186.4 295.8,174.8 299.3,175.8 302.7,209.3 306.2,230.0 309.6,218.0 313.0,213.5 316.5,213.6 319.9,204.4 323.4,215.5 326.8,202.9 330.2,209.7 333.7,221.6 337.1,209.4 340.6,171.4 344.0,177.8 347.4,188.6 350.9,181.5 354.3,188.0 357.8,193.5 361.2,199.7 364.6,219.6 368.1,210.7 371.5,212.2 375.0,182.6 378.4,179.5 381.8,177.4 385.3,154.3 388.7,148.9 392.2,141.7 395.6,135.9 399.0,134.2 402.5,147.9 405.9,154.0 409.4,128.2 412.8,127.5 416.2,139.3 419.7,122.6 423.1,145.9 426.6,118.0 430.0,113.0 433.4,99.2 436.9,80.5 440.3,69.9 443.8,68.7 447.2,73.7 450.6,71.1 454.1,52.4 457.5,41.5 461.0,46.2 464.4,36.9 467.8,36.8 471.3,34.4 474.7,29.3 478.2,27.0 481.6,50.2 485.0,71.9 488.5,66.0 491.9,65.5 495.4,77.1 498.8,76.5 502.2,63.4 505.7,92.3 509.1,86.2 512.6,101.1 516.0,102.3 519.4,101.3 522.9,85.9 526.3,76.5 529.8,60.9 533.2,56.9 536.6,82.6 540.1,73.9 543.5,63.9 547.0,46.4 550.4,29.8 553.8,22.0 557.3,35.2 560.7,44.1 564.2,50.8 567.6,48.1 571.0,53.5 574.5,62.8 577.9,47.4 581.4,45.4 584.8,34.1 588.2,71.5 591.7,94.5 595.1,87.1 598.6,100.1 602.0,84.8 605.4,75.2 608.9,98.3 612.3,98.6 615.8,112.2 619.2,121.4 622.6,124.5 626.1,116.6 629.5,109.4 633.0,113.8 636.4,132.6 639.8,135.1 643.3,136.1 646.7,148.2 650.2,169.0 653.6,157.4 657.0,156.3 660.5,154.7 663.9,145.3 667.4,144.9 670.8,143.7 674.2,143.8 677.7,129.3 681.1,146.8 684.6,147.5 688.0,158.6 691.4,158.4 694.9,164.0 698.3,170.4 701.8,164.4 705.2,175.8 708.6,171.8 712.1,166.7 715.5,165.9 719.0,167.9 722.4,169.1 725.8,159.2 729.3,155.6 732.7,160.6 736.2,183.2 739.6,191.1 743.0,195.8 746.5,211.4 749.9,205.9 753.4,187.6 756.8,180.7 760.2,157.1 763.7,179.4 767.1,151.7 770.6,142.0 774.0,124.6 777.4,153.8 780.9,136.9 784.3,112.5 787.8,107.8 791.2,98.2 794.6,121.8 798.1,119.9 801.5,133.1 805.0,130.7 808.4,127.3 811.8,145.6 815.3,163.9 818.7,140.8 822.2,147.2 825.6,149.3 829.0,135.5 832.5,120.2 835.9,109.6 839.4,107.3 842.8,104.6 846.2,110.0 849.7,118.3 853.1,114.2 856.6,91.6 860.0,113.6" fill="none" stroke="#34d399" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>Why it's on this list</h2><p>Down 12% from its 52-week high of $381.22, trading at 57% of its 52-week range. 20-day momentum is -2.3% — easing, inside the screen's not-in-freefall limit. RSI 54 says washed out rather than euphoric, and $1,284M of average daily dollar volume makes it a large, liquid name — the dip is in the price, screened against evidence the business itself is broken. It carries a full hand-researched brief below (dip cause, business pulse, analyst consensus, risks).</p></section>
+<section><h2>What caused the dip</h2><p>Sell-the-news. Q3 (Oct 20) was a beat-and-raise, yet shares fell ~3.7% that day and kept sliding (fourth straight post-earnings drop): Q3 FCF fell 14% YoY to $2.0B, commercial services growth decelerated to ~17% from 32% in H1, LEAP delivery growth slowed to ~5%, GE9X revenue deferred until FAA certification, and the stock was already rich at ~38.7x guided 2026 EPS.</p></section>
+<section><h2>Business pulse</h2><p>Fundamentally strong. Adjusted EPS $2.25 (+36%) vs $2.01 consensus, adjusted revenue $13.3B (+18%), orders $19.0B (+49%, 1.35 book-to-bill), operating profit +30%; FY26 guidance raised (EPS $8.00-8.10, revenue growth 19-20%, FCF $9.1-9.4B); services backlog >$170B.</p></section>
+<section><h2>What analysts say</h2><p>Strong Buy consensus among 22 analysts, average target $394.14 (+38%) — most recent compilation Sep 30; no notable October downgrades found. One model-based service rates it Hold purely on valuation.</p></section>
+<section><h2>Media &amp; social buzz</h2><p>Muted vs the chip names — media widely ran 'beat, raised, fell anyway' explainers framing it as a growth-slope repricing rather than a franchise verdict, but no prominent October 'buy the dip' call, and little social-media presence.</p></section>
+<section><h2>Risks &amp; what would break the thesis</h2><p>The bear case is 2027 aftermarket deceleration (services growth already halved in H2); casting-supply bottlenecks; GE9X certification timing; margin expansion pushed to 2028; still ~35x earnings, so little margin of safety if the slope disappoints.</p></section>
+<section><h2>🏦 Professional lens</h2><p>Graded in the professional pool but outside its Top 50</p><p><span class="fgrade chip h" title="Revisions">Revi C+</span> <span class="fgrade chip r" title="Value">Valu D-</span> <span class="fgrade chip r" title="Safety">Safe D-</span> <span class="fgrade chip b" title="Growth">Grow B+</span></p><p>Piotroski F-score <b>5/9</b> · net debt/EBITDA <b>2.0×</b> · avg EPS surprise (last 4) <b>+11.1%</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Quality: Piotroski F-score slips below 3 (now 5/9).</li><li>Balance sheet: net debt/EBITDA rises above 3.5× (now 2.0×).</li><li>Price structure: a weekly close below the 52-week low of $273.25 — structure break, not noise.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>🔬 Research verdict</h2><p><span class='chip h' style='font-size:15px'>HOLD</span> <span class='muted'>deep-researched 2026-10-25 · Dip Top 50 #9</span></p><p>Execution is superb — Q3 adjusted EPS of $2.25 beat the $2.01 consensus, orders rose 49%, FY26 guidance was raised across the board (EPS $8.00–8.10), and the commercial services backlog exceeds $170B with low-double-digit 2027 services growth guided. The stock has already derated ~25% from its high, yet at $285.64 it still trades near 35x raised 2026 guidance with Q3 FCF down 14% and GE9X revenue parked pending FAA certification, so the margin of safety is thin.</p><div class='tablewrap'><table><thead><tr><th>Rubric leg</th><th>Finding</th><th>Evidence</th></tr></thead><tbody><tr><td style='text-transform:capitalize'>catalyst</td><td><span class='chip sb'>pass</span></td><td>Guidance momentum plus guided low-double-digit 2027 commercial services growth and the Q4 print within two quarters</td></tr><tr><td style='text-transform:capitalize'>quality</td><td><span class='chip sb'>pass</span></td><td>Q3 beat-and-raise: adjusted EPS $2.25 vs $2.01 expected, revenue +16–18%, operating margin +220bps to 22.5%, orders +49%, second guidance raise of the year</td></tr><tr><td style='text-transform:capitalize'>risk</td><td><span class='chip sb'>pass</span></td><td>FCF guidance raised to $9.1–9.4B and backlog visibility is exceptional; watch items are GE9X certification timing (~$300M added losses expected in 2027) and slower services mix, not survivability</td></tr><tr><td style='text-transform:capitalize'>sector</td><td><span class='chip h'>mixed</span></td><td>Sector map #6 Defence Mixed/Severe; commercial aftermarket demand is strong (+21% CES revenue) while defence grew a slower +6.7% and airline customers face fuel-cost pressure</td></tr><tr><td style='text-transform:capitalize'>valuation</td><td><span class='chip h'>mixed</span></td><td>~35x raised FY26 EPS guidance even after a 25% pullback from the high; quality is proven but the multiple still prices in flawless services growth</td></tr></tbody></table></div><p style='margin-top:10px'><b>Key risks:</b></p><ul><li>Multiple compression if 2027 services growth lands at the low end or LEAP delivery growth stays stalled</li><li>GE9X certification slippage and rising oil pressuring airline maintenance budgets</li></ul><p><b>What would change this verdict:</b> A further derating toward ~28–30x forward EPS with services growth intact would support BUY; a services-growth downgrade for 2027 would argue SELL.</p><p style='margin-top:10px'><b>Evidence — sources behind this card:</b></p><ul class='srcs'><li><a href='https://www.morningstar.com/news/dow-jones/202610203397/ge-aerospace-once-again-lifts-outlook-as-3q-profit-revenue-climb' target='_blank' rel='noopener'>GE Aerospace Once Again Lifts Outlook as 3Q Profit, Revenue Climb (Dow Jones via Morningstar)</a> <span class='dom'>morningstar.com</span></li><li><a href='https://www.top1markets.com/news/ge-aerospace-q3-2026-earnings-stock-falls' target='_blank' rel='noopener'>GE Aerospace Beat Q3 2026 and Raised Guidance. Why Did the Stock Fall? (Top1Markets)</a> <span class='dom'>top1markets.com</span></li><li><a href='https://www.zacks.com/stock/news/3011876/ge-aerospace-q3-earnings-call-highlights-higher-services-outlook' target='_blank' rel='noopener'>GE Aerospace Q3 Earnings Call Highlights Higher Services Outlook (Zacks)</a> <span class='dom'>zacks.com</span></li><li><a href='https://www.briefing.com/story-stocks/archive/2026/10/20/ge-aerospace-falls-despite-beatandraise-as-ge9x-timing-margin-headwinds-blemish-results-(ge)' target='_blank' rel='noopener'>Story Stocks — GE Aerospace falls despite beat-and-raise (Briefing.com)</a> <span class='dom'>briefing.com</span></li></ul><p class='muted'>A structured research verdict from public sources, not a trade instruction.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/GE" target="_blank" rel="noopener">Yahoo Finance — GE</a> ·
+<a href="https://stockanalysis.com/stocks/ge/" target="_blank" rel="noopener">StockAnalysis — GE</a> ·
+<a href="https://www.google.com/finance/quote/GE:NASDAQ" target="_blank" rel="noopener">Google Finance — GE</a></p>
+<p class="muted">Data: Yahoo Finance daily bars, Nasdaq earnings calendar, SEC EDGAR, aggregator
+analyst consensus (curated). Research and education only — not investment advice.</p></section>
+</main></div></body></html>
