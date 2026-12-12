@@ -1,11 +1,11 @@
 {
  "meta": {
-  "asof": "2026-12-10",
-  "generated": "2026-12-11 13:25",
+  "asof": "2026-12-11",
+  "generated": "2026-12-12 13:07",
   "universe_n": 1650,
-  "screened": 1636,
-  "candidates": 701,
-  "spy_mom20": -7.411062994633911,
+  "screened": 1635,
+  "candidates": 702,
+  "spy_mom20": -6.845680661467868,
   "keep_extra": [
    "HCI",
    "UFCS",
@@ -17,12 +17,12 @@
    "PIPR",
    "INCY",
    "RNR",
-   "NEM",
    "MCY",
+   "NEM",
    "FOXA",
-   "PTCT",
-   "FAF",
    "WFRD",
+   "FAF",
+   "PTCT",
    "RGA",
    "PRDO",
    "LRN",
@@ -30,33 +30,33 @@
    "CRUS",
    "PRI",
    "SIG",
-   "CARG",
-   "DECK",
-   "PGR",
-   "KNSL",
    "WT",
-   "VRRM",
+   "CARG",
+   "PGR",
+   "DECK",
    "LPG",
+   "KNSL",
    "RRC",
+   "VRRM",
+   "MUSA",
+   "TRV",
    "ANIP",
    "MD",
-   "TRV",
-   "MUSA",
-   "TILE",
    "THG",
+   "TILE",
    "TRN",
    "RDDT",
-   "SEZL",
    "PLMR",
    "INVA",
    "PJT",
    "USLM",
    "HLNE",
+   "SEZL",
    "BKE",
-   "THC",
-   "INTU",
-   "VCYT",
    "ALL",
+   "SPSC",
+   "INTU",
+   "SIGI",
    "EXE",
    "APA",
    "RGA",
@@ -202,16 +202,6 @@
   },
   {
    "rank": 5,
-   "ticker": "EQT",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "Vetted Buys",
-    "Theme Buys"
-   ]
-  },
-  {
-   "rank": 6,
    "ticker": "EXE",
    "count": 3,
    "tabs": [
@@ -221,7 +211,7 @@
    ]
   },
   {
-   "rank": 7,
+   "rank": 6,
    "ticker": "HALO",
    "count": 3,
    "tabs": [
@@ -231,17 +221,7 @@
    ]
   },
   {
-   "rank": 8,
-   "ticker": "HBAN",
-   "count": 3,
-   "tabs": [
-    "Vetted Buys",
-    "Theme Buys",
-    "Fallen & Cheap"
-   ]
-  },
-  {
-   "rank": 9,
+   "rank": 7,
    "ticker": "PSX",
    "count": 3,
    "tabs": [
@@ -251,7 +231,7 @@
    ]
   },
   {
-   "rank": 10,
+   "rank": 8,
    "ticker": "RGA",
    "count": 3,
    "tabs": [
@@ -261,7 +241,7 @@
    ]
   },
   {
-   "rank": 11,
+   "rank": 9,
    "ticker": "RRC",
    "count": 3,
    "tabs": [
@@ -271,23 +251,13 @@
    ]
   },
   {
-   "rank": 12,
+   "rank": 10,
    "ticker": "SCHW",
    "count": 3,
    "tabs": [
     "Quality Dips",
     "Vetted Buys",
     "Theme Buys"
-   ]
-  },
-  {
-   "rank": 13,
-   "ticker": "SFM",
-   "count": 3,
-   "tabs": [
-    "The Bench",
-    "Fallen & Cheap",
-    "Skin in the Game"
    ]
   }
  ]
