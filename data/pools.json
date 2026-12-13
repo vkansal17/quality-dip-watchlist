@@ -1,7 +1,7 @@
 {
  "meta": {
   "asof": "2026-12-11",
-  "generated": "2026-12-12 13:07",
+  "generated": "2026-12-13 13:06",
   "universe_n": 1650,
   "screened": 1635,
   "candidates": 702,
@@ -1024,18 +1024,18 @@
    "off_high_pct": -14.8
   },
   {
-   "ticker": "BN",
-   "rank": 146,
-   "score": 63.0,
-   "last": 41.62,
-   "off_high_pct": -15.4
-  },
-  {
    "ticker": "BMY",
-   "rank": 147,
+   "rank": 146,
    "score": 63.0,
    "last": 59.9,
    "off_high_pct": -12.0
+  },
+  {
+   "ticker": "BN",
+   "rank": 147,
+   "score": 63.0,
+   "last": 41.62,
+   "off_high_pct": -15.4
   },
   {
    "ticker": "JBTM",
@@ -1059,18 +1059,18 @@
    "off_high_pct": -10.9
   },
   {
-   "ticker": "SBAC",
-   "rank": 151,
-   "score": 63.0,
-   "last": 180.3,
-   "off_high_pct": -19.4
-  },
-  {
    "ticker": "SAP",
-   "rank": 152,
+   "rank": 151,
    "score": 63.0,
    "last": 196.43,
    "off_high_pct": -21.1
+  },
+  {
+   "ticker": "SBAC",
+   "rank": 152,
+   "score": 63.0,
+   "last": 180.3,
+   "off_high_pct": -19.4
   },
   {
    "ticker": "UNH",
