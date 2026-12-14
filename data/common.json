@@ -1,7 +1,7 @@
 {
  "meta": {
   "asof": "2026-12-11",
-  "generated": "2026-12-13 13:06",
+  "generated": "2026-12-14 13:06",
   "universe_n": 1650,
   "screened": 1635,
   "candidates": 702,
@@ -40,8 +40,8 @@
    "VRRM",
    "MUSA",
    "TRV",
-   "ANIP",
    "MD",
+   "ANIP",
    "THG",
    "TILE",
    "TRN",
@@ -56,7 +56,7 @@
    "ALL",
    "SPSC",
    "INTU",
-   "SIGI",
+   "VCYT",
    "EXE",
    "APA",
    "RGA",
