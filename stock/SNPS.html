@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNPS — Synopsys · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab active" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../index.html">← Back to Quality Dips</a></p>
+<h1>SNPS — Synopsys</h1>
+<div class="sub">Software — EDA
+· Rank #45 on today's list</div>
+<div><span class="price">$453.55</span>
+<span class="up" style="font-size:17px">+4.26% today</span>
+<span class="muted"> · as of 2026-12-14 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-15.2%</div><div class="l">vs 52w high ($534.56)</div></div><div class="kpi"><div class="v ">51%</div><div class="l">of 52w range (low $367.70)</div></div><div class="kpi"><div class="v ">55</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v dn">-0.4%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v up">+7.1%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v dn">-0.2%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">57.3%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">95.1</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v up">+15%</div><div class="l">VPT trend (20d)</div></div><div class="kpi"><div class="v ">2.4%</div><div class="l">ROIC (SEC filings)</div></div><div class="kpi"><div class="v ">$872M</div><div class="l">Avg daily $ volume (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $534.56</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $367.70</text><polyline points="0.0,124.5 3.4,113.3 6.9,126.5 10.3,120.0 13.8,112.8 17.2,90.4 20.6,97.8 24.1,97.4 27.5,95.6 31.0,93.3 34.4,99.0 37.8,105.2 41.3,91.4 44.7,73.8 48.2,55.1 51.6,41.1 55.0,47.7 58.5,34.0 61.9,23.5 65.4,51.2 68.8,59.5 72.2,55.8 75.7,45.4 79.1,52.3 82.6,38.2 86.0,54.2 89.4,64.5 92.9,62.5 96.3,62.9 99.8,51.8 103.2,92.0 106.6,111.1 110.1,120.3 113.5,170.0 117.0,170.2 120.4,181.2 123.8,160.1 127.3,144.7 130.7,146.5 134.2,145.6 137.6,164.6 141.0,147.0 144.5,166.4 147.9,140.3 151.4,140.1 154.8,143.4 158.2,167.9 161.7,142.4 165.1,131.5 168.6,161.2 172.0,176.6 175.4,162.9 178.9,163.4 182.3,154.8 185.8,140.3 189.2,146.6 192.6,146.8 196.1,152.7 199.5,152.3 203.0,170.6 206.4,178.4 209.8,161.4 213.3,157.0 216.7,157.8 220.2,158.3 223.6,168.5 227.0,152.9 230.5,174.5 233.9,181.6 237.4,192.1 240.8,219.6 244.2,216.2 247.7,199.1 251.1,198.8 254.6,199.8 258.0,198.3 261.4,197.3 264.9,181.5 268.3,188.3 271.8,204.5 275.2,171.8 278.6,170.5 282.1,145.3 285.5,141.8 289.0,131.0 292.4,116.4 295.8,107.9 299.3,95.5 302.7,121.7 306.2,65.3 309.6,68.2 313.0,87.0 316.5,90.4 319.9,88.6 323.4,80.4 326.8,69.5 330.2,63.1 333.7,60.7 337.1,59.7 340.6,45.2 344.0,45.6 347.4,49.4 350.9,54.4 354.3,53.5 357.8,63.2 361.2,68.3 364.6,74.2 368.1,67.7 371.5,61.2 375.0,34.6 378.4,22.0 381.8,33.1 385.3,91.2 388.7,97.6 392.2,76.2 395.6,55.6 399.0,68.9 402.5,73.4 405.9,111.4 409.4,100.3 412.8,110.9 416.2,116.9 419.7,122.4 423.1,125.5 426.6,124.8 430.0,132.5 433.4,115.4 436.9,123.4 440.3,111.8 443.8,115.7 447.2,112.6 450.6,124.0 454.1,124.9 457.5,134.0 461.0,135.5 464.4,124.6 467.8,146.9 471.3,140.4 474.7,147.6 478.2,150.3 481.6,139.0 485.0,136.2 488.5,151.2 491.9,161.4 495.4,162.2 498.8,172.7 502.2,214.7 505.7,222.2 509.1,208.6 512.6,223.3 516.0,228.5 519.4,228.6 522.9,208.7 526.3,215.3 529.8,228.3 533.2,230.1 536.6,209.0 540.1,204.7 543.5,189.6 547.0,193.5 550.4,186.9 553.8,174.1 557.3,179.6 560.7,180.6 564.2,178.8 567.6,179.5 571.0,167.0 574.5,177.6 577.9,188.9 581.4,193.0 584.8,197.2 588.2,197.3 591.7,201.6 595.1,183.3 598.6,181.7 602.0,111.4 605.4,139.9 608.9,143.8 612.3,175.6 615.8,174.1 619.2,173.7 622.6,202.5 626.1,204.8 629.5,203.3 633.0,198.2 636.4,197.9 639.8,218.4 643.3,236.0 646.7,222.2 650.2,218.7 653.6,213.9 657.0,192.2 660.5,182.7 663.9,177.8 667.4,162.6 670.8,161.5 674.2,172.0 677.7,175.2 681.1,149.8 684.6,78.5 688.0,79.3 691.4,81.1 694.9,59.7 698.3,62.9 701.8,69.2 705.2,53.5 708.6,63.1 712.1,73.4 715.5,92.1 719.0,107.2 722.4,124.5 725.8,124.6 729.3,133.5 732.7,128.9 736.2,165.7 739.6,155.9 743.0,124.9 746.5,99.1 749.9,89.5 753.4,78.9 756.8,107.9 760.2,109.8 763.7,113.9 767.1,113.8 770.6,142.9 774.0,129.9 777.4,108.7 780.9,117.7 784.3,114.9 787.8,114.2 791.2,123.8 794.6,141.6 798.1,149.0 801.5,151.0 805.0,154.9 808.4,199.5 811.8,160.0 815.3,175.6 818.7,188.0 822.2,168.8 825.6,159.4 829.0,148.5 832.5,159.5 835.9,161.3 839.4,186.3 842.8,194.7 846.2,169.2 849.7,121.0 853.1,140.2 856.6,149.7 860.0,125.9" fill="none" stroke="#f87171" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>Why it's on this list</h2><p>Down 15% from its 52-week high of $534.56, trading at 51% of its 52-week range. 20-day momentum is -0.4% — easing, inside the screen's not-in-freefall limit. RSI 55 says washed out rather than euphoric, and $872M of average daily dollar volume makes it a large, liquid name — the dip is in the price, screened against evidence the business itself is broken.</p></section>
+<section><h2>Analyst consensus</h2><p><span class="chip b">Moderate Buy</span> · average target $575</p><p></p></section>
+<section><h2>Research depth</h2><p class='muted'>This name entered via the quantitative screen and carries aggregator consensus data. The ★ names on the list carry full hand-researched briefs (dip cause, business pulse, buzz, risks).</p></section>
+<section><h2>🏦 Professional lens</h2><p>Graded in the professional pool but outside its Top 50</p><p><span class="fgrade chip h" title="Profitability">Prof C</span> <span class="fgrade chip b" title="Revisions">Revi B</span> <span class="fgrade chip r" title="Value">Valu F</span> <span class="fgrade chip r" title="Safety">Safe D+</span> <span class="fgrade chip r" title="Growth">Grow D</span></p><p>Piotroski F-score <b>5/9</b> · FCF yield <b>1.8%</b> · net debt/EBITDA <b>3.4×</b> · avg EPS surprise (last 4) <b>+8.6%</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Quality: Piotroski F-score slips below 3 (now 5/9).</li><li>Balance sheet: net debt/EBITDA rises above 4.9× (now 3.4×).</li><li>Cash flow: free cash flow turns negative on a trailing-year basis.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>🔬 Research verdict</h2><p><span class='chip h' style='font-size:15px'>HOLD</span> <span class='muted'>deep-researched 2026-10-25 · Dip Top 50 #29</span></p><p>Synopsys is executing — Q3 FY26 revenue +42.4% to $2.477B with an EPS beat, Design IP back to +11% growth, and FY27 guidance ($11.10–11.20B revenue, $19.04–19.12 adj. EPS) set above consensus at the Sept 30 Investor Day. But at $430.14 the multiple still prices strong execution (~26x forward adjusted, ~78x trailing GAAP amid Ansys purchase-accounting drag), and China/export-control exposure plus ~$10B of acquisition debt keep three legs at mixed — short of the 4-pass BUY bar.</p><div class='tablewrap'><table><thead><tr><th>Rubric leg</th><th>Finding</th><th>Evidence</th></tr></thead><tbody><tr><td style='text-transform:capitalize'>catalyst</td><td><span class='chip sb'>pass</span></td><td>Q4 FY26 earnings Dec 2, 2026 (guided revenue $2.53–2.58B), a $1B buyback authorization, and AWS (>$1B) / OpenAI / Nvidia partnership ramps</td></tr><tr><td style='text-transform:capitalize'>quality</td><td><span class='chip sb'>pass</span></td><td>Q3 FY26 revenue $2.477B (+42.4%) and EPS $3.91 both beat; Design IP recovered to +11% YoY; FY27 guidance issued above consensus; backlog ~$11B</td></tr><tr><td style='text-transform:capitalize'>risk</td><td><span class='chip h'>mixed</span></td><td>China is roughly 15–20% of revenue with U.S. export controls on advanced EDA a persistent drag; ~$10B of Ansys-related debt and GAAP margin dilution from purchase accounting; no existential threat</td></tr><tr><td style='text-transform:capitalize'>sector</td><td><span class='chip h'>mixed</span></td><td>Semis are map #3 Negative/Severe, but EDA is a recurring-revenue toll road on design complexity and AI custom-silicon demand is a structural tailwind — a genuine offset, partly offset itself by the chip-cycle downturn</td></tr><tr><td style='text-transform:capitalize'>valuation</td><td><span class='chip h'>mixed</span></td><td>$430.14 is −20% vs the $539.48 high but still ~26x forward adjusted EPS and ~78x trailing GAAP — a premium that requires sustained cash growth to justify; consensus target ~$584 is crowd context</td></tr></tbody></table></div><p style='margin-top:10px'><b>Key risks:</b></p><ul><li>Tighter U.S. export controls or weaker China demand hitting EDA/IP revenue again, as in the Sept 2025 Design IP miss that crashed the stock 36% in a session</li><li>Ansys integration/cross-sell execution falling short of the $400M synergy targets while leverage limits buyback flexibility</li></ul><p><b>What would change this verdict:</b> A Dec 2 beat-and-raise with strong cash conversion and visible debt paydown would lift valuation/risk toward BUY; another Design IP contraction or new export restrictions would push toward SELL.</p><p style='margin-top:10px'><b>Evidence — sources behind this card:</b></p><ul class='srcs'><li><a href='https://tickeron.com/earnings/SNPS/' target='_blank' rel='noopener'>Synopsys (SNPS) Earnings Preview: Q4 on Dec 2, Q3 beat detail — Tickeron</a> <span class='dom'>tickeron.com</span></li><li><a href='http://tickeron.com/ticker/SNPS/forecasts-predictions/' target='_blank' rel='noopener'>Synopsys Stock Forecast: FY27 guidance $11.10–11.20B, Ansys synergies — Tickeron</a> <span class='dom'>tickeron.com</span></li><li><a href='https://www.defenseworld.net/2026/10/10/synopsys-inc-snps-holdings-decreased-by-gamma-investing-llc.html' target='_blank' rel='noopener'>Synopsys news summary: BofA Buy/$600, consensus target ~$584, Q3 fundamentals — Defense World</a> <span class='dom'>defenseworld.net</span></li><li><a href='https://www.insidermonkey.com/news/synopsys-snps-has-a-strong-design-business-is-its-growth-worth-the-premium-1847113/' target='_blank' rel='noopener'>Synopsys Has a Strong Design Business. Is Its Growth Worth the Premium? — Insider Monkey</a> <span class='dom'>insidermonkey.com</span></li><li><a href='https://markets.financialcontent.com/pentictonherald/article/finterra-2026-3-6-silicon-to-systems-the-2026-deep-dive-on-synopsys-snps-following-the-ansys-transformation' target='_blank' rel='noopener'>Silicon to Systems: 2026 Deep-Dive on Synopsys — China exposure 15–20%, leverage, valuation sensitivity</a> <span class='dom'>markets.financialcontent.com</span></li></ul><p class='muted'>A structured research verdict from public sources, not a trade instruction.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/SNPS" target="_blank" rel="noopener">Yahoo Finance — SNPS</a> ·
+<a href="https://stockanalysis.com/stocks/snps/" target="_blank" rel="noopener">StockAnalysis — SNPS</a> ·
+<a href="https://www.google.com/finance/quote/SNPS:NASDAQ" target="_blank" rel="noopener">Google Finance — SNPS</a></p>
+<p class="muted">Data: Yahoo Finance daily bars, Nasdaq earnings calendar, SEC EDGAR, aggregator
+analyst consensus (curated). Research and education only — not investment advice.</p></section>
+</main></div></body></html>
