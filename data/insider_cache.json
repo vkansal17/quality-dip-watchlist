@@ -544,12 +544,12 @@
   "sell_val": 2139794
  },
  "NXT": {
-  "asof": "2026-12-09",
+  "asof": "2026-12-16",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
-  "sellers": 9,
-  "sell_val": 50038679
+  "sellers": 8,
+  "sell_val": 48544896
  },
  "OLED": {
   "asof": "2026-12-10",
@@ -936,7 +936,7 @@
   "sell_val": 15284
  },
  "BOH": {
-  "asof": "2026-12-09",
+  "asof": "2026-12-16",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -952,7 +952,7 @@
   "sell_val": 5202490
  },
  "HWC": {
-  "asof": "2026-12-09",
+  "asof": "2026-12-16",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1080,7 +1080,7 @@
   "sell_val": 1177334
  },
  "MLKN": {
-  "asof": "2026-12-09",
+  "asof": "2026-12-16",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
