@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADP — Automatic Data Processing · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab active" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../holds.html">← Back to The Bench</a></p>
+<h1>ADP — Automatic Data Processing</h1>
+<div class="sub">
+· Top 50 Holds — research bench</div>
+<div><span class="price">$306.51</span>
+<span class="up" style="font-size:17px">+0.53% today</span>
+<span class="muted"> · as of 2026-12-17 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-4.8%</div><div class="l">vs 52w high ($321.89)</div></div><div class="kpi"><div class="v ">88%</div><div class="l">of 52w range (low $188.79)</div></div><div class="kpi"><div class="v ">48</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v up">+0.3%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v up">+1.8%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v up">+17.5%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">20.2%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">30.7</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v dn">-4%</div><div class="l">VPT trend (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $321.89</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $188.79</text><polyline points="0.0,119.9 3.4,124.8 6.9,121.9 10.3,126.3 13.8,124.6 17.2,123.4 20.6,122.1 24.1,122.3 27.5,126.0 31.0,133.0 34.4,125.8 37.8,119.7 41.3,119.5 44.7,112.4 48.2,111.8 51.6,117.0 55.0,126.2 58.5,123.9 61.9,121.2 65.4,120.8 68.8,129.4 72.2,126.3 75.7,121.7 79.1,124.9 82.6,124.4 86.0,130.3 89.4,136.5 92.9,144.1 96.3,142.7 99.8,141.5 103.2,161.6 106.6,162.2 110.1,163.3 113.5,167.6 117.0,175.2 120.4,176.9 123.8,189.7 127.3,202.0 130.7,198.5 134.2,196.9 137.6,190.3 141.0,192.3 144.5,194.7 147.9,208.8 151.4,208.8 154.8,195.1 158.2,188.5 161.7,194.9 165.1,193.9 168.6,191.8 172.0,190.4 175.4,181.5 178.9,175.8 182.3,180.9 185.8,190.0 189.2,197.1 192.6,206.0 196.1,204.3 199.5,203.3 203.0,202.3 206.4,204.7 209.8,200.8 213.3,204.0 216.7,202.4 220.2,210.1 223.6,214.6 227.0,210.7 230.5,216.0 233.9,209.2 237.4,212.9 240.8,215.9 244.2,211.5 247.7,211.0 251.1,212.2 254.6,216.7 258.0,224.4 261.4,236.0 264.9,225.4 268.3,225.9 271.8,222.9 275.2,217.3 278.6,217.2 282.1,214.1 285.5,213.4 289.0,215.3 292.4,220.3 295.8,223.6 299.3,222.4 302.7,219.3 306.2,193.8 309.6,198.8 313.0,195.1 316.5,199.8 319.9,200.9 323.4,206.4 326.8,195.3 330.2,197.1 333.7,199.2 337.1,195.8 340.6,204.1 344.0,204.5 347.4,194.7 350.9,181.1 354.3,185.1 357.8,184.7 361.2,185.7 364.6,177.3 368.1,188.5 371.5,189.6 375.0,186.0 378.4,182.9 381.8,163.7 385.3,167.8 388.7,173.4 392.2,167.6 395.6,166.6 399.0,171.2 402.5,167.9 405.9,168.0 409.4,176.5 412.8,175.8 416.2,180.6 419.7,182.6 423.1,187.8 426.6,188.4 430.0,194.5 433.4,185.0 436.9,186.0 440.3,191.8 443.8,180.1 447.2,177.8 450.6,179.5 454.1,160.5 457.5,150.0 461.0,154.5 464.4,144.7 467.8,151.5 471.3,151.6 474.7,150.6 478.2,135.9 481.6,143.3 485.0,141.7 488.5,127.0 491.9,129.1 495.4,129.2 498.8,143.7 502.2,148.6 505.7,149.0 509.1,137.4 512.6,129.6 516.0,114.8 519.4,100.0 522.9,115.3 526.3,111.1 529.8,105.8 533.2,104.4 536.6,105.3 540.1,99.8 543.5,103.3 547.0,99.5 550.4,103.7 553.8,106.5 557.3,95.4 560.7,100.7 564.2,111.8 567.6,106.5 571.0,93.8 574.5,90.6 577.9,88.0 581.4,84.5 584.8,84.9 588.2,87.1 591.7,81.8 595.1,77.3 598.6,79.4 602.0,83.7 605.4,87.5 608.9,83.7 612.3,93.2 615.8,108.7 619.2,113.1 622.6,109.7 626.1,108.2 629.5,94.8 633.0,94.9 636.4,100.3 639.8,101.8 643.3,103.5 646.7,105.5 650.2,106.0 653.6,115.6 657.0,116.5 660.5,115.6 663.9,118.6 667.4,118.6 670.8,124.6 674.2,115.1 677.7,125.2 681.1,121.1 684.6,117.7 688.0,115.1 691.4,104.3 694.9,104.0 698.3,99.3 701.8,95.9 705.2,88.8 708.6,80.3 712.1,75.0 715.5,78.0 719.0,68.9 722.4,66.0 725.8,44.4 729.3,50.5 732.7,55.4 736.2,68.3 739.6,80.7 743.0,79.6 746.5,67.1 749.9,59.2 753.4,63.6 756.8,51.5 760.2,45.7 763.7,51.8 767.1,53.9 770.6,48.4 774.0,47.0 777.4,44.5 780.9,41.2 784.3,35.6 787.8,43.9 791.2,48.2 794.6,55.3 798.1,54.4 801.5,53.8 805.0,39.8 808.4,30.3 811.8,26.0 815.3,32.8 818.7,37.2 822.2,29.6 825.6,32.7 829.0,24.9 832.5,24.1 835.9,22.3 839.4,22.0 842.8,30.9 846.2,39.0 849.7,43.7 853.1,56.1 856.6,49.3 860.0,46.7" fill="none" stroke="#34d399" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>🏦 Professional lens</h2><p>Graded in the professional pool but outside its Top 50</p><p><span class="fgrade chip b" title="Profitability">Prof B</span> <span class="fgrade chip r" title="Value">Valu D</span> <span class="fgrade chip r" title="Safety">Safe D+</span> <span class="fgrade chip h" title="Growth">Grow C</span></p><p>Piotroski F-score <b>6/9</b> · net debt/EBITDA <b>0.1×</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Quality: Piotroski F-score slips below 4 (now 6/9).</li><li>Price structure: a weekly close below the 52-week low of $188.79 — structure break, not noise.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>🔬 Research verdict</h2><p><span class='chip h' style='font-size:15px'>HOLD</span> <span class='muted'>deep-researched 2026-10-25 · 🌐 Employment & Labor · Pro pool #398 (D-)</span></p><p>The payroll origin name is executing exactly as the theme requires: fiscal 2026 revenue rose 7% to $21.9B, adjusted EPS rose 11% to $11.12, and fiscal 2027 guidance (revenue +5–6%, adjusted EPS +9–11%) was set with no deterioration — but US pays per control grew only 1% and PEO worksite employees 2%, showing the cooling labor market in its own volumes. At $304.16, essentially at its 52-week high and ~25x the FY27 EPS guide of $12.12–12.34, the price already pays full value for that steadiness, so only three legs pass.</p><div class='tablewrap'><table><thead><tr><th>Rubric leg</th><th>Finding</th><th>Evidence</th></tr></thead><tbody><tr><td style='text-transform:capitalize'>catalyst</td><td><span class='chip sb'>pass</span></td><td>Fiscal Q1 2027 results on Oct 28, 2026 (consensus EPS $2.77, revenue $5.48B) test whether FY27 guidance holds in a +29k-payroll environment</td></tr><tr><td style='text-transform:capitalize'>quality</td><td><span class='chip sb'>pass</span></td><td>FY26 revenue +7% to $21.9B, adj. EPS +11% to $11.12, Q4 EPS $2.64 beat consensus $2.59, and FY27 guidance implies continued growth — no deterioration</td></tr><tr><td style='text-transform:capitalize'>risk</td><td><span class='chip sb'>pass</span></td><td>Debt/equity ~0.82, current ratio ~1.05, ~20% net margin and client-funds interest income that benefits from higher rates — no leverage, liquidity or cliff concern</td></tr><tr><td style='text-transform:capitalize'>sector</td><td><span class='chip h'>mixed</span></td><td>Payroll/HCM sits outside the map's severe-negative sectors, but the theme's own headwind is visible: pays per control +1% and PEO worksite employees ~775k (+2%) cap volume growth while hiring cools</td></tr><tr><td style='text-transform:capitalize'>valuation</td><td><span class='chip h'>mixed</span></td><td>$304.16 is ~1% below the 52-week high and ~25x FY27 guided EPS (~$12.23 mid) for 5–6% guided revenue growth — full multiple, no dip compensation</td></tr></tbody></table></div><p style='margin-top:10px'><b>Key risks:</b></p><ul><li>A further leg down in US employment or pays per control turns the 5–6% revenue guide into a cut, which at ~25x would de-rate quickly</li><li>Zero-margin PEO pass-throughs and slowing organic growth (the stock lagged the S&P over the past year) cap the upside the multiple assumes</li></ul><p><b>What would change this verdict:</b> A Q1 FY27 print reaffirming guidance with pays per control re-accelerating toward 2%+, or a pullback toward ~21–22x forward EPS, would support BUY; a guidance trim would break the quality leg.</p><p style='margin-top:10px'><b>Evidence — sources behind this card:</b></p><ul class='srcs'><li><a href='https://kalkine.com/news/earnings/what-adp-nasdaqadp-reported-for-fiscal-2026-and-what-to-watch-when-q1-earnings-arrive-october-28' target='_blank' rel='noopener'>What ADP Reported for Fiscal 2026 and What to Watch When Q1 Earnings Arrive October 28 — Kalkine</a> <span class='dom'>kalkine.com</span></li><li><a href='https://www.defenseworld.net/2026/10/21/automatic-data-processing-adp-projected-to-announce-quarterly-earnings-on-wednesday.html' target='_blank' rel='noopener'>Automatic Data Processing Projected to Announce Quarterly Earnings on Wednesday — Defense World</a> <span class='dom'>defenseworld.net</span></li><li><a href='https://www.barchart.com/story/news/8314843/automatic-data-processings-quarterly-earnings-preview-what-you-need-to-know' target='_blank' rel='noopener'>Automatic Data Processing's Quarterly Earnings Preview — Barchart</a> <span class='dom'>barchart.com</span></li><li><a href='https://www.marketbeat.com/earnings/reports/2026-10-28-automatic-data-processing-inc-stock/' target='_blank' rel='noopener'>ADP Q1 2027 Earnings Date, Time & Estimates — MarketBeat</a> <span class='dom'>marketbeat.com</span></li></ul><p class='muted'>A structured research verdict from public sources, not a trade instruction.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/ADP" target="_blank" rel="noopener">Yahoo Finance — ADP</a> ·
+<a href="https://stockanalysis.com/stocks/adp/" target="_blank" rel="noopener">StockAnalysis — ADP</a></p>
+<p class="muted">Research and education only — not investment advice.</p></section>
+</main></div></body></html>

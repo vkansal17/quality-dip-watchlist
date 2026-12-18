@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NVR — NVR · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab active" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../skin.html">← Back to Skin in the Game</a></p>
+<h1>NVR — NVR</h1>
+<div class="sub">
+· Skin in the Game — daily screen #20</div>
+<div><span class="price">$5,015.57</span>
+<span class="up" style="font-size:17px">+1.94% today</span>
+<span class="muted"> · as of 2026-12-17 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-38.1%</div><div class="l">vs 52w high ($8,097.25)</div></div><div class="kpi"><div class="v ">3%</div><div class="l">of 52w range (low $4,920.13)</div></div><div class="kpi"><div class="v ">32</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v dn">-10.9%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v dn">-9.4%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v dn">-33.7%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">35.6%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">11.5</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v dn">-18%</div><div class="l">VPT trend (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $8,097.25</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $4,920.13</text><polyline points="0.0,58.1 3.4,69.0 6.9,69.2 10.3,73.1 13.8,70.0 17.2,70.2 20.6,72.0 24.1,73.9 27.5,76.2 31.0,77.1 34.4,74.3 37.8,79.8 41.3,86.0 44.7,69.9 48.2,56.7 51.6,56.0 55.0,50.6 58.5,56.8 61.9,53.9 65.4,58.1 68.8,59.8 72.2,42.2 75.7,44.6 79.1,52.5 82.6,51.1 86.0,62.2 89.4,53.7 92.9,53.9 96.3,53.1 99.8,47.5 103.2,44.0 106.6,26.8 110.1,25.5 113.5,27.9 117.0,36.5 120.4,22.2 123.8,22.0 127.3,22.1 130.7,61.7 134.2,67.5 137.6,60.7 141.0,60.5 144.5,56.8 147.9,65.1 151.4,61.9 154.8,76.8 158.2,66.7 161.7,61.0 165.1,67.9 168.6,71.6 172.0,79.0 175.4,90.9 178.9,98.7 182.3,104.5 185.8,110.5 189.2,122.1 192.6,133.7 196.1,131.8 199.5,125.1 203.0,123.1 206.4,130.7 209.8,135.1 213.3,138.4 216.7,127.5 220.2,129.6 223.6,126.1 227.0,127.5 230.5,132.9 233.9,129.6 237.4,123.5 240.8,118.5 244.2,118.6 247.7,115.1 251.1,130.1 254.6,112.4 258.0,109.5 261.4,112.7 264.9,110.6 268.3,106.4 271.8,111.6 275.2,115.9 278.6,95.8 282.1,89.4 285.5,100.4 289.0,122.1 292.4,118.2 295.8,129.3 299.3,130.8 302.7,133.5 306.2,149.3 309.6,142.0 313.0,152.9 316.5,167.8 319.9,163.0 323.4,156.5 326.8,162.7 330.2,165.0 333.7,169.3 337.1,177.0 340.6,182.1 344.0,184.8 347.4,192.7 350.9,182.3 354.3,178.5 357.8,163.9 361.2,160.0 364.6,160.8 368.1,161.1 371.5,156.7 375.0,152.5 378.4,156.2 381.8,155.1 385.3,151.1 388.7,155.2 392.2,151.3 395.6,151.0 399.0,150.4 402.5,135.9 405.9,142.7 409.4,131.0 412.8,138.0 416.2,140.7 419.7,133.8 423.1,144.7 426.6,130.2 430.0,139.5 433.4,137.0 436.9,111.7 440.3,108.4 443.8,107.5 447.2,108.0 450.6,108.5 454.1,119.9 457.5,112.7 461.0,116.5 464.4,116.5 467.8,134.4 471.3,131.5 474.7,131.0 478.2,133.8 481.6,137.7 485.0,129.7 488.5,116.0 491.9,130.3 495.4,133.2 498.8,141.3 502.2,139.7 505.7,152.8 509.1,135.3 512.6,142.3 516.0,131.5 519.4,137.5 522.9,143.8 526.3,153.4 529.8,149.5 533.2,145.3 536.6,138.6 540.1,142.7 543.5,137.0 547.0,143.6 550.4,134.3 553.8,143.5 557.3,138.0 560.7,142.5 564.2,143.1 567.6,146.5 571.0,135.1 574.5,143.1 577.9,139.1 581.4,136.5 584.8,134.0 588.2,138.5 591.7,138.6 595.1,136.6 598.6,142.0 602.0,144.7 605.4,141.2 608.9,138.1 612.3,143.1 615.8,155.4 619.2,150.6 622.6,157.3 626.1,152.4 629.5,143.1 633.0,145.9 636.4,150.7 639.8,146.9 643.3,153.1 646.7,150.5 650.2,140.4 653.6,147.0 657.0,147.4 660.5,143.2 663.9,145.2 667.4,147.5 670.8,152.9 674.2,154.8 677.7,163.7 681.1,165.3 684.6,160.1 688.0,167.9 691.4,163.1 694.9,170.1 698.3,180.1 701.8,176.9 705.2,181.2 708.6,167.2 712.1,168.7 715.5,174.8 719.0,164.8 722.4,170.0 725.8,155.8 729.3,164.4 732.7,181.6 736.2,176.3 739.6,177.2 743.0,162.0 746.5,166.1 749.9,145.4 753.4,161.6 756.8,137.9 760.2,135.4 763.7,143.2 767.1,140.5 770.6,160.8 774.0,170.3 777.4,175.8 780.9,173.1 784.3,177.2 787.8,187.9 791.2,188.3 794.6,197.3 798.1,199.1 801.5,192.7 805.0,172.1 808.4,162.1 811.8,160.9 815.3,172.8 818.7,180.8 822.2,182.5 825.6,187.1 829.0,185.7 832.5,192.3 835.9,200.1 839.4,192.6 842.8,206.8 846.2,209.1 849.7,217.0 853.1,234.4 856.6,236.0 860.0,229.6" fill="none" stroke="#f87171" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>🤝 Skin in the Game — daily screen</h2><p>Qualifies at #20 on the daily re-screen: <b>38.1% below its 52-week high</b>, EV/EBITDA <b>8.5×</b> vs 11.6× a year ago, net debt/EBITDA 0.0×, free cash flow $1,097M — and the signature gate: <b>2 distinct open-market insider buyers, $478,880</b> bought in the last 12 months.</p><p>Insider record (SEC Form 4, last 12 months): <b>2 open-market buyer(s), $478,880</b>, most recent 2026-08-07; 2 seller(s), $9,012,736.</p><p class='muted'>Membership is mechanical and re-screened daily (fallen + cheap, compressing multiple + survivability + a verified insider cluster). Brand and turnaround judgments are not part of the screen — where a hand-researched scorecard exists it appears below as a separate, dated layer.</p></section>
+<section><h2>🏦 Professional lens</h2><p>Graded in the professional pool but outside its Top 50</p><p><span class="fgrade chip b" title="Profitability">Prof B</span> <span class="fgrade chip b" title="Value">Valu B</span> <span class="fgrade chip r" title="Safety">Safe D-</span> <span class="fgrade chip r" title="Growth">Grow D-</span></p><p>Piotroski F-score <b>4/9</b> · FCF yield <b>7.1%</b> · net debt/EBITDA <b>0.0×</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Quality: Piotroski F-score slips below 3 (now 4/9).</li><li>Price structure: a weekly close below the 52-week low of $4,920.13 — structure break, not noise.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>🔬 Research verdict</h2><p><span class='chip r' style='font-size:15px'>SELL</span> <span class='muted'>deep-researched 2026-10-25 · 🌐 Economics & Growth · Dip pool #67 · Pro pool #532 (F)</span></p><p>The housing cycle is biting the model directly: Q3 2026 net income fell 27%, diluted EPS of $89.45 missed the ~$102.77 consensus, new orders and settlements each fell 7%, gross margin compressed to 18.3% from 21.0% on lot costs and affordability pricing pressure, and cancellations rose to 21%. Backlog units grew 10% but at lower average prices ($453,000 vs $479,500), so there is no evidenced company-specific offset to map #4's Negative/Severe housing backdrop. The fortress balance sheet and buyback keep risk at pass, but quality and sector both fail, which is a SELL under the rubric.</p><div class='tablewrap'><table><thead><tr><th>Rubric leg</th><th>Finding</th><th>Evidence</th></tr></thead><tbody><tr><td style='text-transform:capitalize'>quality</td><td><span class='chip r'>fail</span></td><td>Q3 net income -27%, EPS $89.45 missed ~$102.77 consensus, orders -7%, settlements -7%, gross margin 18.3% vs 21.0%, plus $24.8M land-deposit impairments — volumes and margins both deteriorating</td></tr><tr><td style='text-transform:capitalize'>valuation</td><td><span class='chip h'>mixed</span></td><td>$5,983.68 is -26.1% off the high but still ~18x annualized earnings that are falling; a de-rating on shrinking EPS is not yet a discount — consensus target ~$6,810 is crowd context</td></tr><tr><td style='text-transform:capitalize'>sector</td><td><span class='chip r'>fail</span></td><td>Map #4 housing Negative/Severe (mortgage ~7.40%, affordability stress) and NVR is a pure play on it; the backlog offset is weak evidence — units +10% at lower prices with cancellations up to 21%</td></tr><tr><td style='text-transform:capitalize'>risk</td><td><span class='chip sb'>pass</span></td><td>Asset-light lot-option model, $1.09B homebuilding cash vs $908M senior notes, $1.23B of buybacks in nine months and shares down ~7.6% YoY — solvency is not the issue</td></tr><tr><td style='text-transform:capitalize'>catalyst</td><td><span class='chip h'>mixed</span></td><td>NVR gives no guidance; the Q4 print and any mortgage-rate relief are checkpoints rather than identified drivers, and nothing company-specific is scheduled within two quarters</td></tr></tbody></table></div><p style='margin-top:10px'><b>Key risks:</b></p><ul><li>Order and margin deterioration extends if mortgage rates stay near 7.4% and lot costs keep rising faster than prices</li><li>Rising cancellations (21%) convert the enlarged backlog into fewer settlements than headline units imply</li></ul><p><b>What would change this verdict:</b> Two quarters of order growth with gross margin stabilizing above ~20% would clear quality toward HOLD; continued double-digit EPS declines keep the SELL.</p><p style='margin-top:10px'><b>Evidence — sources behind this card:</b></p><ul class='srcs'><li><a href='https://www.lesprom.com/en/news/NVR_Q3_net_income_falls_27_as_homebuilding_margin_narrows_124823/' target='_blank' rel='noopener'>NVR Q3 net income falls 27% as homebuilding margin narrows — Lesprom</a> <span class='dom'>lesprom.com</span></li><li><a href='https://zolmax.com/investing/nvr-nyse-nvr-slips-on-lower-revenue-but-backlog-edges-higher/12042785.html' target='_blank' rel='noopener'>NVR slips on lower revenue, but backlog edges higher — Zolmax</a> <span class='dom'>zolmax.com</span></li><li><a href='https://kalkine.ca/news/general-news/why-did-nvr-nysenvr-miss-estimates-by-double-digits-while-its-backlog-kept-climbing' target='_blank' rel='noopener'>Why Did NVR Miss Estimates by Double Digits While Its Backlog Kept Climbing? — Kalkine</a> <span class='dom'>kalkine.ca</span></li></ul><p class='muted'>A structured research verdict from public sources, not a trade instruction.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/NVR" target="_blank" rel="noopener">Yahoo Finance — NVR</a> ·
+<a href="https://stockanalysis.com/stocks/nvr/" target="_blank" rel="noopener">StockAnalysis — NVR</a></p>
+<p class="muted">Research and education only — not investment advice.</p></section>
+</main></div></body></html>

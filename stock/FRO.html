@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRO — Frontline Plc · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab active" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../index.html">← Back to Quality Dips</a></p>
+<h1>FRO — Frontline Plc</h1>
+<div class="sub">
+· Rank #33 on today's list</div>
+<div><span class="price">$45.09</span>
+<span class="up" style="font-size:17px">+4.33% today</span>
+<span class="muted"> · as of 2026-12-17 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-23.8%</div><div class="l">vs 52w high ($59.19)</div></div><div class="kpi"><div class="v ">63%</div><div class="l">of 52w range (low $20.58)</div></div><div class="kpi"><div class="v ">45</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v up">+1.5%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v up">+3.0%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v up">+105.0%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">55.4%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">—</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v up">+4%</div><div class="l">VPT trend (20d)</div></div><div class="kpi"><div class="v ">—</div><div class="l">ROIC (SEC filings)</div></div><div class="kpi"><div class="v ">$141M</div><div class="l">Avg daily $ volume (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $59.19</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $20.58</text><polyline points="0.0,228.1 3.4,229.7 6.9,229.0 10.3,230.8 13.8,231.3 17.2,229.2 20.6,227.4 24.1,229.7 27.5,229.1 31.0,236.0 34.4,234.8 37.8,230.3 41.3,218.9 44.7,214.7 48.2,211.6 51.6,210.6 55.0,205.8 58.5,205.3 61.9,206.2 65.4,204.4 68.8,206.4 72.2,203.9 75.7,209.8 79.1,205.6 82.6,202.2 86.0,200.2 89.4,194.5 92.9,193.2 96.3,191.7 99.8,191.8 103.2,190.2 106.6,193.8 110.1,194.9 113.5,187.3 117.0,188.8 120.4,189.1 123.8,183.1 127.3,185.5 130.7,178.7 134.2,175.4 137.6,165.6 141.0,162.6 144.5,157.6 147.9,155.6 151.4,147.7 154.8,148.0 158.2,143.4 161.7,139.7 165.1,130.5 168.6,144.2 172.0,149.0 175.4,156.5 178.9,158.5 182.3,153.4 185.8,154.7 189.2,164.4 192.6,179.5 196.1,182.8 199.5,173.6 203.0,176.6 206.4,171.8 209.8,167.8 213.3,171.8 216.7,162.6 220.2,153.6 223.6,163.0 227.0,164.0 230.5,163.6 233.9,165.0 237.4,156.9 240.8,157.0 244.2,147.2 247.7,147.9 251.1,156.2 254.6,149.7 258.0,157.1 261.4,159.7 264.9,157.0 268.3,160.7 271.8,153.4 275.2,155.2 278.6,144.3 282.1,145.2 285.5,154.0 289.0,158.0 292.4,156.6 295.8,152.8 299.3,150.6 302.7,149.9 306.2,149.0 309.6,147.8 313.0,144.9 316.5,144.7 319.9,138.9 323.4,141.1 326.8,138.8 330.2,131.1 333.7,138.6 337.1,136.5 340.6,143.9 344.0,144.6 347.4,146.9 350.9,140.9 354.3,142.6 357.8,134.2 361.2,137.0 364.6,144.3 368.1,147.4 371.5,153.5 375.0,158.6 378.4,157.9 381.8,156.9 385.3,157.8 388.7,159.1 392.2,160.7 395.6,155.1 399.0,156.0 402.5,149.0 405.9,149.0 409.4,144.3 412.8,133.5 416.2,131.5 419.7,131.6 423.1,134.7 426.6,123.2 430.0,119.6 433.4,112.4 436.9,124.4 440.3,136.8 443.8,153.2 447.2,153.6 450.6,157.2 454.1,157.7 457.5,146.4 461.0,145.7 464.4,141.3 467.8,136.9 471.3,147.4 474.7,138.7 478.2,145.4 481.6,137.3 485.0,140.0 488.5,144.0 491.9,147.8 495.4,145.4 498.8,137.0 502.2,139.7 505.7,134.7 509.1,132.3 512.6,136.2 516.0,135.1 519.4,133.2 522.9,133.4 526.3,131.9 529.8,128.9 533.2,134.1 536.6,139.6 540.1,130.8 543.5,129.8 547.0,137.0 550.4,138.7 553.8,130.7 557.3,125.5 560.7,121.7 564.2,116.3 567.6,109.0 571.0,103.7 574.5,108.6 577.9,108.0 581.4,105.9 584.8,109.2 588.2,121.7 591.7,107.6 595.1,105.1 598.6,107.4 602.0,104.4 605.4,98.3 608.9,98.3 612.3,94.4 615.8,91.7 619.2,88.4 622.6,81.8 626.1,77.3 629.5,70.1 633.0,64.1 636.4,52.6 639.8,50.6 643.3,65.1 646.7,74.0 650.2,84.5 653.6,86.5 657.0,84.2 660.5,85.5 663.9,83.5 667.4,78.9 670.8,77.0 674.2,64.4 677.7,57.7 681.1,52.2 684.6,57.6 688.0,56.0 691.4,38.2 694.9,39.1 698.3,22.0 701.8,22.8 705.2,38.2 708.6,58.9 712.1,59.1 715.5,68.9 719.0,71.2 722.4,65.8 725.8,66.2 729.3,56.6 732.7,43.9 736.2,52.0 739.6,42.3 743.0,36.6 746.5,34.7 749.9,61.4 753.4,59.4 756.8,81.4 760.2,102.3 763.7,98.3 767.1,104.6 770.6,106.9 774.0,97.7 777.4,90.9 780.9,89.7 784.3,98.2 787.8,98.9 791.2,103.9 794.6,102.0 798.1,99.5 801.5,92.6 805.0,86.6 808.4,86.0 811.8,85.9 815.3,81.7 818.7,76.2 822.2,79.4 825.6,90.1 829.0,82.2 832.5,70.6 835.9,64.2 839.4,80.0 842.8,84.9 846.2,102.1 849.7,119.7 853.1,120.8 856.6,110.5 860.0,100.2" fill="none" stroke="#34d399" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>Why it's on this list</h2><p>Down 24% from its 52-week high of $59.19, trading at 63% of its 52-week range. The fall has stabilized — 20-day momentum is +1.5% rather than still accelerating down. RSI 45 says washed out rather than euphoric, and $141M of average daily dollar volume makes it a large, liquid name — the dip is in the price, screened against evidence the business itself is broken.</p></section>
+<section><h2>Research depth</h2><p class='muted'>This name entered via the quantitative screen and carries aggregator consensus data. The ★ names on the list carry full hand-researched briefs (dip cause, business pulse, buzz, risks).</p></section>
+<section><h2>🔬 Research verdict</h2><p><span class='chip h' style='font-size:15px'>HOLD</span> <span class='muted'>deep-researched 2026-10-25 · 🌐 Geopolitics & Energy Security · Dip pool #99</span></p><p>Frontline is the purest tonne-mile beneficiary on the list: Hormuz disruption produced its best quarter ever in Q2 2026 (net profit $659.2M, VLCC spot TCEs of $152,700/day vs ~$22–26k breakevens), borrowings fell, and 86% of Q3 VLCC days were contracted at $156,900/day. But at $52.94 — up ~143% YTD and ~21% above the consensus target (crowd context) — the price capitalizes crisis rates persisting, while the dividend is explicitly a pass-through of spot earnings with no floor if routes normalize.</p><div class='tablewrap'><table><thead><tr><th>Rubric leg</th><th>Finding</th><th>Evidence</th></tr></thead><tbody><tr><td style='text-transform:capitalize'>catalyst</td><td><span class='chip sb'>pass</span></td><td>Q3 2026 results in November against 86% of VLCC days contracted at $156,900/day and 79% of Suezmax at ~$117,000, plus newbuild time charters fixed at $120,000/day</td></tr><tr><td style='text-transform:capitalize'>quality</td><td><span class='chip sb'>pass</span></td><td>Best quarterly profit in company history: Q2 net profit $659.2M ($2.96/sh), adjusted $580.2M on $943.3M revenue; VLCC/Suezmax/LR2 TCEs of $152,700/$111,500/$92,400 per day; young fleet (avg 6.6 yrs, 69% scrubber-fitted)</td></tr><tr><td style='text-transform:capitalize'>risk</td><td><span class='chip h'>mixed</span></td><td>Improved but cyclical: borrowings cut to $2,434.8M from $3,067.7M at end-2025, ~$1.2B liquidity and no maturities until 2030 — offset by pure spot-rate exposure, a variable dividend set at adjusted EPS, and ~$601M owed on Hemen-affiliated newbuilds</td></tr><tr><td style='text-transform:capitalize'>sector</td><td><span class='chip sb'>pass</span></td><td>Tanker transport sits inside map #2 oil & gas (Positive/Severe) as a direct disruption beneficiary: Hormuz closures lengthened voyages, tightened effective fleet supply, and spot VLCC rates reportedly spiked to unprecedented levels in October</td></tr><tr><td style='text-transform:capitalize'>valuation</td><td><span class='chip h'>mixed</span></td><td>$52.94 is only ~7.7x trailing earnings (Finnhub), but those are peak-cycle earnings: the shares are +143% YTD, above the ~$45.37 consensus target (crowd context), and at least one fair-value model sits near $34 — no mid-cycle margin of safety</td></tr></tbody></table></div><p style='margin-top:10px'><b>Key risks:</b></p><ul><li>Hormuz normalization collapses tonne-mile demand: spot rates spiked toward $423,000/day in March then moderated — the same leverage works in reverse, and the dividend falls with earnings</li><li>Fleet renewal/newbuild commitments to a related party (Hemen) add governance and capital-allocation questions at cycle peak asset prices</li></ul><p><b>What would change this verdict:</b> Q3 results confirming contracted rates converted to cash with further deleveraging, ideally after a price pullback toward NAV support, would support BUY; a sustained spot-rate break below ~$50,000/day VLCC would argue SELL.</p><p style='margin-top:10px'><b>Evidence — sources behind this card:</b></p><ul class='srcs'><li><a href='https://kalkine.com/news/energy/frontline-nysefro-posts-its-best-quarterly-profit-on-tanker-rates-against-the-sp-500-benchmark' target='_blank' rel='noopener'>Frontline Posts Its Best Quarterly Profit on Tanker Rates — Kalkine</a> <span class='dom'>kalkine.com</span></li><li><a href='https://files.quartr.com/reports/fcd00e98da3799bba094b330087a356c-2026-08-28-05-29-07.pdf?ref=U0E=' target='_blank' rel='noopener'>Frontline plc 2nd Quarter 2026 Results — company release via Quartr</a> <span class='dom'>files.quartr.com</span></li><li><a href='https://longbridge.com/en/news/301416784' target='_blank' rel='noopener'>Tanker Rates Hit $1.3M a Day As 9 Shipping Stocks Double in 2026 — Longbridge</a> <span class='dom'>longbridge.com</span></li><li><a href='https://simplywall.st/stocks/us/energy/nyse-fro/frontline/news/whats-behind-frontline-fro-stocks-latest-move' target='_blank' rel='noopener'>What's Behind Frontline (FRO) Stock's Latest Move? — Simply Wall St</a> <span class='dom'>simplywall.st</span></li><li><a href='https://finnhub.io/?q=%22FRO%22' target='_blank' rel='noopener'>Frontline PLC (FRO): Financial Market Data — Finnhub</a> <span class='dom'>finnhub.io</span></li></ul><p class='muted'>A structured research verdict from public sources, not a trade instruction.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/FRO" target="_blank" rel="noopener">Yahoo Finance — FRO</a> ·
+<a href="https://stockanalysis.com/stocks/fro/" target="_blank" rel="noopener">StockAnalysis — FRO</a> ·
+<a href="https://www.google.com/finance/quote/FRO:NASDAQ" target="_blank" rel="noopener">Google Finance — FRO</a></p>
+<p class="muted">Data: Yahoo Finance daily bars, Nasdaq earnings calendar, SEC EDGAR, aggregator
+analyst consensus (curated). Research and education only — not investment advice.</p></section>
+</main></div></body></html>
