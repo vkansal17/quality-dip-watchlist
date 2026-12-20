@@ -1,11 +1,11 @@
 {
  "meta": {
-  "asof": "2026-12-17",
-  "generated": "2026-12-18 13:11",
+  "asof": "2026-12-18",
+  "generated": "2026-12-20 13:10",
   "universe_n": 1650,
-  "screened": 1634,
-  "candidates": 804,
-  "spy_mom20": -1.514653159915036,
+  "screened": 1633,
+  "candidates": 805,
+  "spy_mom20": 1.6092334655490426,
   "keep_extra": [
    "HCI",
    "GPOR",
@@ -15,8 +15,8 @@
    "CF",
    "MLI",
    "PGR",
-   "TPR",
    "ADBE",
+   "TPR",
    "LRN",
    "PRDO",
    "PEGA",
@@ -29,34 +29,34 @@
    "EQT",
    "ADEA",
    "KNSL",
-   "HRMY",
-   "TTD",
    "SIGI",
    "FOXA",
-   "LPG",
+   "HRMY",
+   "TTD",
    "UPWK",
+   "LPG",
    "MCY",
    "TRN",
-   "CPF",
-   "APP",
-   "USLM",
    "LVS",
+   "USLM",
+   "CPF",
    "WT",
-   "SE",
+   "APP",
    "FHI",
+   "SE",
    "SFM",
    "INVA",
-   "FBP",
    "COLL",
+   "FBP",
    "APAM",
    "EEFT",
    "FSLR",
    "BKE",
-   "TDW",
    "PLMR",
+   "TDW",
    "INTU",
-   "FCFS",
    "BKNG",
+   "FCFS",
    "EXE",
    "APA",
    "RGA",
@@ -213,16 +213,6 @@
   },
   {
    "rank": 6,
-   "ticker": "HALO",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "Vetted Buys",
-    "Theme Buys"
-   ]
-  },
-  {
-   "rank": 7,
    "ticker": "PSX",
    "count": 3,
    "tabs": [
@@ -232,13 +222,23 @@
    ]
   },
   {
-   "rank": 8,
+   "rank": 7,
    "ticker": "SCHW",
    "count": 3,
    "tabs": [
     "Quality Dips",
     "Vetted Buys",
     "Theme Buys"
+   ]
+  },
+  {
+   "rank": 8,
+   "ticker": "SFM",
+   "count": 3,
+   "tabs": [
+    "Factor Grades",
+    "The Bench",
+    "Skin in the Game"
    ]
   }
  ]
