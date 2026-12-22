@@ -1,11 +1,11 @@
 {
  "meta": {
-  "asof": "2026-12-18",
-  "generated": "2026-12-21 13:10",
+  "asof": "2026-12-21",
+  "generated": "2026-12-22 13:10",
   "universe_n": 1650,
-  "screened": 1633,
-  "candidates": 805,
-  "spy_mom20": 1.6092334655490426,
+  "screened": 1632,
+  "candidates": 808,
+  "spy_mom20": 6.040791385691202,
   "keep_extra": [
    "HCI",
    "GPOR",
@@ -16,8 +16,8 @@
    "MLI",
    "PGR",
    "ADBE",
-   "TPR",
    "LRN",
+   "TPR",
    "PRDO",
    "PEGA",
    "CRUS",
@@ -27,36 +27,36 @@
    "PRI",
    "DECK",
    "EQT",
-   "ADEA",
    "KNSL",
+   "ADEA",
    "SIGI",
+   "TTD",
+   "LPG",
    "FOXA",
    "HRMY",
-   "TTD",
    "UPWK",
-   "LPG",
    "MCY",
    "TRN",
-   "LVS",
-   "USLM",
-   "CPF",
    "WT",
-   "APP",
+   "LVS",
+   "CPF",
+   "USLM",
    "FHI",
+   "APP",
+   "INVA",
    "SE",
    "SFM",
-   "INVA",
-   "COLL",
    "FBP",
    "APAM",
+   "COLL",
+   "BKE",
    "EEFT",
    "FSLR",
-   "BKE",
-   "PLMR",
-   "TDW",
    "INTU",
+   "TDW",
    "BKNG",
-   "FCFS",
+   "PLMR",
+   "HLI",
    "EXE",
    "APA",
    "RGA",
@@ -193,6 +193,16 @@
   },
   {
    "rank": 4,
+   "ticker": "BAC",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "Vetted Buys",
+    "Theme Buys"
+   ]
+  },
+  {
+   "rank": 5,
    "ticker": "EQT",
    "count": 3,
    "tabs": [
@@ -202,7 +212,7 @@
    ]
   },
   {
-   "rank": 5,
+   "rank": 6,
    "ticker": "EXE",
    "count": 3,
    "tabs": [
@@ -212,7 +222,17 @@
    ]
   },
   {
-   "rank": 6,
+   "rank": 7,
+   "ticker": "MSFT",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "The Bench",
+    "Most Discussed"
+   ]
+  },
+  {
+   "rank": 8,
    "ticker": "PSX",
    "count": 3,
    "tabs": [
@@ -222,23 +242,23 @@
    ]
   },
   {
-   "rank": 7,
-   "ticker": "SCHW",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "Vetted Buys",
-    "Theme Buys"
-   ]
-  },
-  {
-   "rank": 8,
+   "rank": 9,
    "ticker": "SFM",
    "count": 3,
    "tabs": [
     "Factor Grades",
     "The Bench",
     "Skin in the Game"
+   ]
+  },
+  {
+   "rank": 10,
+   "ticker": "SLB",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "The Bench",
+    "Most Discussed"
    ]
   }
  ]
