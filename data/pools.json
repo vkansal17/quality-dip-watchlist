@@ -1,10 +1,10 @@
 {
  "meta": {
   "asof": "2026-12-21",
-  "generated": "2026-12-22 13:10",
+  "generated": "2026-12-23 13:11",
   "universe_n": 1650,
   "screened": 1632,
-  "candidates": 808,
+  "candidates": 807,
   "spy_mom20": 6.040791385691202
  },
  "dip": [
@@ -172,7 +172,7 @@
   {
    "ticker": "CMCSA",
    "rank": 24,
-   "score": 71.1,
+   "score": 71.2,
    "last": 26.23,
    "off_high_pct": -19.2
   },
@@ -240,74 +240,74 @@
    "off_high_pct": -19.0
   },
   {
-   "ticker": "TYL",
-   "rank": 34,
-   "score": 70.0,
-   "last": 404.27,
-   "off_high_pct": -13.1
-  },
-  {
    "ticker": "XNCR",
-   "rank": 35,
+   "rank": 34,
    "score": 70.0,
    "last": 38.06,
    "off_high_pct": -11.2
   },
   {
    "ticker": "ACM",
-   "rank": 36,
+   "rank": 35,
    "score": 69.9,
    "last": 81.17,
    "off_high_pct": -21.8
   },
   {
    "ticker": "MSFT",
-   "rank": 37,
+   "rank": 36,
    "score": 69.8,
    "last": 458.76,
    "off_high_pct": -17.5
   },
   {
    "ticker": "HD",
-   "rank": 38,
+   "rank": 37,
    "score": 69.7,
    "last": 327.56,
    "off_high_pct": -16.2
   },
   {
    "ticker": "CLX",
-   "rank": 39,
+   "rank": 38,
    "score": 69.6,
    "last": 104.45,
    "off_high_pct": -17.9
   },
   {
    "ticker": "ESTC",
-   "rank": 40,
+   "rank": 39,
    "score": 69.6,
    "last": 80.7,
    "off_high_pct": -24.3
   },
   {
    "ticker": "TJX",
-   "rank": 41,
+   "rank": 40,
    "score": 69.5,
    "last": 136.33,
    "off_high_pct": -19.0
   },
   {
    "ticker": "ARES",
-   "rank": 42,
+   "rank": 41,
    "score": 69.4,
    "last": 131.76,
    "off_high_pct": -25.1
   },
   {
    "ticker": "MOG-A",
-   "rank": 43,
+   "rank": 42,
    "score": 69.4,
    "last": 339.58,
    "off_high_pct": -23.8
+  },
+  {
+   "ticker": "TYL",
+   "rank": 43,
+   "score": 69.4,
+   "last": 404.27,
+   "off_high_pct": -12.5
   },
   {
    "ticker": "ELF",
@@ -401,60 +401,60 @@
    "off_high_pct": -21.8
   },
   {
-   "ticker": "CVS",
+   "ticker": "STT",
    "rank": 57,
+   "score": 68.7,
+   "last": 155.83,
+   "off_high_pct": -19.8
+  },
+  {
+   "ticker": "CVS",
+   "rank": 58,
    "score": 68.6,
    "last": 79.11,
    "off_high_pct": -28.5
   },
   {
    "ticker": "GSK",
-   "rank": 58,
+   "rank": 59,
    "score": 68.6,
    "last": 47.78,
    "off_high_pct": -21.9
   },
   {
    "ticker": "MLM",
-   "rank": 59,
+   "rank": 60,
    "score": 68.6,
    "last": 547.21,
    "off_high_pct": -22.7
   },
   {
    "ticker": "PDD",
-   "rank": 60,
+   "rank": 61,
    "score": 68.6,
    "last": 87.74,
    "off_high_pct": -28.5
   },
   {
    "ticker": "PM",
-   "rank": 61,
+   "rank": 62,
    "score": 68.6,
    "last": 180.68,
    "off_high_pct": -14.5
   },
   {
-   "ticker": "STT",
-   "rank": 62,
-   "score": 68.6,
-   "last": 155.83,
-   "off_high_pct": -19.8
+   "ticker": "CPRT",
+   "rank": 63,
+   "score": 68.5,
+   "last": 33.43,
+   "off_high_pct": -19.5
   },
   {
    "ticker": "TRI",
-   "rank": 63,
+   "rank": 64,
    "score": 68.5,
    "last": 99.1,
    "off_high_pct": -25.6
-  },
-  {
-   "ticker": "CPRT",
-   "rank": 64,
-   "score": 68.4,
-   "last": 33.43,
-   "off_high_pct": -19.5
   },
   {
    "ticker": "HALO",
@@ -583,494 +583,494 @@
    "off_high_pct": -24.5
   },
   {
-   "ticker": "EIX",
+   "ticker": "HUBB",
    "rank": 83,
+   "score": 67.5,
+   "last": 432.31,
+   "off_high_pct": -22.5
+  },
+  {
+   "ticker": "EIX",
+   "rank": 84,
    "score": 67.4,
    "last": 63.65,
    "off_high_pct": -20.8
   },
   {
    "ticker": "NTRA",
-   "rank": 84,
+   "rank": 85,
    "score": 67.3,
    "last": 325.06,
    "off_high_pct": -25.4
   },
   {
    "ticker": "RRC",
-   "rank": 85,
+   "rank": 86,
    "score": 67.3,
    "last": 45.5,
    "off_high_pct": -19.3
   },
   {
    "ticker": "STLD",
-   "rank": 86,
+   "rank": 87,
    "score": 67.3,
    "last": 215.5,
    "off_high_pct": -23.8
   },
   {
    "ticker": "VICI",
-   "rank": 87,
+   "rank": 88,
    "score": 67.2,
    "last": 23.52,
    "off_high_pct": -22.5
   },
   {
    "ticker": "TXT",
-   "rank": 88,
+   "rank": 89,
    "score": 67.1,
    "last": 80.27,
    "off_high_pct": -20.3
   },
   {
    "ticker": "GILD",
-   "rank": 89,
+   "rank": 90,
    "score": 67.0,
    "last": 155.66,
    "off_high_pct": -12.7
   },
   {
    "ticker": "JBHT",
-   "rank": 90,
+   "rank": 91,
    "score": 67.0,
    "last": 220.78,
    "off_high_pct": -26.0
   },
   {
    "ticker": "POOL",
-   "rank": 91,
+   "rank": 92,
    "score": 67.0,
    "last": 199.62,
    "off_high_pct": -26.5
   },
   {
    "ticker": "GS",
-   "rank": 92,
+   "rank": 93,
    "score": 66.9,
    "last": 820.7,
    "off_high_pct": -28.8
   },
   {
    "ticker": "ILMN",
-   "rank": 93,
+   "rank": 94,
    "score": 66.9,
    "last": 237.82,
    "off_high_pct": -19.0
   },
   {
    "ticker": "RVMD",
-   "rank": 94,
+   "rank": 95,
    "score": 66.8,
    "last": 174.1,
    "off_high_pct": -21.3
   },
   {
    "ticker": "CEG",
-   "rank": 95,
+   "rank": 96,
    "score": 66.7,
    "last": 280.73,
    "off_high_pct": -23.4
   },
   {
    "ticker": "UAL",
-   "rank": 96,
+   "rank": 97,
    "score": 66.7,
    "last": 106.51,
    "off_high_pct": -21.7
   },
   {
    "ticker": "CBRE",
-   "rank": 97,
+   "rank": 98,
    "score": 66.6,
    "last": 135.37,
    "off_high_pct": -21.1
   },
   {
    "ticker": "CHDN",
-   "rank": 98,
+   "rank": 99,
    "score": 66.5,
    "last": 93.29,
    "off_high_pct": -18.6
   },
   {
    "ticker": "PR",
-   "rank": 99,
+   "rank": 100,
    "score": 66.5,
    "last": 19.99,
    "off_high_pct": -23.2
   },
   {
    "ticker": "BX",
-   "rank": 100,
+   "rank": 101,
    "score": 66.4,
    "last": 115.61,
    "off_high_pct": -29.3
   },
   {
    "ticker": "PFE",
-   "rank": 101,
+   "rank": 102,
    "score": 66.4,
    "last": 26.11,
    "off_high_pct": -15.2
   },
   {
    "ticker": "BP",
-   "rank": 102,
+   "rank": 103,
    "score": 66.3,
    "last": 42.65,
    "off_high_pct": -16.9
   },
   {
    "ticker": "CI",
-   "rank": 103,
+   "rank": 104,
    "score": 66.3,
    "last": 260.63,
    "off_high_pct": -17.5
   },
   {
    "ticker": "PNC",
-   "rank": 104,
+   "rank": 105,
    "score": 66.3,
    "last": 200.17,
    "off_high_pct": -22.1
   },
   {
    "ticker": "EQNR",
-   "rank": 105,
+   "rank": 106,
    "score": 66.2,
    "last": 38.15,
    "off_high_pct": -21.9
   },
   {
    "ticker": "EXE",
-   "rank": 106,
+   "rank": 107,
    "score": 66.2,
    "last": 81.83,
    "off_high_pct": -28.2
   },
   {
    "ticker": "FNF",
-   "rank": 107,
+   "rank": 108,
    "score": 66.2,
    "last": 42.49,
    "off_high_pct": -26.2
   },
   {
    "ticker": "MANH",
-   "rank": 108,
+   "rank": 109,
    "score": 66.2,
    "last": 231.3,
    "off_high_pct": -12.0
   },
   {
    "ticker": "ROST",
-   "rank": 109,
+   "rank": 110,
    "score": 66.2,
    "last": 196.3,
    "off_high_pct": -23.1
   },
   {
    "ticker": "W",
-   "rank": 110,
+   "rank": 111,
    "score": 66.1,
    "last": 100.93,
    "off_high_pct": -18.3
   },
   {
    "ticker": "AN",
-   "rank": 111,
+   "rank": 112,
    "score": 66.0,
    "last": 177.05,
    "off_high_pct": -23.0
   },
   {
    "ticker": "BMY",
-   "rank": 112,
+   "rank": 113,
    "score": 66.0,
    "last": 55.75,
    "off_high_pct": -18.1
   },
   {
    "ticker": "BNY",
-   "rank": 113,
+   "rank": 114,
    "score": 66.0,
    "last": 140.05,
    "off_high_pct": -15.0
   },
   {
    "ticker": "FTI",
-   "rank": 114,
+   "rank": 115,
    "score": 66.0,
    "last": 61.24,
    "off_high_pct": -23.5
   },
   {
    "ticker": "FANG",
-   "rank": 115,
+   "rank": 116,
    "score": 65.9,
    "last": 171.13,
    "off_high_pct": -19.9
   },
   {
    "ticker": "GGG",
-   "rank": 116,
+   "rank": 117,
    "score": 65.9,
    "last": 69.95,
    "off_high_pct": -26.2
   },
   {
    "ticker": "CVE",
-   "rank": 117,
+   "rank": 118,
    "score": 65.8,
    "last": 26.07,
    "off_high_pct": -23.1
   },
   {
    "ticker": "FITB",
-   "rank": 118,
+   "rank": 119,
    "score": 65.8,
    "last": 46.69,
    "off_high_pct": -21.4
   },
   {
    "ticker": "DINO",
-   "rank": 119,
+   "rank": 120,
    "score": 65.7,
    "last": 87.28,
    "off_high_pct": -31.9
   },
   {
    "ticker": "EL",
-   "rank": 120,
+   "rank": 121,
    "score": 65.6,
    "last": 104.33,
    "off_high_pct": -12.8
   },
   {
    "ticker": "MNST",
-   "rank": 121,
+   "rank": 122,
    "score": 65.6,
    "last": 43.57,
    "off_high_pct": -12.8
   },
   {
    "ticker": "OTIS",
-   "rank": 122,
+   "rank": 123,
    "score": 65.6,
    "last": 69.71,
    "off_high_pct": -25.5
   },
   {
    "ticker": "CMG",
-   "rank": 123,
+   "rank": 124,
    "score": 65.4,
    "last": 36.08,
    "off_high_pct": -11.7
   },
   {
    "ticker": "AMP",
-   "rank": 124,
+   "rank": 125,
    "score": 65.3,
    "last": 472.32,
    "off_high_pct": -17.2
   },
   {
    "ticker": "HSY",
-   "rank": 125,
+   "rank": 126,
    "score": 65.3,
    "last": 167.93,
    "off_high_pct": -28.9
   },
   {
    "ticker": "ROIV",
-   "rank": 126,
+   "rank": 127,
    "score": 65.3,
    "last": 42.0,
    "off_high_pct": -11.0
   },
   {
    "ticker": "SPCX",
-   "rank": 127,
+   "rank": 128,
    "score": 65.3,
    "last": 151.77,
    "off_high_pct": -28.2
   },
   {
    "ticker": "TGT",
-   "rank": 128,
+   "rank": 129,
    "score": 65.3,
    "last": 159.19,
    "off_high_pct": -10.9
   },
   {
    "ticker": "VMC",
-   "rank": 129,
+   "rank": 130,
    "score": 65.3,
    "last": 279.1,
    "off_high_pct": -15.5
   },
   {
    "ticker": "UNM",
-   "rank": 130,
+   "rank": 131,
    "score": 65.2,
    "last": 74.77,
    "off_high_pct": -22.6
   },
   {
    "ticker": "ALLY",
-   "rank": 131,
+   "rank": 132,
    "score": 65.1,
    "last": 36.96,
    "off_high_pct": -21.8
   },
   {
    "ticker": "APA",
-   "rank": 132,
+   "rank": 133,
    "score": 65.1,
    "last": 40.82,
    "off_high_pct": -22.7
   },
   {
    "ticker": "FBIN",
-   "rank": 133,
+   "rank": 134,
    "score": 65.1,
    "last": 45.5,
    "off_high_pct": -29.4
   },
   {
    "ticker": "STZ",
-   "rank": 134,
+   "rank": 135,
    "score": 65.1,
    "last": 132.95,
    "off_high_pct": -20.2
   },
   {
    "ticker": "BKNG",
-   "rank": 135,
+   "rank": 136,
    "score": 65.0,
    "last": 151.25,
    "off_high_pct": -31.2
   },
   {
    "ticker": "OLLI",
-   "rank": 136,
+   "rank": 137,
    "score": 65.0,
    "last": 98.18,
    "off_high_pct": -17.8
   },
   {
    "ticker": "SPSC",
-   "rank": 137,
+   "rank": 138,
    "score": 65.0,
    "last": 75.69,
    "off_high_pct": -20.7
   },
   {
    "ticker": "HAS",
-   "rank": 138,
+   "rank": 139,
    "score": 64.9,
    "last": 105.07,
    "off_high_pct": -15.3
   },
   {
+   "ticker": "LYFT",
+   "rank": 140,
+   "score": 64.9,
+   "last": 15.11,
+   "off_high_pct": -23.9
+  },
+  {
    "ticker": "TEVA",
-   "rank": 139,
+   "rank": 141,
    "score": 64.9,
    "last": 39.7,
    "off_high_pct": -10.8
   },
   {
    "ticker": "WAY",
-   "rank": 140,
+   "rank": 142,
    "score": 64.9,
    "last": 27.7,
    "off_high_pct": -19.7
   },
   {
    "ticker": "DOCU",
-   "rank": 141,
+   "rank": 143,
    "score": 64.8,
    "last": 79.6,
    "off_high_pct": -10.3
   },
   {
    "ticker": "SYY",
-   "rank": 142,
+   "rank": 144,
    "score": 64.8,
    "last": 77.07,
    "off_high_pct": -15.5
   },
   {
    "ticker": "UL",
-   "rank": 143,
+   "rank": 145,
    "score": 64.8,
    "last": 64.23,
    "off_high_pct": -13.9
   },
   {
+   "ticker": "USB",
+   "rank": 146,
+   "score": 64.8,
+   "last": 52.62,
+   "off_high_pct": -19.6
+  },
+  {
    "ticker": "ELV",
-   "rank": 144,
+   "rank": 147,
    "score": 64.7,
    "last": 378.87,
    "off_high_pct": -15.1
   },
   {
    "ticker": "IFF",
-   "rank": 145,
+   "rank": 148,
    "score": 64.7,
    "last": 79.08,
    "off_high_pct": -16.4
   },
   {
    "ticker": "JD",
-   "rank": 146,
+   "rank": 149,
    "score": 64.7,
    "last": 26.25,
    "off_high_pct": -22.3
   },
   {
-   "ticker": "LYFT",
-   "rank": 147,
-   "score": 64.7,
-   "last": 15.11,
-   "off_high_pct": -24.3
-  },
-  {
    "ticker": "QGEN",
-   "rank": 148,
+   "rank": 150,
    "score": 64.7,
    "last": 48.59,
    "off_high_pct": -12.7
   },
   {
    "ticker": "RMD",
-   "rank": 149,
+   "rank": 151,
    "score": 64.7,
    "last": 241.25,
    "off_high_pct": -12.6
   },
   {
-   "ticker": "SHEL",
-   "rank": 150,
-   "score": 64.7,
-   "last": 95.28,
-   "off_high_pct": -12.3
-  },
-  {
    "ticker": "SW",
-   "rank": 151,
+   "rank": 152,
    "score": 64.7,
    "last": 38.12,
    "off_high_pct": -26.5
-  },
-  {
-   "ticker": "USB",
-   "rank": 152,
-   "score": 64.7,
-   "last": 52.62,
-   "off_high_pct": -19.6
   },
   {
    "ticker": "AON",
@@ -1122,109 +1122,109 @@
    "off_high_pct": -10.9
   },
   {
-   "ticker": "DPZ",
-   "rank": 160,
-   "score": 64.4,
-   "last": 365.79,
-   "off_high_pct": -14.5
-  },
-  {
    "ticker": "EXPE",
-   "rank": 161,
+   "rank": 160,
    "score": 64.4,
    "last": 236.78,
    "off_high_pct": -30.2
   },
   {
    "ticker": "MDLN",
-   "rank": 162,
+   "rank": 161,
    "score": 64.4,
    "last": 41.15,
    "off_high_pct": -17.7
   },
   {
    "ticker": "DE",
-   "rank": 163,
+   "rank": 162,
    "score": 64.3,
    "last": 627.04,
    "off_high_pct": -11.6
   },
   {
    "ticker": "FRO",
-   "rank": 164,
+   "rank": 163,
    "score": 64.3,
    "last": 48.39,
    "off_high_pct": -18.2
   },
   {
    "ticker": "RHI",
-   "rank": 165,
+   "rank": 164,
    "score": 64.3,
    "last": 35.39,
    "off_high_pct": -22.8
   },
   {
    "ticker": "SU",
-   "rank": 166,
+   "rank": 165,
    "score": 64.3,
    "last": 66.55,
    "off_high_pct": -16.3
   },
   {
    "ticker": "TXRH",
-   "rank": 167,
+   "rank": 166,
    "score": 64.3,
    "last": 179.69,
    "off_high_pct": -16.1
   },
   {
    "ticker": "IBM",
-   "rank": 168,
+   "rank": 167,
    "score": 64.2,
    "last": 281.44,
    "off_high_pct": -14.5
   },
   {
    "ticker": "JBTM",
-   "rank": 169,
+   "rank": 168,
    "score": 64.2,
    "last": 129.55,
    "off_high_pct": -23.1
   },
   {
    "ticker": "OSK",
-   "rank": 170,
+   "rank": 169,
    "score": 64.2,
    "last": 134.15,
    "off_high_pct": -24.6
   },
   {
    "ticker": "OVV",
-   "rank": 171,
+   "rank": 170,
    "score": 64.2,
    "last": 56.24,
    "off_high_pct": -22.6
   },
   {
    "ticker": "TFC",
-   "rank": 172,
+   "rank": 171,
    "score": 64.2,
    "last": 41.87,
    "off_high_pct": -25.0
   },
   {
    "ticker": "AMCR",
-   "rank": 173,
+   "rank": 172,
    "score": 64.1,
    "last": 40.6,
    "off_high_pct": -19.7
   },
   {
    "ticker": "DASH",
-   "rank": 174,
+   "rank": 173,
    "score": 64.1,
    "last": 175.56,
    "off_high_pct": -25.9
+  },
+  {
+   "ticker": "DPZ",
+   "rank": 174,
+   "score": 64.1,
+   "last": 365.79,
+   "off_high_pct": -14.2
   },
   {
    "ticker": "DT",
@@ -1241,67 +1241,67 @@
    "off_high_pct": -13.0
   },
   {
-   "ticker": "G",
-   "rank": 177,
-   "score": 64.1,
-   "last": 42.55,
-   "off_high_pct": -12.3
-  },
-  {
    "ticker": "MDT",
-   "rank": 178,
+   "rank": 177,
    "score": 64.1,
    "last": 92.7,
    "off_high_pct": -11.7
   },
   {
    "ticker": "O",
-   "rank": 179,
+   "rank": 178,
    "score": 64.1,
    "last": 58.23,
    "off_high_pct": -13.8
   },
   {
    "ticker": "SPGI",
-   "rank": 180,
+   "rank": 179,
    "score": 64.1,
    "last": 465.43,
    "off_high_pct": -10.0
   },
   {
    "ticker": "SWK",
-   "rank": 181,
+   "rank": 180,
    "score": 64.1,
    "last": 99.77,
    "off_high_pct": -15.7
   },
   {
    "ticker": "UBER",
-   "rank": 182,
+   "rank": 181,
    "score": 64.1,
    "last": 60.42,
    "off_high_pct": -31.0
   },
   {
    "ticker": "VNOM",
-   "rank": 183,
+   "rank": 182,
    "score": 64.1,
    "last": 38.99,
    "off_high_pct": -23.5
   },
   {
    "ticker": "FRPT",
-   "rank": 184,
+   "rank": 183,
    "score": 64.0,
    "last": 62.4,
    "off_high_pct": -27.0
   },
   {
    "ticker": "PEG",
-   "rank": 185,
+   "rank": 184,
    "score": 64.0,
    "last": 73.77,
    "off_high_pct": -15.2
+  },
+  {
+   "ticker": "ADMA",
+   "rank": 185,
+   "score": 63.9,
+   "last": 12.91,
+   "off_high_pct": -33.9
   },
   {
    "ticker": "NCLH",
@@ -1367,179 +1367,179 @@
    "off_high_pct": -16.3
   },
   {
-   "ticker": "GOOG",
+   "ticker": "G",
    "rank": 195,
+   "score": 63.6,
+   "last": 42.55,
+   "off_high_pct": -11.8
+  },
+  {
+   "ticker": "GOOG",
+   "rank": 196,
    "score": 63.6,
    "last": 285.87,
    "off_high_pct": -28.4
   },
   {
    "ticker": "HLN",
-   "rank": 196,
+   "rank": 197,
    "score": 63.6,
    "last": 9.27,
    "off_high_pct": -17.7
   },
   {
    "ticker": "XYZ",
-   "rank": 197,
+   "rank": 198,
    "score": 63.6,
    "last": 73.52,
    "off_high_pct": -17.0
   },
   {
    "ticker": "FER",
-   "rank": 198,
+   "rank": 199,
    "score": 63.5,
    "last": 60.88,
    "off_high_pct": -18.2
   },
   {
    "ticker": "MUSA",
-   "rank": 199,
+   "rank": 200,
    "score": 63.5,
    "last": 480.5,
    "off_high_pct": -22.8
   },
   {
    "ticker": "PYPL",
-   "rank": 200,
+   "rank": 201,
    "score": 63.5,
    "last": 55.42,
    "off_high_pct": -11.0
   },
   {
    "ticker": "RYAN",
-   "rank": 201,
+   "rank": 202,
    "score": 63.5,
    "last": 46.22,
    "off_high_pct": -12.7
   },
   {
    "ticker": "GOOGL",
-   "rank": 202,
+   "rank": 203,
    "score": 63.4,
    "last": 290.16,
    "off_high_pct": -27.9
   },
   {
    "ticker": "KMB",
-   "rank": 203,
+   "rank": 204,
    "score": 63.4,
    "last": 102.59,
    "off_high_pct": -10.6
   },
   {
    "ticker": "NVST",
-   "rank": 204,
+   "rank": 205,
    "score": 63.4,
    "last": 23.43,
    "off_high_pct": -22.6
   },
   {
    "ticker": "KNX",
-   "rank": 205,
+   "rank": 206,
    "score": 63.3,
    "last": 59.18,
    "off_high_pct": -28.2
   },
   {
    "ticker": "ETN",
-   "rank": 206,
+   "rank": 207,
    "score": 63.2,
    "last": 337.04,
    "off_high_pct": -26.7
   },
   {
    "ticker": "RY",
-   "rank": 207,
+   "rank": 208,
    "score": 63.2,
    "last": 179.96,
    "off_high_pct": -17.4
   },
   {
    "ticker": "WCN",
-   "rank": 208,
+   "rank": 209,
    "score": 63.2,
    "last": 169.93,
    "off_high_pct": -13.9
   },
   {
    "ticker": "DG",
-   "rank": 209,
+   "rank": 210,
    "score": 63.1,
    "last": 138.99,
    "off_high_pct": -11.0
   },
   {
    "ticker": "JNJ",
-   "rank": 210,
+   "rank": 211,
    "score": 63.1,
    "last": 254.43,
    "off_high_pct": -11.0
   },
   {
    "ticker": "NEM",
-   "rank": 211,
+   "rank": 212,
    "score": 63.1,
    "last": 106.69,
    "off_high_pct": -21.1
   },
   {
    "ticker": "NLY",
-   "rank": 212,
+   "rank": 213,
    "score": 63.1,
    "last": 18.11,
    "off_high_pct": -25.8
   },
   {
    "ticker": "JHX",
-   "rank": 213,
+   "rank": 214,
    "score": 63.0,
    "last": 24.29,
    "off_high_pct": -21.8
   },
   {
    "ticker": "RKT",
-   "rank": 214,
+   "rank": 215,
    "score": 63.0,
    "last": 15.79,
    "off_high_pct": -32.6
   },
   {
    "ticker": "TREX",
-   "rank": 215,
+   "rank": 216,
    "score": 63.0,
    "last": 48.55,
    "off_high_pct": -17.3
   },
   {
    "ticker": "VFC",
-   "rank": 216,
+   "rank": 217,
    "score": 63.0,
    "last": 17.6,
    "off_high_pct": -20.9
   },
   {
    "ticker": "BTI",
-   "rank": 217,
+   "rank": 218,
    "score": 62.9,
    "last": 56.87,
    "off_high_pct": -14.7
   },
   {
    "ticker": "LTH",
-   "rank": 218,
+   "rank": 219,
    "score": 62.9,
    "last": 43.48,
    "off_high_pct": -12.4
-  },
-  {
-   "ticker": "TRU",
-   "rank": 219,
-   "score": 62.9,
-   "last": 71.0,
-   "off_high_pct": -19.3
   },
   {
    "ticker": "ZM",
@@ -1570,25 +1570,25 @@
    "off_high_pct": -25.3
   },
   {
-   "ticker": "ADMA",
-   "rank": 224,
-   "score": 62.7,
-   "last": 12.91,
-   "off_high_pct": -35.1
-  },
-  {
    "ticker": "EVR",
-   "rank": 225,
+   "rank": 224,
    "score": 62.7,
    "last": 279.52,
    "off_high_pct": -27.0
   },
   {
    "ticker": "ODFL",
-   "rank": 226,
+   "rank": 225,
    "score": 62.7,
    "last": 169.46,
    "off_high_pct": -31.9
+  },
+  {
+   "ticker": "TRU",
+   "rank": 226,
+   "score": 62.7,
+   "last": 71.0,
+   "off_high_pct": -19.1
   },
   {
    "ticker": "EPRT",
@@ -1948,95 +1948,95 @@
    "off_high_pct": -11.4
   },
   {
-   "ticker": "ZBRA",
+   "ticker": "SHEL",
    "rank": 278,
+   "score": 61.2,
+   "last": 97.51,
+   "off_high_pct": -10.3
+  },
+  {
+   "ticker": "ZBRA",
+   "rank": 279,
    "score": 61.2,
    "last": 327.53,
    "off_high_pct": -16.2
   },
   {
    "ticker": "ATO",
-   "rank": 279,
+   "rank": 280,
    "score": 61.1,
    "last": 163.48,
    "off_high_pct": -15.0
   },
   {
    "ticker": "CERT",
-   "rank": 280,
+   "rank": 281,
    "score": 61.1,
    "last": 11.0,
    "off_high_pct": -10.0
   },
   {
    "ticker": "HPQ",
-   "rank": 281,
+   "rank": 282,
    "score": 61.1,
    "last": 31.09,
    "off_high_pct": -12.4
   },
   {
    "ticker": "ZION",
-   "rank": 282,
+   "rank": 283,
    "score": 61.1,
    "last": 55.78,
    "off_high_pct": -23.9
   },
   {
    "ticker": "ADSK",
-   "rank": 283,
+   "rank": 284,
    "score": 61.0,
    "last": 215.97,
    "off_high_pct": -28.3
   },
   {
    "ticker": "EBAY",
-   "rank": 284,
+   "rank": 285,
    "score": 61.0,
    "last": 99.05,
    "off_high_pct": -20.9
   },
   {
    "ticker": "PHM",
-   "rank": 285,
+   "rank": 286,
    "score": 61.0,
    "last": 112.0,
    "off_high_pct": -21.4
   },
   {
    "ticker": "TTEK",
-   "rank": 286,
+   "rank": 287,
    "score": 61.0,
    "last": 34.23,
    "off_high_pct": -19.7
   },
   {
    "ticker": "UMBF",
-   "rank": 287,
+   "rank": 288,
    "score": 61.0,
    "last": 114.77,
    "off_high_pct": -24.5
   },
   {
    "ticker": "DLR",
-   "rank": 288,
+   "rank": 289,
    "score": 60.9,
    "last": 172.42,
    "off_high_pct": -15.4
   },
   {
    "ticker": "GNTX",
-   "rank": 289,
+   "rank": 290,
    "score": 60.9,
    "last": 19.6,
    "off_high_pct": -24.7
-  },
-  {
-   "ticker": "HUBB",
-   "rank": 290,
-   "score": 60.9,
-   "last": 440.11,
-   "off_high_pct": -21.1
   },
   {
    "ticker": "IR",
@@ -2221,46 +2221,46 @@
    "off_high_pct": -23.5
   },
   {
-   "ticker": "BMI",
-   "rank": 317,
-   "score": 60.2,
-   "last": 159.22,
-   "off_high_pct": -13.1
-  },
-  {
    "ticker": "INCY",
-   "rank": 318,
+   "rank": 317,
    "score": 60.2,
    "last": 116.26,
    "off_high_pct": -10.5
   },
   {
    "ticker": "KRG",
-   "rank": 319,
+   "rank": 318,
    "score": 60.2,
    "last": 23.92,
    "off_high_pct": -19.8
   },
   {
    "ticker": "FA",
-   "rank": 320,
+   "rank": 319,
    "score": 60.1,
    "last": 20.9,
    "off_high_pct": -13.3
   },
   {
    "ticker": "QTWO",
-   "rank": 321,
+   "rank": 320,
    "score": 60.1,
    "last": 58.99,
    "off_high_pct": -22.0
   },
   {
    "ticker": "RUSHA",
-   "rank": 322,
+   "rank": 321,
    "score": 60.1,
    "last": 43.15,
    "off_high_pct": -21.8
+  },
+  {
+   "ticker": "HON",
+   "rank": 322,
+   "score": 60.0,
+   "last": 229.6,
+   "off_high_pct": -11.7
   },
   {
    "ticker": "LNC",
@@ -2291,25 +2291,25 @@
    "off_high_pct": -21.0
   },
   {
-   "ticker": "ASML",
-   "rank": 327,
-   "score": 59.9,
-   "last": 1408.56,
-   "off_high_pct": -29.2
-  },
-  {
    "ticker": "ASO",
-   "rank": 328,
+   "rank": 327,
    "score": 59.9,
    "last": 57.24,
    "off_high_pct": -22.5
   },
   {
-   "ticker": "HON",
+   "ticker": "ASML",
+   "rank": 328,
+   "score": 59.9,
+   "last": 1408.56,
+   "off_high_pct": -29.2
+  },
+  {
+   "ticker": "BMI",
    "rank": 329,
    "score": 59.9,
-   "last": 229.6,
-   "off_high_pct": -11.7
+   "last": 159.22,
+   "off_high_pct": -12.8
   },
   {
    "ticker": "PBF",
@@ -2319,46 +2319,46 @@
    "off_high_pct": -33.8
   },
   {
-   "ticker": "FERG",
+   "ticker": "DOCS",
    "rank": 331,
+   "score": 59.8,
+   "last": 30.24,
+   "off_high_pct": -35.0
+  },
+  {
+   "ticker": "FERG",
+   "rank": 332,
    "score": 59.8,
    "last": 238.86,
    "off_high_pct": -10.8
   },
   {
    "ticker": "PSN",
-   "rank": 332,
+   "rank": 333,
    "score": 59.8,
    "last": 56.99,
    "off_high_pct": -21.6
   },
   {
    "ticker": "VTR",
-   "rank": 333,
+   "rank": 334,
    "score": 59.8,
    "last": 90.31,
    "off_high_pct": -10.2
   },
   {
    "ticker": "WH",
-   "rank": 334,
+   "rank": 335,
    "score": 59.8,
    "last": 75.54,
    "off_high_pct": -16.0
   },
   {
    "ticker": "AEO",
-   "rank": 335,
+   "rank": 336,
    "score": 59.7,
    "last": 19.49,
    "off_high_pct": -30.9
-  },
-  {
-   "ticker": "DOCS",
-   "rank": 336,
-   "score": 59.7,
-   "last": 30.24,
-   "off_high_pct": -35.0
   },
   {
    "ticker": "EQH",
@@ -2739,543 +2739,543 @@
    "off_high_pct": -18.7
   },
   {
-   "ticker": "TOST",
-   "rank": 391,
-   "score": 58.5,
-   "last": 33.45,
-   "off_high_pct": -10.3
-  },
-  {
    "ticker": "ARCB",
-   "rank": 392,
+   "rank": 391,
    "score": 58.4,
    "last": 123.73,
    "off_high_pct": -28.6
   },
   {
    "ticker": "CHRD",
-   "rank": 393,
+   "rank": 392,
    "score": 58.4,
    "last": 121.99,
    "off_high_pct": -22.9
   },
   {
    "ticker": "HBAN",
-   "rank": 394,
+   "rank": 393,
    "score": 58.4,
    "last": 13.34,
    "off_high_pct": -30.8
   },
   {
    "ticker": "XYL",
-   "rank": 395,
+   "rank": 394,
    "score": 58.4,
    "last": 96.11,
    "off_high_pct": -34.2
   },
   {
    "ticker": "AVT",
-   "rank": 396,
+   "rank": 395,
    "score": 58.3,
    "last": 77.77,
    "off_high_pct": -27.3
   },
   {
    "ticker": "KFY",
-   "rank": 397,
+   "rank": 396,
    "score": 58.3,
    "last": 68.12,
    "off_high_pct": -21.0
   },
   {
    "ticker": "TRNO",
-   "rank": 398,
+   "rank": 397,
    "score": 58.3,
    "last": 63.61,
    "off_high_pct": -15.3
   },
   {
    "ticker": "AR",
-   "rank": 399,
+   "rank": 398,
    "score": 58.2,
    "last": 32.76,
    "off_high_pct": -27.4
   },
   {
    "ticker": "COLB",
-   "rank": 400,
+   "rank": 399,
    "score": 58.2,
    "last": 25.51,
    "off_high_pct": -24.1
   },
   {
    "ticker": "ONB",
-   "rank": 401,
+   "rank": 400,
    "score": 58.2,
    "last": 21.18,
    "off_high_pct": -22.4
   },
   {
    "ticker": "EHC",
-   "rank": 402,
+   "rank": 401,
    "score": 58.1,
    "last": 127.55,
    "off_high_pct": -10.5
   },
   {
    "ticker": "SBAC",
-   "rank": 403,
+   "rank": 402,
    "score": 58.1,
    "last": 188.45,
    "off_high_pct": -15.8
   },
   {
    "ticker": "AWI",
-   "rank": 404,
+   "rank": 403,
    "score": 58.0,
    "last": 175.52,
    "off_high_pct": -13.6
   },
   {
    "ticker": "CDP",
-   "rank": 405,
+   "rank": 404,
    "score": 58.0,
    "last": 31.1,
    "off_high_pct": -18.9
   },
   {
    "ticker": "CHRW",
-   "rank": 406,
+   "rank": 405,
    "score": 58.0,
    "last": 144.15,
    "off_high_pct": -31.2
   },
   {
    "ticker": "CLH",
-   "rank": 407,
+   "rank": 406,
    "score": 58.0,
    "last": 285.38,
    "off_high_pct": -12.6
   },
   {
    "ticker": "PRU",
-   "rank": 408,
+   "rank": 407,
    "score": 58.0,
    "last": 108.96,
    "off_high_pct": -14.0
   },
   {
    "ticker": "R",
-   "rank": 409,
+   "rank": 408,
    "score": 58.0,
    "last": 270.63,
    "off_high_pct": -10.6
   },
   {
    "ticker": "TEL",
-   "rank": 410,
+   "rank": 409,
    "score": 58.0,
    "last": 217.94,
    "off_high_pct": -12.0
   },
   {
    "ticker": "WY",
-   "rank": 411,
+   "rank": 410,
    "score": 58.0,
    "last": 18.72,
    "off_high_pct": -30.9
   },
   {
    "ticker": "CARR",
-   "rank": 412,
+   "rank": 411,
    "score": 57.9,
    "last": 49.47,
    "off_high_pct": -34.9
   },
   {
    "ticker": "LW",
-   "rank": 413,
+   "rank": 412,
    "score": 57.9,
    "last": 50.07,
    "off_high_pct": -12.4
   },
   {
    "ticker": "ZTS",
-   "rank": 414,
+   "rank": 413,
    "score": 57.9,
    "last": 81.68,
    "off_high_pct": -37.7
   },
   {
    "ticker": "ADC",
-   "rank": 415,
+   "rank": 414,
    "score": 57.8,
    "last": 71.95,
    "off_high_pct": -12.2
   },
   {
    "ticker": "EAT",
-   "rank": 416,
+   "rank": 415,
    "score": 57.8,
    "last": 219.67,
    "off_high_pct": -13.5
   },
   {
    "ticker": "EWBC",
-   "rank": 417,
+   "rank": 416,
    "score": 57.8,
    "last": 113.99,
    "off_high_pct": -16.6
   },
   {
    "ticker": "FAF",
-   "rank": 418,
+   "rank": 417,
    "score": 57.8,
    "last": 58.96,
    "off_high_pct": -25.5
   },
   {
    "ticker": "MAC",
-   "rank": 419,
+   "rank": 418,
    "score": 57.8,
    "last": 22.79,
    "off_high_pct": -14.0
   },
   {
    "ticker": "TKR",
-   "rank": 420,
+   "rank": 419,
    "score": 57.8,
    "last": 108.13,
    "off_high_pct": -25.6
   },
   {
    "ticker": "AAMI",
-   "rank": 421,
+   "rank": 420,
    "score": 57.7,
    "last": 80.84,
    "off_high_pct": -17.1
   },
   {
    "ticker": "BAP",
-   "rank": 422,
+   "rank": 421,
    "score": 57.7,
    "last": 347.78,
    "off_high_pct": -13.5
   },
   {
    "ticker": "BJ",
-   "rank": 423,
+   "rank": 422,
    "score": 57.7,
    "last": 93.54,
    "off_high_pct": -16.4
   },
   {
    "ticker": "KEX",
-   "rank": 424,
+   "rank": 423,
    "score": 57.7,
    "last": 125.84,
    "off_high_pct": -17.5
   },
   {
    "ticker": "MDGL",
-   "rank": 425,
+   "rank": 424,
    "score": 57.7,
    "last": 459.97,
    "off_high_pct": -23.7
   },
   {
    "ticker": "PHIN",
-   "rank": 426,
+   "rank": 425,
    "score": 57.7,
    "last": 69.64,
    "off_high_pct": -18.2
   },
   {
    "ticker": "WTS",
-   "rank": 427,
+   "rank": 426,
    "score": 57.7,
    "last": 349.15,
    "off_high_pct": -11.0
   },
   {
    "ticker": "BA",
-   "rank": 428,
+   "rank": 427,
    "score": 57.6,
    "last": 161.18,
    "off_high_pct": -36.1
   },
   {
    "ticker": "BYD",
-   "rank": 429,
+   "rank": 428,
    "score": 57.6,
    "last": 77.02,
    "off_high_pct": -15.6
   },
   {
    "ticker": "PBI",
-   "rank": 430,
+   "rank": 429,
    "score": 57.5,
    "last": 15.04,
    "off_high_pct": -18.7
   },
   {
    "ticker": "CFR",
-   "rank": 431,
+   "rank": 430,
    "score": 57.4,
    "last": 129.72,
    "off_high_pct": -23.7
   },
   {
    "ticker": "LNT",
-   "rank": 432,
+   "rank": 431,
    "score": 57.4,
    "last": 69.59,
    "off_high_pct": -10.8
   },
   {
    "ticker": "GXO",
-   "rank": 433,
+   "rank": 432,
    "score": 57.3,
    "last": 56.15,
    "off_high_pct": -14.4
   },
   {
    "ticker": "INVH",
-   "rank": 434,
+   "rank": 433,
    "score": 57.3,
    "last": 27.12,
    "off_high_pct": -11.3
   },
   {
    "ticker": "LQDA",
-   "rank": 435,
+   "rank": 434,
    "score": 57.3,
    "last": 64.41,
    "off_high_pct": -29.2
   },
   {
    "ticker": "RDNT",
-   "rank": 436,
+   "rank": 435,
    "score": 57.3,
    "last": 64.02,
    "off_high_pct": -20.2
   },
   {
    "ticker": "RYN",
-   "rank": 437,
+   "rank": 436,
    "score": 57.3,
    "last": 18.37,
    "off_high_pct": -25.5
   },
   {
    "ticker": "SARO",
-   "rank": 438,
+   "rank": 437,
    "score": 57.3,
    "last": 29.23,
    "off_high_pct": -11.7
   },
   {
    "ticker": "JCI",
-   "rank": 439,
+   "rank": 438,
    "score": 57.2,
    "last": 141.57,
    "off_high_pct": -10.8
   },
   {
    "ticker": "MORN",
-   "rank": 440,
+   "rank": 439,
    "score": 57.2,
    "last": 220.38,
    "off_high_pct": -11.4
   },
   {
    "ticker": "PVH",
-   "rank": 441,
+   "rank": 440,
    "score": 57.2,
    "last": 88.19,
    "off_high_pct": -11.9
   },
   {
    "ticker": "SEIC",
-   "rank": 442,
+   "rank": 441,
    "score": 57.2,
    "last": 99.28,
    "off_high_pct": -11.1
   },
   {
    "ticker": "HASI",
-   "rank": 443,
+   "rank": 442,
    "score": 57.1,
    "last": 36.69,
    "off_high_pct": -15.3
   },
   {
    "ticker": "PBH",
-   "rank": 444,
+   "rank": 443,
    "score": 57.1,
    "last": 49.17,
    "off_high_pct": -30.0
   },
   {
    "ticker": "BKR",
-   "rank": 445,
+   "rank": 444,
    "score": 57.0,
    "last": 48.08,
    "off_high_pct": -31.0
   },
   {
    "ticker": "FNB",
-   "rank": 446,
+   "rank": 445,
    "score": 57.0,
    "last": 15.03,
    "off_high_pct": -22.9
   },
   {
    "ticker": "LGND",
-   "rank": 447,
+   "rank": 446,
    "score": 57.0,
    "last": 289.0,
    "off_high_pct": -10.5
   },
   {
    "ticker": "PSMT",
-   "rank": 448,
+   "rank": 447,
    "score": 57.0,
    "last": 166.99,
    "off_high_pct": -15.6
   },
   {
    "ticker": "EXP",
-   "rank": 449,
+   "rank": 448,
    "score": 56.9,
    "last": 168.24,
    "off_high_pct": -30.0
   },
   {
    "ticker": "CSW",
-   "rank": 450,
+   "rank": 449,
    "score": 56.8,
    "last": 283.88,
    "off_high_pct": -19.2
   },
   {
    "ticker": "EG",
-   "rank": 451,
+   "rank": 450,
    "score": 56.8,
    "last": 391.17,
    "off_high_pct": -10.3
   },
   {
    "ticker": "CXT",
-   "rank": 452,
+   "rank": 451,
    "score": 56.7,
    "last": 52.61,
    "off_high_pct": -14.6
   },
   {
    "ticker": "EGP",
-   "rank": 453,
+   "rank": 452,
    "score": 56.7,
    "last": 196.61,
    "off_high_pct": -12.0
   },
   {
    "ticker": "MIDD",
-   "rank": 454,
+   "rank": 453,
    "score": 56.7,
    "last": 129.6,
    "off_high_pct": -10.1
   },
   {
    "ticker": "PII",
-   "rank": 455,
+   "rank": 454,
    "score": 56.7,
    "last": 58.9,
    "off_high_pct": -21.2
   },
   {
    "ticker": "PPLI",
-   "rank": 456,
+   "rank": 455,
    "score": 56.7,
    "last": 41.15,
    "off_high_pct": -13.6
   },
   {
    "ticker": "PRI",
-   "rank": 457,
+   "rank": 456,
    "score": 56.7,
    "last": 258.07,
    "off_high_pct": -20.9
   },
   {
    "ticker": "WPM",
-   "rank": 458,
+   "rank": 457,
    "score": 56.7,
    "last": 134.14,
    "off_high_pct": -19.1
   },
   {
    "ticker": "WT",
-   "rank": 459,
+   "rank": 458,
    "score": 56.7,
    "last": 18.02,
    "off_high_pct": -28.0
   },
   {
    "ticker": "OC",
-   "rank": 460,
+   "rank": 459,
    "score": 56.6,
    "last": 129.63,
    "off_high_pct": -18.5
   },
   {
    "ticker": "DEI",
-   "rank": 461,
+   "rank": 460,
    "score": 56.5,
    "last": 9.94,
    "off_high_pct": -22.0
   },
   {
    "ticker": "KD",
-   "rank": 462,
+   "rank": 461,
    "score": 56.5,
    "last": 17.65,
    "off_high_pct": -35.8
   },
   {
    "ticker": "SNPS",
-   "rank": 463,
+   "rank": 462,
    "score": 56.5,
    "last": 472.57,
    "off_high_pct": -11.6
   },
   {
    "ticker": "UGI",
-   "rank": 464,
+   "rank": 463,
    "score": 56.5,
    "last": 31.53,
    "off_high_pct": -22.4
   },
   {
    "ticker": "BUD",
-   "rank": 465,
+   "rank": 464,
    "score": 56.4,
    "last": 75.06,
    "off_high_pct": -13.2
   },
   {
    "ticker": "OPLN",
-   "rank": 466,
+   "rank": 465,
    "score": 56.4,
    "last": 35.83,
    "off_high_pct": -16.5
   },
   {
    "ticker": "TDG",
-   "rank": 467,
+   "rank": 466,
    "score": 56.4,
    "last": 1279.04,
    "off_high_pct": -11.8
+  },
+  {
+   "ticker": "GWRE",
+   "rank": 467,
+   "score": 56.3,
+   "last": 133.13,
+   "off_high_pct": -35.4
   },
   {
    "ticker": "IRM",
@@ -3341,18 +3341,18 @@
    "off_high_pct": -19.7
   },
   {
-   "ticker": "ICUI",
-   "rank": 477,
-   "score": 56.0,
-   "last": 168.5,
-   "off_high_pct": -10.0
-  },
-  {
    "ticker": "IDCC",
-   "rank": 478,
+   "rank": 477,
    "score": 56.0,
    "last": 274.0,
    "off_high_pct": -27.7
+  },
+  {
+   "ticker": "ICUI",
+   "rank": 478,
+   "score": 56.0,
+   "last": 168.5,
+   "off_high_pct": -10.0
   },
   {
    "ticker": "NTST",
@@ -3376,74 +3376,74 @@
    "off_high_pct": -12.1
   },
   {
-   "ticker": "GWRE",
-   "rank": 482,
-   "score": 55.9,
-   "last": 133.13,
-   "off_high_pct": -35.8
-  },
-  {
    "ticker": "HIG",
-   "rank": 483,
+   "rank": 482,
    "score": 55.9,
    "last": 125.59,
    "off_high_pct": -13.8
   },
   {
    "ticker": "HXL",
-   "rank": 484,
+   "rank": 483,
    "score": 55.9,
    "last": 81.22,
    "off_high_pct": -26.4
   },
   {
    "ticker": "KBR",
-   "rank": 485,
+   "rank": 484,
    "score": 55.9,
    "last": 35.78,
    "off_high_pct": -20.5
   },
   {
    "ticker": "MKC",
-   "rank": 486,
+   "rank": 485,
    "score": 55.9,
    "last": 45.56,
    "off_high_pct": -36.4
   },
   {
    "ticker": "RITM",
-   "rank": 487,
+   "rank": 486,
    "score": 55.9,
    "last": 8.52,
    "off_high_pct": -29.4
   },
   {
    "ticker": "EME",
-   "rank": 488,
+   "rank": 487,
    "score": 55.8,
    "last": 690.3,
    "off_high_pct": -26.9
   },
   {
    "ticker": "MOS",
-   "rank": 489,
+   "rank": 488,
    "score": 55.8,
    "last": 21.98,
    "off_high_pct": -29.9
   },
   {
    "ticker": "NU",
-   "rank": 490,
+   "rank": 489,
    "score": 55.8,
    "last": 12.87,
    "off_high_pct": -31.4
   },
   {
    "ticker": "SSB",
-   "rank": 491,
+   "rank": 490,
    "score": 55.8,
    "last": 86.68,
    "off_high_pct": -22.3
+  },
+  {
+   "ticker": "TRMB",
+   "rank": 491,
+   "score": 55.8,
+   "last": 56.29,
+   "off_high_pct": -31.0
   },
   {
    "ticker": "WFRD",
@@ -3537,158 +3537,158 @@
    "off_high_pct": -13.4
   },
   {
-   "ticker": "TRMB",
-   "rank": 505,
-   "score": 55.5,
-   "last": 56.29,
-   "off_high_pct": -31.3
-  },
-  {
    "ticker": "ZWS",
-   "rank": 506,
+   "rank": 505,
    "score": 55.5,
    "last": 45.16,
    "off_high_pct": -15.1
   },
   {
    "ticker": "LECO",
-   "rank": 507,
+   "rank": 506,
    "score": 55.4,
    "last": 260.45,
    "off_high_pct": -12.9
   },
   {
    "ticker": "RNR",
-   "rank": 508,
+   "rank": 507,
    "score": 55.4,
    "last": 320.48,
    "off_high_pct": -11.6
   },
   {
    "ticker": "WDFC",
-   "rank": 509,
+   "rank": 508,
    "score": 55.4,
    "last": 228.13,
    "off_high_pct": -13.9
   },
   {
    "ticker": "HLI",
-   "rank": 510,
+   "rank": 509,
    "score": 55.3,
    "last": 127.59,
    "off_high_pct": -33.6
   },
   {
    "ticker": "MWA",
-   "rank": 511,
+   "rank": 510,
    "score": 55.3,
    "last": 22.07,
    "off_high_pct": -27.3
   },
   {
    "ticker": "NFG",
-   "rank": 512,
+   "rank": 511,
    "score": 55.3,
    "last": 68.63,
    "off_high_pct": -28.7
   },
   {
    "ticker": "ALV",
-   "rank": 513,
+   "rank": 512,
    "score": 55.2,
    "last": 117.09,
    "off_high_pct": -11.1
   },
   {
    "ticker": "KEYS",
-   "rank": 514,
+   "rank": 513,
    "score": 55.2,
    "last": 329.13,
    "off_high_pct": -15.2
   },
   {
    "ticker": "LRN",
-   "rank": 515,
+   "rank": 514,
    "score": 55.2,
    "last": 83.2,
    "off_high_pct": -18.5
   },
   {
    "ticker": "RHP",
-   "rank": 516,
+   "rank": 515,
    "score": 55.2,
    "last": 127.32,
    "off_high_pct": -10.0
   },
   {
    "ticker": "ADM",
-   "rank": 517,
+   "rank": 516,
    "score": 55.1,
    "last": 61.19,
    "off_high_pct": -30.5
   },
   {
    "ticker": "CTRE",
-   "rank": 518,
+   "rank": 517,
    "score": 55.1,
    "last": 38.76,
    "off_high_pct": -10.7
   },
   {
    "ticker": "IBKR",
-   "rank": 519,
+   "rank": 518,
    "score": 55.1,
    "last": 83.03,
    "off_high_pct": -15.4
   },
   {
    "ticker": "MELI",
-   "rank": 520,
+   "rank": 519,
    "score": 55.1,
    "last": 1488.75,
    "off_high_pct": -35.1
   },
   {
    "ticker": "RBC",
-   "rank": 521,
+   "rank": 520,
    "score": 55.1,
    "last": 529.38,
    "off_high_pct": -18.4
   },
   {
    "ticker": "TECK",
-   "rank": 522,
+   "rank": 521,
    "score": 55.1,
    "last": 50.23,
    "off_high_pct": -30.2
   },
   {
    "ticker": "AVNT",
-   "rank": 523,
+   "rank": 522,
    "score": 55.0,
    "last": 41.37,
    "off_high_pct": -13.6
   },
   {
    "ticker": "HCC",
-   "rank": 524,
+   "rank": 523,
    "score": 55.0,
    "last": 85.98,
    "off_high_pct": -22.0
   },
   {
    "ticker": "RRR",
-   "rank": 525,
+   "rank": 524,
    "score": 55.0,
    "last": 47.77,
    "off_high_pct": -29.0
   },
   {
    "ticker": "STAG",
-   "rank": 526,
+   "rank": 525,
    "score": 55.0,
    "last": 36.66,
    "off_high_pct": -12.8
+  },
+  {
+   "ticker": "WYNN",
+   "rank": 526,
+   "score": 55.0,
+   "last": 81.34,
+   "off_high_pct": -34.9
   },
   {
    "ticker": "BOOT",
@@ -3824,424 +3824,424 @@
    "off_high_pct": -28.3
   },
   {
-   "ticker": "WYNN",
-   "rank": 546,
-   "score": 54.5,
-   "last": 81.34,
-   "off_high_pct": -35.4
-  },
-  {
    "ticker": "HAYW",
-   "rank": 547,
+   "rank": 546,
    "score": 54.4,
    "last": 14.92,
    "off_high_pct": -13.8
   },
   {
    "ticker": "TEX",
-   "rank": 548,
+   "rank": 547,
    "score": 54.4,
    "last": 58.58,
    "off_high_pct": -21.5
   },
   {
    "ticker": "TTC",
-   "rank": 549,
+   "rank": 548,
    "score": 54.4,
    "last": 90.77,
    "off_high_pct": -16.6
   },
   {
    "ticker": "INGR",
-   "rank": 550,
+   "rank": 549,
    "score": 54.3,
    "last": 84.42,
    "off_high_pct": -29.9
   },
   {
    "ticker": "SCI",
-   "rank": 551,
+   "rank": 550,
    "score": 54.3,
    "last": 75.15,
    "off_high_pct": -14.3
   },
   {
    "ticker": "SNX",
-   "rank": 552,
+   "rank": 551,
    "score": 54.3,
    "last": 242.83,
    "off_high_pct": -16.3
   },
   {
    "ticker": "BGC",
-   "rank": 553,
+   "rank": 552,
    "score": 54.2,
    "last": 10.64,
    "off_high_pct": -15.9
   },
   {
    "ticker": "FDXF",
-   "rank": 554,
+   "rank": 553,
    "score": 54.2,
    "last": 120.38,
    "off_high_pct": -36.1
   },
   {
    "ticker": "HTO",
-   "rank": 555,
+   "rank": 554,
    "score": 54.1,
    "last": 54.31,
    "off_high_pct": -17.0
   },
   {
    "ticker": "LPG",
-   "rank": 556,
+   "rank": 555,
    "score": 54.1,
    "last": 48.09,
    "off_high_pct": -17.5
   },
   {
    "ticker": "NE",
-   "rank": 557,
+   "rank": 556,
    "score": 54.1,
    "last": 41.81,
    "off_high_pct": -23.1
   },
   {
    "ticker": "PBR",
-   "rank": 558,
+   "rank": 557,
    "score": 54.1,
    "last": 16.41,
    "off_high_pct": -37.3
   },
   {
    "ticker": "MRCY",
-   "rank": 559,
+   "rank": 558,
    "score": 54.0,
    "last": 92.89,
    "off_high_pct": -26.4
   },
   {
    "ticker": "ST",
-   "rank": 560,
+   "rank": 559,
    "score": 54.0,
    "last": 37.7,
    "off_high_pct": -29.6
   },
   {
    "ticker": "AGCO",
-   "rank": 561,
+   "rank": 560,
    "score": 53.9,
    "last": 96.76,
    "off_high_pct": -31.1
   },
   {
    "ticker": "EEFT",
-   "rank": 562,
+   "rank": 561,
    "score": 53.9,
    "last": 70.55,
    "off_high_pct": -15.7
   },
   {
    "ticker": "GMED",
-   "rank": 563,
+   "rank": 562,
    "score": 53.9,
    "last": 79.2,
    "off_high_pct": -18.2
   },
   {
    "ticker": "REYN",
-   "rank": 564,
+   "rank": 563,
    "score": 53.9,
    "last": 22.89,
    "off_high_pct": -15.8
   },
   {
    "ticker": "TDW",
-   "rank": 565,
+   "rank": 564,
    "score": 53.9,
    "last": 71.48,
    "off_high_pct": -29.0
   },
   {
    "ticker": "FHI",
-   "rank": 566,
+   "rank": 565,
    "score": 53.8,
    "last": 58.78,
    "off_high_pct": -10.6
   },
   {
    "ticker": "FLS",
-   "rank": 567,
+   "rank": 566,
    "score": 53.8,
    "last": 82.75,
    "off_high_pct": -10.1
   },
   {
    "ticker": "NOV",
-   "rank": 568,
+   "rank": 567,
    "score": 53.8,
    "last": 17.64,
    "off_high_pct": -18.7
   },
   {
    "ticker": "TDC",
-   "rank": 569,
+   "rank": 568,
    "score": 53.8,
    "last": 31.98,
    "off_high_pct": -15.6
   },
   {
    "ticker": "CNO",
-   "rank": 570,
+   "rank": 569,
    "score": 53.7,
    "last": 51.0,
    "off_high_pct": -12.8
   },
   {
    "ticker": "IRT",
-   "rank": 571,
+   "rank": 570,
    "score": 53.7,
    "last": 15.27,
    "off_high_pct": -14.1
   },
   {
    "ticker": "KTB",
-   "rank": 572,
+   "rank": 571,
    "score": 53.7,
    "last": 71.29,
    "off_high_pct": -19.1
   },
   {
    "ticker": "SUPN",
-   "rank": 573,
+   "rank": 572,
    "score": 53.7,
    "last": 33.21,
    "off_high_pct": -20.6
   },
   {
    "ticker": "LPX",
-   "rank": 574,
+   "rank": 573,
    "score": 53.6,
    "last": 67.53,
    "off_high_pct": -31.5
   },
   {
    "ticker": "OZK",
-   "rank": 575,
+   "rank": 574,
    "score": 53.6,
    "last": 43.3,
    "off_high_pct": -18.4
   },
   {
    "ticker": "SOLS",
-   "rank": 576,
+   "rank": 575,
    "score": 53.6,
    "last": 74.25,
    "off_high_pct": -16.2
   },
   {
    "ticker": "AEM",
-   "rank": 577,
+   "rank": 576,
    "score": 53.5,
    "last": 168.13,
    "off_high_pct": -33.3
   },
   {
    "ticker": "ASB",
-   "rank": 578,
+   "rank": 577,
    "score": 53.5,
    "last": 25.56,
    "off_high_pct": -20.9
   },
   {
    "ticker": "AZZ",
-   "rank": 579,
+   "rank": 578,
    "score": 53.5,
    "last": 126.71,
    "off_high_pct": -20.9
   },
   {
    "ticker": "BCPC",
-   "rank": 580,
+   "rank": 579,
    "score": 53.5,
    "last": 162.37,
    "off_high_pct": -11.4
   },
   {
    "ticker": "CALY",
-   "rank": 581,
+   "rank": 580,
    "score": 53.5,
    "last": 17.01,
    "off_high_pct": -13.5
   },
   {
    "ticker": "TEAM",
-   "rank": 582,
+   "rank": 581,
    "score": 53.5,
    "last": 129.55,
    "off_high_pct": -43.1
   },
   {
    "ticker": "EBC",
-   "rank": 583,
+   "rank": 582,
    "score": 53.4,
    "last": 18.47,
    "off_high_pct": -21.9
   },
   {
    "ticker": "IDA",
-   "rank": 584,
+   "rank": 583,
    "score": 53.4,
    "last": 134.96,
    "off_high_pct": -12.7
   },
   {
    "ticker": "TSCO",
-   "rank": 585,
+   "rank": 584,
    "score": 53.4,
    "last": 34.66,
    "off_high_pct": -37.8
   },
   {
    "ticker": "VVX",
-   "rank": 586,
+   "rank": 585,
    "score": 53.4,
    "last": 77.92,
    "off_high_pct": -14.2
   },
   {
    "ticker": "CHE",
-   "rank": 587,
+   "rank": 586,
    "score": 53.3,
    "last": 502.74,
    "off_high_pct": -10.8
   },
   {
    "ticker": "AIR",
-   "rank": 588,
+   "rank": 587,
    "score": 53.2,
    "last": 111.9,
    "off_high_pct": -27.2
   },
   {
    "ticker": "HP",
-   "rank": 589,
+   "rank": 588,
    "score": 53.2,
    "last": 35.33,
    "off_high_pct": -25.8
   },
   {
    "ticker": "CACC",
-   "rank": 590,
+   "rank": 589,
    "score": 53.1,
    "last": 454.08,
    "off_high_pct": -30.9
   },
   {
    "ticker": "GPK",
-   "rank": 591,
+   "rank": 590,
    "score": 53.1,
    "last": 10.04,
    "off_high_pct": -37.1
   },
   {
    "ticker": "SHO",
-   "rank": 592,
+   "rank": 591,
    "score": 53.1,
    "last": 12.03,
    "off_high_pct": -11.7
   },
   {
    "ticker": "ALSN",
-   "rank": 593,
+   "rank": 592,
    "score": 53.0,
    "last": 121.36,
    "off_high_pct": -10.8
   },
   {
    "ticker": "IPAR",
-   "rank": 594,
+   "rank": 593,
    "score": 53.0,
    "last": 124.63,
    "off_high_pct": -12.6
   },
   {
    "ticker": "HCI",
-   "rank": 595,
+   "rank": 594,
    "score": 52.9,
    "last": 179.93,
    "off_high_pct": -12.9
   },
   {
    "ticker": "LFUS",
-   "rank": 596,
+   "rank": 595,
    "score": 52.9,
    "last": 396.77,
    "off_high_pct": -18.9
   },
   {
    "ticker": "MRP",
-   "rank": 597,
+   "rank": 596,
    "score": 52.9,
    "last": 22.77,
    "off_high_pct": -28.9
   },
   {
    "ticker": "PPC",
-   "rank": 598,
+   "rank": 597,
    "score": 52.9,
    "last": 29.2,
    "off_high_pct": -33.3
   },
   {
    "ticker": "FULT",
-   "rank": 599,
+   "rank": 598,
    "score": 52.8,
    "last": 19.89,
    "off_high_pct": -21.0
   },
   {
    "ticker": "SAIA",
-   "rank": 600,
+   "rank": 599,
    "score": 52.8,
    "last": 313.88,
    "off_high_pct": -35.6
   },
   {
    "ticker": "THG",
-   "rank": 601,
+   "rank": 600,
    "score": 52.8,
    "last": 225.09,
    "off_high_pct": -10.3
   },
   {
    "ticker": "CMC",
-   "rank": 602,
+   "rank": 601,
    "score": 52.7,
    "last": 58.21,
    "off_high_pct": -30.0
   },
   {
    "ticker": "SFBS",
-   "rank": 603,
+   "rank": 602,
    "score": 52.7,
    "last": 34.33,
    "off_high_pct": -25.0
   },
   {
    "ticker": "AKR",
-   "rank": 604,
+   "rank": 603,
    "score": 52.6,
    "last": 19.53,
    "off_high_pct": -14.0
   },
   {
    "ticker": "FTRE",
-   "rank": 605,
+   "rank": 604,
    "score": 52.6,
    "last": 22.91,
    "off_high_pct": -11.5
+  },
+  {
+   "ticker": "HONA",
+   "rank": 605,
+   "score": 52.6,
+   "last": 171.53,
+   "off_high_pct": -36.5
   },
   {
    "ticker": "HOMB",
@@ -4251,25 +4251,25 @@
    "off_high_pct": -19.2
   },
   {
-   "ticker": "HONA",
-   "rank": 607,
-   "score": 52.6,
-   "last": 171.53,
-   "off_high_pct": -36.5
-  },
-  {
    "ticker": "PB",
-   "rank": 608,
+   "rank": 607,
    "score": 52.6,
    "last": 61.61,
    "off_high_pct": -19.0
   },
   {
    "ticker": "CNR",
-   "rank": 609,
+   "rank": 608,
    "score": 52.5,
    "last": 77.17,
    "off_high_pct": -31.8
+  },
+  {
+   "ticker": "GVA",
+   "rank": 609,
+   "score": 52.5,
+   "last": 135.56,
+   "off_high_pct": -15.5
   },
   {
    "ticker": "SKT",
@@ -4286,396 +4286,396 @@
    "off_high_pct": -16.8
   },
   {
-   "ticker": "GVA",
-   "rank": 612,
-   "score": 52.4,
-   "last": 135.56,
-   "off_high_pct": -15.5
-  },
-  {
    "ticker": "FUL",
-   "rank": 613,
+   "rank": 612,
    "score": 52.3,
    "last": 46.79,
    "off_high_pct": -30.7
   },
   {
    "ticker": "LAUR",
-   "rank": 614,
+   "rank": 613,
    "score": 52.3,
    "last": 34.17,
    "off_high_pct": -15.5
   },
   {
    "ticker": "NHI",
-   "rank": 615,
+   "rank": 614,
    "score": 52.3,
    "last": 63.57,
    "off_high_pct": -30.2
   },
   {
    "ticker": "CUBI",
-   "rank": 616,
+   "rank": 615,
    "score": 52.2,
    "last": 70.18,
    "off_high_pct": -19.8
   },
   {
    "ticker": "SBCF",
-   "rank": 617,
+   "rank": 616,
    "score": 52.2,
    "last": 27.41,
    "off_high_pct": -24.1
   },
   {
    "ticker": "MGY",
-   "rank": 618,
+   "rank": 617,
    "score": 52.1,
    "last": 21.82,
    "off_high_pct": -32.6
   },
   {
    "ticker": "FIBK",
-   "rank": 619,
+   "rank": 618,
    "score": 52.0,
    "last": 30.92,
    "off_high_pct": -23.1
   },
   {
    "ticker": "MAT",
-   "rank": 620,
+   "rank": 619,
    "score": 52.0,
    "last": 13.67,
    "off_high_pct": -38.3
   },
   {
    "ticker": "WCC",
-   "rank": 621,
+   "rank": 620,
    "score": 52.0,
    "last": 320.17,
    "off_high_pct": -16.6
   },
   {
    "ticker": "AUB",
-   "rank": 622,
+   "rank": 621,
    "score": 51.9,
    "last": 32.15,
    "off_high_pct": -25.9
   },
   {
    "ticker": "B",
-   "rank": 623,
+   "rank": 622,
    "score": 51.9,
    "last": 35.01,
    "off_high_pct": -33.9
   },
   {
    "ticker": "LSTR",
-   "rank": 624,
+   "rank": 623,
    "score": 51.9,
    "last": 147.28,
    "off_high_pct": -34.6
   },
   {
    "ticker": "PECO",
-   "rank": 625,
+   "rank": 624,
    "score": 51.9,
    "last": 39.33,
    "off_high_pct": -10.6
   },
   {
    "ticker": "EMN",
-   "rank": 626,
+   "rank": 625,
    "score": 51.8,
    "last": 55.48,
    "off_high_pct": -31.8
   },
   {
    "ticker": "CBSH",
-   "rank": 627,
+   "rank": 626,
    "score": 51.7,
    "last": 44.86,
    "off_high_pct": -25.6
   },
   {
    "ticker": "FHB",
-   "rank": 628,
+   "rank": 627,
    "score": 51.7,
    "last": 21.09,
    "off_high_pct": -30.5
   },
   {
    "ticker": "ABCB",
-   "rank": 629,
+   "rank": 628,
    "score": 51.6,
    "last": 69.13,
    "off_high_pct": -25.8
   },
   {
    "ticker": "CWEN",
-   "rank": 630,
+   "rank": 629,
    "score": 51.6,
    "last": 32.78,
    "off_high_pct": -20.6
   },
   {
    "ticker": "DECK",
-   "rank": 631,
+   "rank": 630,
    "score": 51.6,
    "last": 75.68,
    "off_high_pct": -37.4
   },
   {
    "ticker": "TDS",
-   "rank": 632,
+   "rank": 631,
    "score": 51.6,
    "last": 35.19,
    "off_high_pct": -26.1
   },
   {
    "ticker": "AMRZ",
-   "rank": 633,
+   "rank": 632,
    "score": 51.5,
    "last": 43.34,
    "off_high_pct": -34.2
   },
   {
    "ticker": "PNR",
-   "rank": 634,
+   "rank": 633,
    "score": 51.5,
    "last": 65.63,
    "off_high_pct": -39.3
   },
   {
    "ticker": "SHC",
-   "rank": 635,
+   "rank": 634,
    "score": 51.5,
    "last": 17.09,
    "off_high_pct": -12.7
   },
   {
    "ticker": "NPO",
-   "rank": 636,
+   "rank": 635,
    "score": 51.4,
    "last": 271.73,
    "off_high_pct": -29.9
   },
   {
    "ticker": "SKYW",
-   "rank": 637,
+   "rank": 636,
    "score": 51.4,
    "last": 79.63,
    "off_high_pct": -31.3
   },
   {
    "ticker": "AFG",
-   "rank": 638,
+   "rank": 637,
    "score": 51.2,
    "last": 145.09,
    "off_high_pct": -10.0
   },
   {
    "ticker": "AM",
-   "rank": 639,
+   "rank": 638,
    "score": 51.2,
    "last": 20.98,
    "off_high_pct": -11.1
   },
   {
    "ticker": "BG",
-   "rank": 640,
+   "rank": 639,
    "score": 51.2,
    "last": 87.5,
    "off_high_pct": -33.4
   },
   {
    "ticker": "FNV",
-   "rank": 641,
+   "rank": 640,
    "score": 51.2,
    "last": 251.72,
    "off_high_pct": -10.4
   },
   {
    "ticker": "AMTM",
-   "rank": 642,
+   "rank": 641,
    "score": 51.1,
    "last": 25.04,
    "off_high_pct": -33.3
   },
   {
    "ticker": "CARG",
-   "rank": 643,
+   "rank": 642,
    "score": 51.1,
    "last": 33.64,
    "off_high_pct": -13.8
   },
   {
    "ticker": "PTON",
-   "rank": 644,
+   "rank": 643,
    "score": 51.1,
    "last": 5.93,
    "off_high_pct": -15.3
   },
   {
    "ticker": "SMG",
-   "rank": 645,
+   "rank": 644,
    "score": 51.1,
    "last": 52.57,
    "off_high_pct": -28.4
   },
   {
    "ticker": "BBT",
-   "rank": 646,
+   "rank": 645,
    "score": 51.0,
    "last": 26.87,
    "off_high_pct": -17.6
   },
   {
    "ticker": "CORT",
-   "rank": 647,
+   "rank": 646,
    "score": 50.8,
    "last": 83.99,
    "off_high_pct": -32.0
   },
   {
    "ticker": "FIVE",
-   "rank": 648,
+   "rank": 647,
    "score": 50.8,
    "last": 182.93,
    "off_high_pct": -30.4
   },
   {
    "ticker": "ROL",
-   "rank": 649,
+   "rank": 648,
    "score": 50.8,
    "last": 37.8,
    "off_high_pct": -42.4
   },
   {
    "ticker": "SLG",
-   "rank": 650,
+   "rank": 649,
    "score": 50.8,
    "last": 51.2,
    "off_high_pct": -14.4
   },
   {
    "ticker": "FBP",
-   "rank": 651,
+   "rank": 650,
    "score": 50.7,
    "last": 21.39,
    "off_high_pct": -28.0
   },
   {
    "ticker": "PTCT",
-   "rank": 652,
+   "rank": 651,
    "score": 50.7,
    "last": 61.61,
    "off_high_pct": -31.2
   },
   {
    "ticker": "WSFS",
-   "rank": 653,
+   "rank": 652,
    "score": 50.7,
    "last": 68.14,
    "off_high_pct": -17.2
   },
   {
    "ticker": "WMS",
-   "rank": 654,
+   "rank": 653,
    "score": 50.6,
    "last": 113.68,
    "off_high_pct": -35.2
   },
   {
    "ticker": "BKU",
-   "rank": 655,
+   "rank": 654,
    "score": 50.5,
    "last": 36.99,
    "off_high_pct": -27.4
   },
   {
    "ticker": "NJR",
-   "rank": 656,
+   "rank": 655,
    "score": 50.5,
    "last": 51.13,
    "off_high_pct": -14.9
   },
   {
    "ticker": "CVBF",
-   "rank": 657,
+   "rank": 656,
    "score": 50.4,
    "last": 19.54,
    "off_high_pct": -16.4
   },
   {
    "ticker": "FIVN",
-   "rank": 658,
+   "rank": 657,
    "score": 50.4,
    "last": 27.0,
    "off_high_pct": -30.1
   },
   {
    "ticker": "MMS",
-   "rank": 659,
+   "rank": 658,
    "score": 50.4,
    "last": 60.99,
    "off_high_pct": -38.4
   },
   {
    "ticker": "RLI",
-   "rank": 660,
+   "rank": 659,
    "score": 50.4,
    "last": 61.06,
    "off_high_pct": -14.7
   },
   {
    "ticker": "ENVA",
-   "rank": 661,
+   "rank": 660,
    "score": 50.3,
    "last": 169.45,
    "off_high_pct": -36.2
   },
   {
    "ticker": "TMDX",
-   "rank": 662,
+   "rank": 661,
    "score": 50.3,
    "last": 95.54,
    "off_high_pct": -35.4
   },
   {
    "ticker": "BANR",
-   "rank": 663,
+   "rank": 662,
    "score": 50.2,
    "last": 60.48,
    "off_high_pct": -18.3
   },
   {
    "ticker": "GPI",
-   "rank": 664,
+   "rank": 663,
    "score": 50.2,
    "last": 262.55,
    "off_high_pct": -35.6
   },
   {
    "ticker": "SWX",
-   "rank": 665,
+   "rank": 664,
    "score": 50.2,
    "last": 81.73,
    "off_high_pct": -13.1
   },
   {
    "ticker": "UBSI",
-   "rank": 666,
+   "rank": 665,
    "score": 50.2,
    "last": 40.96,
    "off_high_pct": -17.0
   },
   {
    "ticker": "VC",
-   "rank": 667,
+   "rank": 666,
    "score": 50.2,
    "last": 84.79,
    "off_high_pct": -31.6
+  },
+  {
+   "ticker": "ADBE",
+   "rank": 667,
+   "score": 50.0,
+   "last": 202.61,
+   "off_high_pct": -42.7
   },
   {
    "ticker": "ACIW",
@@ -4727,144 +4727,144 @@
    "off_high_pct": -20.8
   },
   {
-   "ticker": "ADBE",
-   "rank": 675,
-   "score": 49.4,
-   "last": 202.61,
-   "off_high_pct": -43.3
-  },
-  {
    "ticker": "GFF",
-   "rank": 676,
+   "rank": 675,
    "score": 49.4,
    "last": 94.92,
    "off_high_pct": -12.1
   },
   {
    "ticker": "INDB",
-   "rank": 677,
+   "rank": 676,
    "score": 49.4,
    "last": 69.32,
    "off_high_pct": -20.5
   },
   {
    "ticker": "PJT",
-   "rank": 678,
+   "rank": 677,
    "score": 49.3,
    "last": 130.06,
    "off_high_pct": -32.1
   },
   {
    "ticker": "SFNC",
-   "rank": 679,
+   "rank": 678,
    "score": 49.3,
    "last": 17.77,
    "off_high_pct": -26.3
   },
   {
    "ticker": "BJRI",
-   "rank": 680,
+   "rank": 679,
    "score": 49.2,
    "last": 65.82,
    "off_high_pct": -11.4
   },
   {
    "ticker": "AVA",
-   "rank": 681,
+   "rank": 680,
    "score": 49.1,
    "last": 35.68,
    "off_high_pct": -17.2
   },
   {
    "ticker": "LII",
-   "rank": 682,
+   "rank": 681,
    "score": 49.1,
    "last": 348.0,
    "off_high_pct": -39.3
   },
   {
    "ticker": "BWA",
-   "rank": 683,
+   "rank": 682,
    "score": 49.0,
    "last": 49.49,
    "off_high_pct": -35.8
   },
   {
    "ticker": "CATY",
-   "rank": 684,
+   "rank": 683,
    "score": 49.0,
    "last": 53.82,
    "off_high_pct": -18.4
   },
   {
    "ticker": "RNST",
-   "rank": 685,
+   "rank": 684,
    "score": 49.0,
    "last": 32.91,
    "off_high_pct": -25.7
   },
   {
    "ticker": "SGI",
-   "rank": 686,
+   "rank": 685,
    "score": 49.0,
    "last": 58.93,
    "off_high_pct": -39.9
   },
   {
    "ticker": "LEA",
-   "rank": 687,
+   "rank": 686,
    "score": 48.9,
    "last": 98.11,
    "off_high_pct": -34.0
   },
   {
    "ticker": "LPLA",
-   "rank": 688,
+   "rank": 687,
    "score": 48.9,
    "last": 247.39,
    "off_high_pct": -37.1
   },
   {
    "ticker": "ENOV",
-   "rank": 689,
+   "rank": 688,
    "score": 48.8,
    "last": 28.19,
    "off_high_pct": -10.3
   },
   {
    "ticker": "FCX",
-   "rank": 690,
+   "rank": 689,
    "score": 48.7,
    "last": 51.53,
    "off_high_pct": -35.5
   },
   {
    "ticker": "WSO",
-   "rank": 691,
+   "rank": 690,
    "score": 48.7,
    "last": 279.76,
    "off_high_pct": -38.8
   },
   {
    "ticker": "FFBC",
-   "rank": 692,
+   "rank": 691,
    "score": 48.6,
    "last": 26.39,
    "off_high_pct": -27.1
   },
   {
    "ticker": "MZTI",
-   "rank": 693,
+   "rank": 692,
    "score": 48.5,
    "last": 108.93,
    "off_high_pct": -37.4
   },
   {
    "ticker": "WAL",
-   "rank": 694,
+   "rank": 693,
    "score": 48.5,
    "last": 62.88,
    "off_high_pct": -34.6
+  },
+  {
+   "ticker": "AGO",
+   "rank": 694,
+   "score": 48.3,
+   "last": 64.99,
+   "off_high_pct": -28.5
   },
   {
    "ticker": "VG",
@@ -4888,571 +4888,571 @@
    "off_high_pct": -32.7
   },
   {
-   "ticker": "AGO",
-   "rank": 698,
-   "score": 48.2,
-   "last": 64.99,
-   "off_high_pct": -28.6
-  },
-  {
    "ticker": "CRUS",
-   "rank": 699,
+   "rank": 698,
    "score": 48.2,
    "last": 111.34,
    "off_high_pct": -37.8
   },
   {
    "ticker": "MHO",
-   "rank": 700,
+   "rank": 699,
    "score": 48.2,
    "last": 112.44,
    "off_high_pct": -31.0
   },
   {
    "ticker": "MSM",
-   "rank": 701,
+   "rank": 700,
    "score": 48.0,
    "last": 118.55,
    "off_high_pct": -10.7
   },
   {
    "ticker": "OWL",
-   "rank": 702,
+   "rank": 701,
    "score": 48.0,
    "last": 9.42,
    "off_high_pct": -41.3
   },
   {
    "ticker": "CELH",
-   "rank": 703,
+   "rank": 702,
    "score": 47.9,
    "last": 34.06,
    "off_high_pct": -39.9
   },
   {
    "ticker": "CGNX",
-   "rank": 704,
+   "rank": 703,
    "score": 47.9,
    "last": 50.24,
    "off_high_pct": -30.6
   },
   {
    "ticker": "GBCI",
-   "rank": 705,
+   "rank": 704,
    "score": 47.8,
    "last": 38.92,
    "off_high_pct": -28.6
   },
   {
    "ticker": "NFLX",
-   "rank": 706,
+   "rank": 705,
    "score": 47.8,
    "last": 63.07,
    "off_high_pct": -41.5
   },
   {
    "ticker": "BANF",
-   "rank": 707,
+   "rank": 706,
    "score": 47.5,
    "last": 98.75,
    "off_high_pct": -19.6
   },
   {
    "ticker": "CAG",
-   "rank": 708,
+   "rank": 707,
    "score": 47.5,
    "last": 12.82,
    "off_high_pct": -36.0
   },
   {
    "ticker": "POST",
-   "rank": 709,
+   "rank": 708,
    "score": 47.5,
    "last": 74.21,
    "off_high_pct": -35.2
   },
   {
    "ticker": "CNM",
-   "rank": 710,
+   "rank": 709,
    "score": 47.4,
    "last": 37.65,
    "off_high_pct": -36.3
   },
   {
    "ticker": "CRGY",
-   "rank": 711,
+   "rank": 710,
    "score": 47.4,
    "last": 10.07,
    "off_high_pct": -34.5
   },
   {
    "ticker": "SHAK",
-   "rank": 712,
+   "rank": 711,
    "score": 47.4,
    "last": 65.96,
    "off_high_pct": -37.0
   },
   {
    "ticker": "GAP",
-   "rank": 713,
+   "rank": 712,
    "score": 47.3,
    "last": 18.98,
    "off_high_pct": -34.8
   },
   {
    "ticker": "WSBC",
-   "rank": 714,
+   "rank": 713,
    "score": 47.2,
    "last": 30.91,
    "off_high_pct": -27.6
   },
   {
    "ticker": "ESI",
-   "rank": 715,
+   "rank": 714,
    "score": 47.1,
    "last": 32.77,
    "off_high_pct": -33.2
   },
   {
    "ticker": "GHC",
-   "rank": 716,
+   "rank": 715,
    "score": 47.0,
    "last": 1121.24,
    "off_high_pct": -13.0
   },
   {
    "ticker": "BDC",
-   "rank": 717,
+   "rank": 716,
    "score": 46.9,
    "last": 105.56,
    "off_high_pct": -30.1
   },
   {
    "ticker": "CMI",
-   "rank": 718,
+   "rank": 717,
    "score": 46.8,
    "last": 440.11,
    "off_high_pct": -39.5
   },
   {
    "ticker": "HGV",
-   "rank": 719,
+   "rank": 718,
    "score": 46.7,
    "last": 37.73,
    "off_high_pct": -31.0
   },
   {
    "ticker": "MTDR",
-   "rank": 720,
+   "rank": 719,
    "score": 46.3,
    "last": 43.87,
    "off_high_pct": -33.0
   },
   {
    "ticker": "DOW",
-   "rank": 721,
+   "rank": 720,
    "score": 46.2,
    "last": 26.11,
    "off_high_pct": -37.6
   },
   {
    "ticker": "APAM",
-   "rank": 722,
+   "rank": 721,
    "score": 46.1,
    "last": 31.07,
    "off_high_pct": -32.8
   },
   {
    "ticker": "JEF",
-   "rank": 723,
+   "rank": 722,
    "score": 46.1,
    "last": 42.24,
    "off_high_pct": -36.3
   },
   {
    "ticker": "OSIS",
-   "rank": 724,
+   "rank": 723,
    "score": 46.1,
    "last": 197.07,
    "off_high_pct": -36.4
   },
   {
    "ticker": "GNW",
-   "rank": 725,
+   "rank": 724,
    "score": 46.0,
    "last": 7.11,
    "off_high_pct": -32.9
   },
   {
    "ticker": "GIS",
-   "rank": 726,
+   "rank": 725,
    "score": 45.8,
    "last": 30.07,
    "off_high_pct": -38.6
   },
   {
    "ticker": "NVT",
-   "rank": 727,
+   "rank": 726,
    "score": 45.8,
    "last": 121.46,
    "off_high_pct": -34.1
   },
   {
    "ticker": "PLXS",
-   "rank": 728,
+   "rank": 727,
    "score": 45.4,
    "last": 199.15,
    "off_high_pct": -34.5
   },
   {
    "ticker": "CALM",
-   "rank": 729,
+   "rank": 728,
    "score": 45.3,
    "last": 63.44,
    "off_high_pct": -32.1
   },
   {
    "ticker": "GPOR",
-   "rank": 730,
+   "rank": 729,
    "score": 45.3,
    "last": 141.68,
    "off_high_pct": -34.5
   },
   {
    "ticker": "IP",
-   "rank": 731,
+   "rank": 730,
    "score": 45.2,
    "last": 28.82,
    "off_high_pct": -41.4
   },
   {
    "ticker": "ORA",
-   "rank": 732,
+   "rank": 731,
    "score": 45.1,
    "last": 91.14,
    "off_high_pct": -37.2
   },
   {
    "ticker": "AU",
-   "rank": 733,
+   "rank": 732,
    "score": 44.7,
    "last": 74.88,
    "off_high_pct": -41.6
   },
   {
    "ticker": "AROC",
-   "rank": 734,
+   "rank": 733,
    "score": 44.3,
    "last": 27.93,
    "off_high_pct": -33.4
   },
   {
    "ticker": "ESE",
-   "rank": 735,
+   "rank": 734,
    "score": 44.2,
    "last": 227.65,
    "off_high_pct": -35.9
   },
   {
    "ticker": "BANC",
-   "rank": 736,
+   "rank": 735,
    "score": 44.0,
    "last": 14.58,
    "off_high_pct": -33.2
   },
   {
    "ticker": "TBBK",
-   "rank": 737,
+   "rank": 736,
    "score": 44.0,
    "last": 44.85,
    "off_high_pct": -37.8
   },
   {
    "ticker": "CG",
-   "rank": 738,
+   "rank": 737,
    "score": 43.9,
    "last": 37.77,
    "off_high_pct": -42.9
   },
   {
    "ticker": "FOUR",
-   "rank": 739,
+   "rank": 738,
    "score": 43.8,
    "last": 41.03,
    "off_high_pct": -38.9
   },
   {
    "ticker": "CRM",
-   "rank": 740,
+   "rank": 739,
    "score": 43.7,
    "last": 155.35,
    "off_high_pct": -41.6
   },
   {
    "ticker": "INSP",
-   "rank": 741,
+   "rank": 740,
    "score": 43.7,
    "last": 54.9,
    "off_high_pct": -44.6
   },
   {
    "ticker": "ONON",
-   "rank": 742,
+   "rank": 741,
    "score": 43.5,
    "last": 28.5,
    "off_high_pct": -43.7
   },
   {
    "ticker": "FFIN",
-   "rank": 743,
+   "rank": 742,
    "score": 43.4,
    "last": 25.11,
    "off_high_pct": -31.2
   },
   {
    "ticker": "STWD",
-   "rank": 744,
-   "score": 43.2,
+   "rank": 743,
+   "score": 43.3,
    "last": 11.08,
-   "off_high_pct": -40.5
+   "off_high_pct": -40.4
   },
   {
    "ticker": "BURL",
-   "rank": 745,
+   "rank": 744,
    "score": 43.1,
    "last": 221.6,
    "off_high_pct": -40.5
   },
   {
    "ticker": "CBT",
-   "rank": 746,
+   "rank": 745,
    "score": 42.9,
    "last": 62.87,
    "off_high_pct": -32.7
   },
   {
    "ticker": "LAZ",
-   "rank": 747,
+   "rank": 746,
    "score": 42.8,
    "last": 34.35,
    "off_high_pct": -39.7
   },
   {
    "ticker": "LOPE",
-   "rank": 748,
+   "rank": 747,
    "score": 42.4,
    "last": 112.78,
    "off_high_pct": -37.5
   },
   {
    "ticker": "VALE",
-   "rank": 749,
+   "rank": 748,
    "score": 42.4,
    "last": 9.81,
    "off_high_pct": -44.9
   },
   {
    "ticker": "COCO",
-   "rank": 750,
+   "rank": 749,
    "score": 42.2,
    "last": 55.22,
    "off_high_pct": -34.3
   },
   {
    "ticker": "FLG",
-   "rank": 751,
+   "rank": 750,
    "score": 42.1,
    "last": 9.31,
    "off_high_pct": -39.4
   },
   {
    "ticker": "ALG",
-   "rank": 752,
+   "rank": 751,
    "score": 41.8,
    "last": 144.15,
    "off_high_pct": -34.0
   },
   {
    "ticker": "NRG",
-   "rank": 753,
+   "rank": 752,
    "score": 41.8,
    "last": 109.08,
    "off_high_pct": -40.7
   },
   {
    "ticker": "ESAB",
-   "rank": 754,
+   "rank": 753,
    "score": 41.6,
    "last": 76.99,
    "off_high_pct": -42.9
   },
   {
    "ticker": "MTH",
-   "rank": 755,
+   "rank": 754,
    "score": 41.6,
    "last": 54.76,
    "off_high_pct": -35.7
   },
   {
    "ticker": "LIF",
-   "rank": 756,
+   "rank": 755,
    "score": 41.4,
    "last": 40.16,
    "off_high_pct": -41.0
   },
   {
    "ticker": "NOG",
-   "rank": 757,
+   "rank": 756,
    "score": 41.4,
    "last": 20.1,
    "off_high_pct": -34.8
   },
   {
    "ticker": "STEP",
-   "rank": 758,
+   "rank": 757,
    "score": 41.4,
    "last": 42.83,
    "off_high_pct": -43.8
   },
   {
    "ticker": "WU",
-   "rank": 759,
+   "rank": 758,
    "score": 41.3,
    "last": 5.88,
    "off_high_pct": -42.8
   },
   {
    "ticker": "GEF",
-   "rank": 760,
+   "rank": 759,
    "score": 41.2,
    "last": 58.77,
    "off_high_pct": -34.8
   },
   {
    "ticker": "NVR",
-   "rank": 761,
+   "rank": 760,
    "score": 41.1,
    "last": 4834.72,
    "off_high_pct": -40.3
   },
   {
    "ticker": "SPXC",
-   "rank": 762,
+   "rank": 761,
    "score": 41.1,
    "last": 159.58,
    "off_high_pct": -35.2
   },
   {
    "ticker": "EYE",
-   "rank": 763,
+   "rank": 762,
    "score": 41.0,
    "last": 18.55,
    "off_high_pct": -37.0
   },
   {
    "ticker": "IBP",
-   "rank": 764,
+   "rank": 763,
    "score": 40.9,
    "last": 202.24,
    "off_high_pct": -41.2
   },
   {
    "ticker": "CALX",
-   "rank": 765,
+   "rank": 764,
    "score": 40.5,
    "last": 36.05,
    "off_high_pct": -38.9
   },
   {
    "ticker": "MYRG",
-   "rank": 766,
+   "rank": 765,
    "score": 40.3,
    "last": 315.02,
    "off_high_pct": -37.1
   },
   {
    "ticker": "BOH",
-   "rank": 767,
+   "rank": 766,
    "score": 39.8,
    "last": 56.98,
    "off_high_pct": -33.6
   },
   {
    "ticker": "UFPI",
-   "rank": 768,
+   "rank": 767,
    "score": 39.7,
    "last": 71.27,
    "off_high_pct": -38.4
   },
   {
    "ticker": "OLED",
-   "rank": 769,
+   "rank": 768,
    "score": 39.5,
    "last": 74.84,
    "off_high_pct": -43.4
   },
   {
    "ticker": "FND",
-   "rank": 770,
+   "rank": 769,
    "score": 39.3,
    "last": 43.17,
    "off_high_pct": -43.7
   },
   {
    "ticker": "SFM",
-   "rank": 771,
+   "rank": 770,
    "score": 39.0,
    "last": 47.91,
    "off_high_pct": -46.8
   },
   {
    "ticker": "PATK",
-   "rank": 772,
+   "rank": 771,
    "score": 38.9,
    "last": 78.31,
    "off_high_pct": -46.3
   },
   {
    "ticker": "SXI",
-   "rank": 773,
+   "rank": 772,
    "score": 38.9,
    "last": 218.53,
    "off_high_pct": -38.9
   },
   {
    "ticker": "HWC",
-   "rank": 774,
+   "rank": 773,
    "score": 38.8,
    "last": 50.64,
    "off_high_pct": -36.5
   },
   {
    "ticker": "CAT",
-   "rank": 775,
+   "rank": 774,
    "score": 38.3,
    "last": 581.44,
    "off_high_pct": -45.4
   },
   {
    "ticker": "LKQ",
-   "rank": 776,
+   "rank": 775,
    "score": 38.3,
    "last": 18.68,
    "off_high_pct": -46.3
   },
   {
    "ticker": "MUR",
-   "rank": 777,
+   "rank": 776,
    "score": 38.3,
    "last": 28.43,
    "off_high_pct": -35.9
   },
   {
    "ticker": "ARR",
-   "rank": 778,
+   "rank": 777,
    "score": 37.9,
    "last": 11.95,
    "off_high_pct": -37.5
+  },
+  {
+   "ticker": "LVS",
+   "rank": 778,
+   "score": 37.7,
+   "last": 35.58,
+   "off_high_pct": -46.3
   },
   {
    "ticker": "LYB",
@@ -5469,197 +5469,190 @@
    "off_high_pct": -38.1
   },
   {
-   "ticker": "LVS",
-   "rank": 781,
-   "score": 37.2,
-   "last": 35.58,
-   "off_high_pct": -46.8
-  },
-  {
    "ticker": "TPL",
-   "rank": 782,
+   "rank": 781,
    "score": 37.2,
    "last": 276.13,
    "off_high_pct": -48.8
   },
   {
    "ticker": "SRPT",
-   "rank": 783,
+   "rank": 782,
    "score": 36.2,
    "last": 13.6,
    "off_high_pct": -42.9
   },
   {
    "ticker": "PIPR",
-   "rank": 784,
+   "rank": 783,
    "score": 36.0,
    "last": 55.25,
    "off_high_pct": -41.5
   },
   {
    "ticker": "VCYT",
-   "rank": 785,
+   "rank": 784,
    "score": 35.8,
    "last": 36.37,
    "off_high_pct": -39.9
   },
   {
    "ticker": "BWXT",
-   "rank": 786,
+   "rank": 785,
    "score": 35.5,
    "last": 138.12,
    "off_high_pct": -42.1
   },
   {
    "ticker": "UNF",
-   "rank": 787,
+   "rank": 786,
    "score": 35.0,
    "last": 186.91,
    "off_high_pct": -37.9
   },
   {
    "ticker": "KGS",
-   "rank": 788,
+   "rank": 787,
    "score": 34.9,
    "last": 46.75,
    "off_high_pct": -38.7
   },
   {
    "ticker": "CRC",
-   "rank": 789,
+   "rank": 788,
    "score": 34.7,
    "last": 40.26,
    "off_high_pct": -42.6
   },
   {
    "ticker": "SE",
-   "rank": 790,
+   "rank": 789,
    "score": 34.7,
    "last": 75.74,
    "off_high_pct": -47.0
   },
   {
    "ticker": "MC",
-   "rank": 791,
+   "rank": 790,
    "score": 34.5,
    "last": 45.18,
    "off_high_pct": -41.9
   },
   {
    "ticker": "SLM",
-   "rank": 792,
+   "rank": 791,
    "score": 34.2,
    "last": 15.21,
    "off_high_pct": -46.0
   },
   {
    "ticker": "ENS",
-   "rank": 793,
+   "rank": 792,
    "score": 33.7,
    "last": 136.43,
    "off_high_pct": -43.9
   },
   {
    "ticker": "CAVA",
-   "rank": 794,
+   "rank": 793,
    "score": 33.5,
    "last": 54.99,
    "off_high_pct": -43.5
   },
   {
    "ticker": "DAVE",
-   "rank": 795,
+   "rank": 794,
    "score": 33.1,
    "last": 233.91,
    "off_high_pct": -47.1
   },
   {
    "ticker": "WAFD",
-   "rank": 796,
+   "rank": 795,
    "score": 33.0,
    "last": 23.42,
    "off_high_pct": -40.4
   },
   {
    "ticker": "ACI",
-   "rank": 797,
+   "rank": 796,
    "score": 32.8,
    "last": 10.64,
    "off_high_pct": -43.0
   },
   {
    "ticker": "THO",
-   "rank": 798,
+   "rank": 797,
    "score": 32.4,
    "last": 65.06,
    "off_high_pct": -45.9
   },
   {
    "ticker": "KNF",
-   "rank": 799,
+   "rank": 798,
    "score": 31.8,
    "last": 51.56,
    "off_high_pct": -45.1
   },
   {
    "ticker": "BXMT",
-   "rank": 800,
+   "rank": 799,
    "score": 31.7,
    "last": 10.94,
    "off_high_pct": -45.9
   },
   {
    "ticker": "AMR",
-   "rank": 801,
+   "rank": 800,
    "score": 31.6,
    "last": 142.33,
    "off_high_pct": -43.0
   },
   {
    "ticker": "KBH",
-   "rank": 802,
+   "rank": 801,
    "score": 30.6,
    "last": 37.7,
    "off_high_pct": -43.2
   },
   {
    "ticker": "KMT",
-   "rank": 803,
+   "rank": 802,
    "score": 29.7,
    "last": 24.84,
    "off_high_pct": -42.6
   },
   {
    "ticker": "RCUS",
-   "rank": 804,
+   "rank": 803,
    "score": 29.3,
    "last": 15.98,
    "off_high_pct": -49.4
   },
   {
    "ticker": "ROAD",
-   "rank": 805,
+   "rank": 804,
    "score": 28.3,
    "last": 74.23,
    "off_high_pct": -47.2
   },
   {
    "ticker": "XRAY",
-   "rank": 806,
+   "rank": 805,
    "score": 27.5,
    "last": 7.64,
    "off_high_pct": -48.0
   },
   {
    "ticker": "CCJ",
-   "rank": 807,
+   "rank": 806,
    "score": 27.4,
    "last": 67.38,
    "off_high_pct": -49.8
   },
   {
    "ticker": "TRIP",
-   "rank": 808,
+   "rank": 807,
    "score": 25.8,
    "last": 7.51,
    "off_high_pct": -49.7
@@ -5736,7 +5729,7 @@
    "composite": 76.7,
    "grade": "A+",
    "last": 202.61,
-   "off_high_pct": -43.3
+   "off_high_pct": -42.7
   },
   {
    "ticker": "LRN",
@@ -5800,7 +5793,7 @@
    "composite": 74.8,
    "grade": "A",
    "last": 18.34,
-   "off_high_pct": -40.9
+   "off_high_pct": -40.6
   },
   {
    "ticker": "PRI",
@@ -5827,20 +5820,20 @@
    "off_high_pct": -31.8
   },
   {
-   "ticker": "KNSL",
+   "ticker": "ADEA",
    "rank": 21,
+   "composite": 74.2,
+   "grade": "A",
+   "last": 17.69,
+   "off_high_pct": -47.4
+  },
+  {
+   "ticker": "KNSL",
+   "rank": 22,
    "composite": 74.0,
    "grade": "A",
    "last": 401.88,
    "off_high_pct": -3.5
-  },
-  {
-   "ticker": "ADEA",
-   "rank": 22,
-   "composite": 73.9,
-   "grade": "A",
-   "last": 18.11,
-   "off_high_pct": -46.1
   },
   {
    "ticker": "SIGI",
@@ -5920,7 +5913,7 @@
    "composite": 71.4,
    "grade": "A",
    "last": 35.58,
-   "off_high_pct": -46.8
+   "off_high_pct": -46.3
   },
   {
    "ticker": "CPF",
@@ -5952,7 +5945,7 @@
    "composite": 70.9,
    "grade": "A",
    "last": 496.16,
-   "off_high_pct": -32.4
+   "off_high_pct": -31.9
   },
   {
    "ticker": "INVA",
@@ -6360,7 +6353,7 @@
    "composite": 66.2,
    "grade": "B+",
    "last": 42.55,
-   "off_high_pct": -12.3
+   "off_high_pct": -11.8
   },
   {
    "ticker": "SBH",
@@ -7367,8 +7360,8 @@
    "rank": 213,
    "composite": 60.8,
    "grade": "C+",
-   "last": 46.18,
-   "off_high_pct": -17.1
+   "last": 46.15,
+   "off_high_pct": -17.2
   },
   {
    "ticker": "NJR",
@@ -7469,7 +7462,7 @@
   {
    "ticker": "BNY",
    "rank": 226,
-   "composite": 60.6,
+   "composite": 60.5,
    "grade": "C+",
    "last": 140.05,
    "off_high_pct": -15.0
@@ -7507,20 +7500,20 @@
    "off_high_pct": -7.3
   },
   {
-   "ticker": "INVX",
+   "ticker": "VCYT",
    "rank": 231,
    "composite": 60.4,
    "grade": "C+",
-   "last": 21.74,
-   "off_high_pct": -31.3
+   "last": 36.37,
+   "off_high_pct": -39.9
   },
   {
-   "ticker": "VCYT",
+   "ticker": "INVX",
    "rank": 232,
    "composite": 60.4,
    "grade": "C",
-   "last": 36.37,
-   "off_high_pct": -39.9
+   "last": 21.74,
+   "off_high_pct": -31.3
   },
   {
    "ticker": "BDC",
@@ -7531,20 +7524,20 @@
    "off_high_pct": -30.1
   },
   {
-   "ticker": "BBT",
-   "rank": 234,
-   "composite": 60.4,
-   "grade": "C",
-   "last": 26.87,
-   "off_high_pct": -17.6
-  },
-  {
    "ticker": "AVGO",
-   "rank": 235,
+   "rank": 234,
    "composite": 60.4,
    "grade": "C",
    "last": 399.79,
    "off_high_pct": -17.0
+  },
+  {
+   "ticker": "BBT",
+   "rank": 235,
+   "composite": 60.4,
+   "grade": "C",
+   "last": 26.87,
+   "off_high_pct": -17.6
   },
   {
    "ticker": "AYI",
@@ -7560,7 +7553,7 @@
    "composite": 60.4,
    "grade": "C",
    "last": 177.41,
-   "off_high_pct": -4.3
+   "off_high_pct": -4.2
   },
   {
    "ticker": "STT",
@@ -7659,36 +7652,36 @@
    "off_high_pct": -18.7
   },
   {
-   "ticker": "BBY",
-   "rank": 250,
-   "composite": 60.0,
-   "grade": "C",
-   "last": 91.88,
-   "off_high_pct": -13.5
-  },
-  {
    "ticker": "JLL",
-   "rank": 251,
+   "rank": 250,
    "composite": 60.0,
    "grade": "C",
    "last": 347.44,
    "off_high_pct": -11.5
   },
   {
-   "ticker": "NYT",
-   "rank": 252,
+   "ticker": "BBY",
+   "rank": 251,
    "composite": 60.0,
    "grade": "C",
-   "last": 77.05,
-   "off_high_pct": -10.3
+   "last": 91.88,
+   "off_high_pct": -13.5
   },
   {
    "ticker": "PATH",
-   "rank": 253,
+   "rank": 252,
    "composite": 60.0,
    "grade": "C",
    "last": 9.11,
    "off_high_pct": -51.2
+  },
+  {
+   "ticker": "NYT",
+   "rank": 253,
+   "composite": 60.0,
+   "grade": "C",
+   "last": 77.05,
+   "off_high_pct": -10.3
   },
   {
    "ticker": "FDS",
@@ -7840,7 +7833,7 @@
    "composite": 59.5,
    "grade": "C",
    "last": 159.22,
-   "off_high_pct": -13.1
+   "off_high_pct": -12.8
   },
   {
    "ticker": "APPF",
@@ -8339,20 +8332,20 @@
    "off_high_pct": -42.4
   },
   {
-   "ticker": "WRLD",
-   "rank": 335,
-   "composite": 57.9,
-   "grade": "D+",
-   "last": 125.65,
-   "off_high_pct": -43.9
-  },
-  {
    "ticker": "ONC",
-   "rank": 336,
+   "rank": 335,
    "composite": 57.9,
    "grade": "D+",
    "last": 447.76,
    "off_high_pct": -1.1
+  },
+  {
+   "ticker": "WRLD",
+   "rank": 336,
+   "composite": 57.9,
+   "grade": "D+",
+   "last": 125.65,
+   "off_high_pct": -43.9
   },
   {
    "ticker": "TOST",
@@ -8360,7 +8353,7 @@
    "composite": 57.9,
    "grade": "D+",
    "last": 33.45,
-   "off_high_pct": -10.3
+   "off_high_pct": -9.5
   },
   {
    "ticker": "RSI",
@@ -8563,20 +8556,20 @@
    "off_high_pct": -30.0
   },
   {
-   "ticker": "WSM",
-   "rank": 363,
-   "composite": 56.9,
-   "grade": "D+",
-   "last": 181.63,
-   "off_high_pct": -32.7
-  },
-  {
    "ticker": "BCO",
-   "rank": 364,
+   "rank": 363,
    "composite": 56.9,
    "grade": "D+",
    "last": 125.16,
    "off_high_pct": -7.7
+  },
+  {
+   "ticker": "WSM",
+   "rank": 364,
+   "composite": 56.9,
+   "grade": "D+",
+   "last": 181.63,
+   "off_high_pct": -32.7
   },
   {
    "ticker": "OTTR",
@@ -8792,7 +8785,7 @@
    "composite": 56.2,
    "grade": "D+",
    "last": 12.91,
-   "off_high_pct": -35.1
+   "off_high_pct": -33.9
   },
   {
    "ticker": "OLLI",
@@ -8880,7 +8873,7 @@
    "composite": 56.0,
    "grade": "D+",
    "last": 365.79,
-   "off_high_pct": -14.5
+   "off_high_pct": -14.2
   },
   {
    "ticker": "JNJ",
@@ -8952,7 +8945,7 @@
    "composite": 55.8,
    "grade": "D+",
    "last": 404.27,
-   "off_high_pct": -13.1
+   "off_high_pct": -12.5
   },
   {
    "ticker": "TRU",
@@ -8960,7 +8953,7 @@
    "composite": 55.8,
    "grade": "D+",
    "last": 71.0,
-   "off_high_pct": -19.3
+   "off_high_pct": -19.1
   },
   {
    "ticker": "BL",
@@ -8968,7 +8961,7 @@
    "composite": 55.7,
    "grade": "D+",
    "last": 26.35,
-   "off_high_pct": -54.8
+   "off_high_pct": -54.4
   },
   {
    "ticker": "MDLN",
@@ -10011,20 +10004,20 @@
    "off_high_pct": -62.2
   },
   {
-   "ticker": "ADP",
-   "rank": 544,
-   "composite": 52.7,
-   "grade": "D",
-   "last": 307.76,
-   "off_high_pct": -4.4
-  },
-  {
    "ticker": "PLUS",
-   "rank": 545,
+   "rank": 544,
    "composite": 52.7,
    "grade": "D",
    "last": 102.71,
    "off_high_pct": -1.2
+  },
+  {
+   "ticker": "ADP",
+   "rank": 545,
+   "composite": 52.7,
+   "grade": "D",
+   "last": 307.76,
+   "off_high_pct": -4.4
   },
   {
    "ticker": "MOS",
@@ -10189,7 +10182,7 @@
   {
    "ticker": "UNH",
    "rank": 566,
-   "composite": 52.3,
+   "composite": 52.2,
    "grade": "D",
    "last": 348.73,
    "off_high_pct": -20.1
@@ -10635,8 +10628,16 @@
    "off_high_pct": -2.4
   },
   {
-   "ticker": "CHRW",
+   "ticker": "HUBB",
    "rank": 622,
+   "composite": 50.6,
+   "grade": "D",
+   "last": 432.31,
+   "off_high_pct": -22.5
+  },
+  {
+   "ticker": "CHRW",
+   "rank": 623,
    "composite": 50.6,
    "grade": "D",
    "last": 144.15,
@@ -10644,15 +10645,15 @@
   },
   {
    "ticker": "GWRE",
-   "rank": 623,
+   "rank": 624,
    "composite": 50.6,
    "grade": "D",
    "last": 133.13,
-   "off_high_pct": -35.8
+   "off_high_pct": -35.4
   },
   {
    "ticker": "CMS",
-   "rank": 624,
+   "rank": 625,
    "composite": 50.6,
    "grade": "D",
    "last": 69.1,
@@ -10660,7 +10661,7 @@
   },
   {
    "ticker": "SCHL",
-   "rank": 625,
+   "rank": 626,
    "composite": 50.5,
    "grade": "D",
    "last": 34.41,
@@ -10668,19 +10669,11 @@
   },
   {
    "ticker": "RTX",
-   "rank": 626,
+   "rank": 627,
    "composite": 50.5,
    "grade": "D",
    "last": 205.41,
    "off_high_pct": -8.9
-  },
-  {
-   "ticker": "HUBB",
-   "rank": 627,
-   "composite": 50.5,
-   "grade": "D",
-   "last": 440.11,
-   "off_high_pct": -21.1
   },
   {
    "ticker": "EW",
@@ -11933,7 +11926,7 @@
   {
    "ticker": "GOLF",
    "rank": 784,
-   "composite": 46.6,
+   "composite": 46.5,
    "grade": "D-",
    "last": 82.35,
    "off_high_pct": -30.5
@@ -12229,7 +12222,7 @@
   {
    "ticker": "ETR",
    "rank": 821,
-   "composite": 45.7,
+   "composite": 45.6,
    "grade": "D-",
    "last": 103.65,
    "off_high_pct": -12.1
@@ -12760,7 +12753,7 @@
    "composite": 42.8,
    "grade": "F",
    "last": 56.29,
-   "off_high_pct": -31.3
+   "off_high_pct": -31.0
   },
   {
    "ticker": "SUNB",
@@ -13160,7 +13153,7 @@
    "composite": 40.6,
    "grade": "F",
    "last": 5.48,
-   "off_high_pct": -27.5
+   "off_high_pct": -27.3
   },
   {
    "ticker": "BWA",
@@ -13200,7 +13193,7 @@
    "composite": 40.4,
    "grade": "F",
    "last": 2.66,
-   "off_high_pct": -72.9
+   "off_high_pct": -72.3
   },
   {
    "ticker": "WAT",
@@ -14336,7 +14329,7 @@
    "composite": 30.6,
    "grade": "F",
    "last": 391.54,
-   "off_high_pct": -19.9
+   "off_high_pct": -19.4
   },
   {
    "ticker": "EIG",
