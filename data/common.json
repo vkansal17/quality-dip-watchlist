@@ -1,15 +1,15 @@
 {
  "meta": {
-  "asof": "2026-12-21",
-  "generated": "2026-12-23 13:11",
+  "asof": "2026-12-23",
+  "generated": "2026-12-24 13:10",
   "universe_n": 1650,
   "screened": 1632,
-  "candidates": 807,
-  "spy_mom20": 6.040791385691202,
+  "candidates": 777,
+  "spy_mom20": 2.178687846941174,
   "keep_extra": [
    "HCI",
-   "GPOR",
    "DAVE",
+   "GPOR",
    "VRRM",
    "CARG",
    "CF",
@@ -19,44 +19,44 @@
    "LRN",
    "TPR",
    "PRDO",
-   "PEGA",
    "CRUS",
-   "CASH",
+   "PEGA",
    "INCY",
+   "CASH",
    "YELP",
    "PRI",
    "DECK",
-   "EQT",
    "ADEA",
+   "EQT",
    "KNSL",
-   "SIGI",
    "TTD",
-   "LPG",
-   "FOXA",
-   "HRMY",
+   "SIGI",
    "UPWK",
+   "HRMY",
+   "FOXA",
+   "LPG",
    "MCY",
-   "TRN",
    "WT",
    "LVS",
+   "TRN",
    "CPF",
    "USLM",
    "FHI",
    "APP",
-   "INVA",
    "SE",
    "SFM",
    "FBP",
+   "INVA",
    "APAM",
    "COLL",
    "BKE",
    "EEFT",
    "FSLR",
-   "INTU",
    "TDW",
-   "BKNG",
-   "PLMR",
    "HLI",
+   "FCFS",
+   "BKNG",
+   "INTU",
    "EXE",
    "APA",
    "RGA",
@@ -173,6 +173,17 @@
   },
   {
    "rank": 2,
+   "ticker": "SFM",
+   "count": 4,
+   "tabs": [
+    "Factor Grades",
+    "The Bench",
+    "Fallen & Cheap",
+    "Skin in the Game"
+   ]
+  },
+  {
+   "rank": 3,
    "ticker": "ADBE",
    "count": 3,
    "tabs": [
@@ -182,7 +193,7 @@
    ]
   },
   {
-   "rank": 3,
+   "rank": 4,
    "ticker": "AXP",
    "count": 3,
    "tabs": [
@@ -192,7 +203,7 @@
    ]
   },
   {
-   "rank": 4,
+   "rank": 5,
    "ticker": "BAC",
    "count": 3,
    "tabs": [
@@ -202,7 +213,7 @@
    ]
   },
   {
-   "rank": 5,
+   "rank": 6,
    "ticker": "EQT",
    "count": 3,
    "tabs": [
@@ -212,7 +223,7 @@
    ]
   },
   {
-   "rank": 6,
+   "rank": 7,
    "ticker": "EXE",
    "count": 3,
    "tabs": [
@@ -222,18 +233,8 @@
    ]
   },
   {
-   "rank": 7,
-   "ticker": "MSFT",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "The Bench",
-    "Most Discussed"
-   ]
-  },
-  {
    "rank": 8,
-   "ticker": "PSX",
+   "ticker": "HALO",
    "count": 3,
    "tabs": [
     "Quality Dips",
@@ -243,16 +244,26 @@
   },
   {
    "rank": 9,
-   "ticker": "SFM",
+   "ticker": "PSX",
    "count": 3,
    "tabs": [
-    "Factor Grades",
-    "The Bench",
-    "Skin in the Game"
+    "Quality Dips",
+    "Vetted Buys",
+    "Theme Buys"
    ]
   },
   {
    "rank": 10,
+   "ticker": "SCHW",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "Vetted Buys",
+    "Theme Buys"
+   ]
+  },
+  {
+   "rank": 11,
    "ticker": "SLB",
    "count": 3,
    "tabs": [

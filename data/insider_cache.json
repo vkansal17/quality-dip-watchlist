@@ -160,7 +160,7 @@
   "sell_val": 61188992
  },
  "LZB": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -168,7 +168,7 @@
   "sell_val": 3120006
  },
  "KBH": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -176,7 +176,7 @@
   "sell_val": 17872340
  },
  "MGM": {
-  "asof": "2026-12-15",
+  "asof": "2026-12-24",
   "buyers": 2,
   "buy_val": 88964327,
   "last_buy": "2026-11-02",
@@ -216,7 +216,7 @@
   "sell_val": 19646314
  },
  "AA": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -432,7 +432,7 @@
   "sell_val": 59543
  },
  "BOOT": {
-  "asof": "2026-12-08",
+  "asof": "2026-12-24",
   "buyers": 1,
   "buy_val": 270740,
   "last_buy": "2026-11-12",
@@ -464,12 +464,12 @@
   "sell_val": 155832
  },
  "CRUS": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
   "sellers": 7,
-  "sell_val": 12571334
+  "sell_val": 12699617
  },
  "EPAM": {
   "asof": "2026-11-03",
@@ -512,7 +512,7 @@
   "sell_val": 2094614
  },
  "IBP": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 4,
   "buy_val": 1042804,
   "last_buy": "2026-06-11",
@@ -552,7 +552,7 @@
   "sell_val": 48544896
  },
  "OLED": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 3,
   "buy_val": 1465644,
   "last_buy": "2026-05-11",
@@ -656,7 +656,7 @@
   "sell_val": 1519461
  },
  "WSO": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -672,7 +672,7 @@
   "sell_val": 943883
  },
  "ALG": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 3,
   "buy_val": 248189,
   "last_buy": "2026-11-23",
@@ -792,7 +792,7 @@
   "sell_val": 25641798
  },
  "CMI": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 1,
   "buy_val": 16460,
   "last_buy": "2026-12-03",
@@ -888,7 +888,7 @@
   "sell_val": 0
  },
  "ENS": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 1,
   "buy_val": 49645,
   "last_buy": "2026-11-25",
@@ -920,7 +920,7 @@
   "sell_val": 14
  },
  "OSIS": {
-  "asof": "2026-11-25",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -976,7 +976,7 @@
   "sell_val": 223372667
  },
  "UVV": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 2,
   "buy_val": 531483,
   "last_buy": "2026-11-30",
@@ -1032,7 +1032,7 @@
   "sell_val": 15533690
  },
  "OMCL": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1096,7 +1096,7 @@
   "sell_val": 2384256
  },
  "M": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1144,15 +1144,15 @@
   "sell_val": 1751388
  },
  "CFR": {
-  "asof": "2026-12-09",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
-  "sellers": 6,
-  "sell_val": 1272302
+  "sellers": 4,
+  "sell_val": 1183359
  },
  "ABCB": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1264,7 +1264,7 @@
   "sell_val": 0
  },
  "GRBK": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1280,12 +1280,12 @@
   "sell_val": 2588909
  },
  "OFG": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 1,
   "buy_val": 64780,
   "last_buy": "2026-02-20",
   "sellers": 4,
-  "sell_val": 3957881
+  "sell_val": 3873253
  },
  "UCB": {
   "asof": "2026-12-17",
@@ -1296,7 +1296,7 @@
   "sell_val": 2376770
  },
  "UFPI": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1304,7 +1304,7 @@
   "sell_val": 0
  },
  "XPEL": {
-  "asof": "2026-12-17",
+  "asof": "2026-12-24",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1326,5 +1326,13 @@
   "last_buy": null,
   "sellers": 2,
   "sell_val": 574915
+ },
+ "CBU": {
+  "asof": "2026-12-24",
+  "buyers": 4,
+  "buy_val": 94099,
+  "last_buy": "2026-12-02",
+  "sellers": 5,
+  "sell_val": 1810478
  }
 }
