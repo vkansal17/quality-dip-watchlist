@@ -1,11 +1,11 @@
 {
  "meta": {
-  "asof": "2026-12-23",
-  "generated": "2026-12-24 13:10",
+  "asof": "2026-12-24",
+  "generated": "2026-12-25 13:12",
   "universe_n": 1650,
-  "screened": 1632,
-  "candidates": 777,
-  "spy_mom20": 2.178687846941174,
+  "screened": 1633,
+  "candidates": 739,
+  "spy_mom20": 3.283098627173131,
   "keep_extra": [
    "HCI",
    "DAVE",
@@ -15,13 +15,13 @@
    "CF",
    "MLI",
    "PGR",
-   "ADBE",
    "LRN",
-   "TPR",
+   "ADBE",
    "PRDO",
+   "TPR",
    "CRUS",
-   "PEGA",
    "INCY",
+   "PEGA",
    "CASH",
    "YELP",
    "PRI",
@@ -29,34 +29,34 @@
    "ADEA",
    "EQT",
    "KNSL",
-   "TTD",
    "SIGI",
+   "TTD",
    "UPWK",
    "HRMY",
-   "FOXA",
    "LPG",
+   "FOXA",
    "MCY",
    "WT",
-   "LVS",
    "TRN",
-   "CPF",
    "USLM",
+   "CPF",
+   "LVS",
    "FHI",
    "APP",
    "SE",
-   "SFM",
    "FBP",
+   "SFM",
    "INVA",
    "APAM",
    "COLL",
+   "FSLR",
    "BKE",
    "EEFT",
-   "FSLR",
    "TDW",
+   "BKNG",
    "HLI",
    "FCFS",
-   "BKNG",
-   "INTU",
+   "PLMR",
    "EXE",
    "APA",
    "RGA",
@@ -173,6 +173,17 @@
   },
   {
    "rank": 2,
+   "ticker": "EXE",
+   "count": 4,
+   "tabs": [
+    "Quality Dips",
+    "Vetted Buys",
+    "Theme Buys",
+    "Fallen & Cheap"
+   ]
+  },
+  {
+   "rank": 3,
    "ticker": "SFM",
    "count": 4,
    "tabs": [
@@ -183,7 +194,7 @@
    ]
   },
   {
-   "rank": 3,
+   "rank": 4,
    "ticker": "ADBE",
    "count": 3,
    "tabs": [
@@ -193,7 +204,7 @@
    ]
   },
   {
-   "rank": 4,
+   "rank": 5,
    "ticker": "AXP",
    "count": 3,
    "tabs": [
@@ -203,7 +214,7 @@
    ]
   },
   {
-   "rank": 5,
+   "rank": 6,
    "ticker": "BAC",
    "count": 3,
    "tabs": [
@@ -213,7 +224,7 @@
    ]
   },
   {
-   "rank": 6,
+   "rank": 7,
    "ticker": "EQT",
    "count": 3,
    "tabs": [
@@ -223,27 +234,7 @@
    ]
   },
   {
-   "rank": 7,
-   "ticker": "EXE",
-   "count": 3,
-   "tabs": [
-    "Vetted Buys",
-    "Theme Buys",
-    "Fallen & Cheap"
-   ]
-  },
-  {
    "rank": 8,
-   "ticker": "HALO",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "Vetted Buys",
-    "Theme Buys"
-   ]
-  },
-  {
-   "rank": 9,
    "ticker": "PSX",
    "count": 3,
    "tabs": [
@@ -253,23 +244,13 @@
    ]
   },
   {
-   "rank": 10,
+   "rank": 9,
    "ticker": "SCHW",
    "count": 3,
    "tabs": [
     "Quality Dips",
     "Vetted Buys",
     "Theme Buys"
-   ]
-  },
-  {
-   "rank": 11,
-   "ticker": "SLB",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "The Bench",
-    "Most Discussed"
    ]
   }
  ]
