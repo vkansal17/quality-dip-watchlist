@@ -1,7 +1,7 @@
 {
  "meta": {
   "asof": "2026-12-24",
-  "generated": "2026-12-25 13:12",
+  "generated": "2026-12-26 13:10",
   "universe_n": 1650,
   "screened": 1633,
   "candidates": 739,
@@ -2284,18 +2284,18 @@
    "off_high_pct": -14.7
   },
   {
-   "ticker": "NFG",
-   "rank": 326,
-   "score": 59.2,
-   "last": 71.05,
-   "off_high_pct": -26.2
-  },
-  {
    "ticker": "NEU",
-   "rank": 327,
+   "rank": 326,
    "score": 59.2,
    "last": 695.57,
    "off_high_pct": -27.7
+  },
+  {
+   "ticker": "NFG",
+   "rank": 327,
+   "score": 59.2,
+   "last": 71.05,
+   "off_high_pct": -26.2
   },
   {
    "ticker": "RYAN",
@@ -2564,18 +2564,18 @@
    "off_high_pct": -14.8
   },
   {
-   "ticker": "WFRD",
-   "rank": 366,
-   "score": 58.2,
-   "last": 85.29,
-   "off_high_pct": -23.5
-  },
-  {
    "ticker": "WHD",
-   "rank": 367,
+   "rank": 366,
    "score": 58.2,
    "last": 57.51,
    "off_high_pct": -22.0
+  },
+  {
+   "ticker": "WFRD",
+   "rank": 367,
+   "score": 58.2,
+   "last": 85.29,
+   "off_high_pct": -23.5
   },
   {
    "ticker": "ALGN",
