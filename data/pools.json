@@ -1,7 +1,7 @@
 {
  "meta": {
   "asof": "2026-12-24",
-  "generated": "2026-12-27 13:10",
+  "generated": "2026-12-28 13:10",
   "universe_n": 1650,
   "screened": 1633,
   "candidates": 739,
@@ -2284,18 +2284,18 @@
    "off_high_pct": -14.7
   },
   {
-   "ticker": "NEU",
-   "rank": 326,
-   "score": 59.2,
-   "last": 695.57,
-   "off_high_pct": -27.7
-  },
-  {
    "ticker": "NFG",
-   "rank": 327,
+   "rank": 326,
    "score": 59.2,
    "last": 71.05,
    "off_high_pct": -26.2
+  },
+  {
+   "ticker": "NEU",
+   "rank": 327,
+   "score": 59.2,
+   "last": 695.57,
+   "off_high_pct": -27.7
   },
   {
    "ticker": "RYAN",
