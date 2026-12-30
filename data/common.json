@@ -1,11 +1,11 @@
 {
  "meta": {
-  "asof": "2026-12-28",
-  "generated": "2026-12-29 13:13",
+  "asof": "2026-12-29",
+  "generated": "2026-12-30 13:10",
   "universe_n": 1650,
-  "screened": 1633,
-  "candidates": 742,
-  "spy_mom20": 1.4087227678008407,
+  "screened": 1632,
+  "candidates": 744,
+  "spy_mom20": 0.4570808136233451,
   "keep_extra": [
    "HCI",
    "DAVE",
@@ -14,49 +14,49 @@
    "CARG",
    "CF",
    "MLI",
-   "LRN",
+   "PGR",
    "ADBE",
    "PRDO",
-   "TPR",
    "CRUS",
+   "TPR",
    "INCY",
-   "CASH",
    "PEGA",
    "YELP",
    "DECK",
    "PRI",
-   "PGR",
-   "EQT",
    "ADEA",
+   "EQT",
    "KNSL",
-   "SIGI",
    "TTD",
+   "SIGI",
+   "LRN",
    "HRMY",
    "UPWK",
-   "LPG",
    "FOXA",
    "MCY",
+   "LPG",
+   "TRV",
    "WT",
    "TRN",
    "USLM",
-   "FHI",
-   "APP",
-   "SE",
-   "FBP",
+   "CPF",
    "LVS",
-   "INVA",
+   "RLI",
+   "SE",
+   "APP",
+   "FHI",
+   "CASH",
    "SFM",
+   "INVA",
    "COLL",
    "APAM",
-   "FSLR",
    "EEFT",
+   "FSLR",
    "BKE",
-   "TDW",
-   "INTU",
-   "BKNG",
+   "ZION",
    "FCFS",
-   "PLMR",
-   "SIG",
+   "HLI",
+   "INTU",
    "EXE",
    "APA",
    "RGA",
@@ -162,13 +162,13 @@
  "rows": [
   {
    "rank": 1,
-   "ticker": "BKNG",
+   "ticker": "SFM",
    "count": 4,
    "tabs": [
-    "Quality Dips",
     "Factor Grades",
     "The Bench",
-    "Fallen & Cheap"
+    "Fallen & Cheap",
+    "Skin in the Game"
    ]
   },
   {
@@ -203,6 +203,16 @@
   },
   {
    "rank": 5,
+   "ticker": "BKNG",
+   "count": 3,
+   "tabs": [
+    "Quality Dips",
+    "The Bench",
+    "Fallen & Cheap"
+   ]
+  },
+  {
+   "rank": 6,
    "ticker": "EQT",
    "count": 3,
    "tabs": [
@@ -212,7 +222,7 @@
    ]
   },
   {
-   "rank": 6,
+   "rank": 7,
    "ticker": "EXE",
    "count": 3,
    "tabs": [
@@ -222,23 +232,13 @@
    ]
   },
   {
-   "rank": 7,
-   "ticker": "HALO",
-   "count": 3,
-   "tabs": [
-    "Quality Dips",
-    "Vetted Buys",
-    "Theme Buys"
-   ]
-  },
-  {
    "rank": 8,
-   "ticker": "PSX",
+   "ticker": "MSFT",
    "count": 3,
    "tabs": [
     "Quality Dips",
-    "Vetted Buys",
-    "Theme Buys"
+    "The Bench",
+    "Most Discussed"
    ]
   },
   {
@@ -249,16 +249,6 @@
     "Quality Dips",
     "Vetted Buys",
     "Theme Buys"
-   ]
-  },
-  {
-   "rank": 10,
-   "ticker": "SFM",
-   "count": 3,
-   "tabs": [
-    "Factor Grades",
-    "The Bench",
-    "Skin in the Game"
    ]
   }
  ]

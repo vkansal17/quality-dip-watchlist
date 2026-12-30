@@ -8,7 +8,7 @@
   "sell_val": 52110672
  },
  "TRN": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -240,7 +240,7 @@
   "sell_val": 3216024
  },
  "THRM": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 2,
   "buy_val": 662600,
   "last_buy": "2026-10-23",
@@ -424,7 +424,7 @@
   "sell_val": 27121419
  },
  "ASTE": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -440,7 +440,7 @@
   "sell_val": 234611
  },
  "BSX": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 5,
   "buy_val": 10040038,
   "last_buy": "2026-08-25",
@@ -496,7 +496,7 @@
   "sell_val": 5606116
  },
  "HL": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 1,
   "buy_val": 232250,
   "last_buy": "2026-11-25",
@@ -536,15 +536,15 @@
   "sell_val": 233980
  },
  "NKE": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 4,
-  "buy_val": 7183999,
+  "buy_val": 2734112,
   "last_buy": "2026-04-13",
   "sellers": 5,
   "sell_val": 2139794
  },
  "NXT": {
-  "asof": "2026-12-23",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -568,7 +568,7 @@
   "sell_val": 1743421
  },
  "PRIM": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 1,
   "buy_val": 6721,
   "last_buy": "2026-10-15",
@@ -576,7 +576,7 @@
   "sell_val": 6180026
  },
  "SMCI": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 1,
   "buy_val": 49941,
   "last_buy": "2026-11-06",
@@ -592,7 +592,7 @@
   "sell_val": 11959625
  },
  "TTD": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 1,
   "buy_val": 148101266,
   "last_buy": "2026-03-04",
@@ -600,10 +600,10 @@
   "sell_val": 6049516
  },
  "UTI": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 2,
-  "buy_val": 34544782,
-  "last_buy": "2026-12-17",
+  "buy_val": 59788671,
+  "last_buy": "2026-12-28",
   "sellers": 11,
   "sell_val": 135371115
  },
@@ -632,7 +632,7 @@
   "sell_val": 0
  },
  "BURL": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -640,7 +640,7 @@
   "sell_val": 16943894
  },
  "LII": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -704,7 +704,7 @@
   "sell_val": 1448761
  },
  "NVR": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 2,
   "buy_val": 478880,
   "last_buy": "2026-08-07",
@@ -912,7 +912,7 @@
   "sell_val": 7748081
  },
  "BBWI": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -936,7 +936,7 @@
   "sell_val": 15284
  },
  "BOH": {
-  "asof": "2026-12-23",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -952,7 +952,7 @@
   "sell_val": 5202490
  },
  "HWC": {
-  "asof": "2026-12-23",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -960,7 +960,7 @@
   "sell_val": 7252867
  },
  "ADBE": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 1,
   "buy_val": 1945130,
   "last_buy": "2026-06-25",
@@ -968,7 +968,7 @@
   "sell_val": 70568139
  },
  "CRC": {
-  "asof": "2026-12-19",
+  "asof": "2026-12-30",
   "buyers": 2,
   "buy_val": 136990,
   "last_buy": "2026-11-18",
@@ -1016,7 +1016,7 @@
   "sell_val": 2250815
  },
  "LAZ": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1056,7 +1056,7 @@
   "sell_val": 3285961
  },
  "WMS": {
-  "asof": "2026-12-18",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1080,7 +1080,7 @@
   "sell_val": 1177334
  },
  "MLKN": {
-  "asof": "2026-12-23",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1112,7 +1112,7 @@
   "sell_val": 923720
  },
  "HOPE": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1120,7 +1120,7 @@
   "sell_val": 1326698
  },
  "LEU": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1128,12 +1128,12 @@
   "sell_val": 62286
  },
  "PLAB": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
   "sellers": 9,
-  "sell_val": 20847840
+  "sell_val": 20547628
  },
  "WSBC": {
   "asof": "2026-12-29",
@@ -1240,7 +1240,7 @@
   "sell_val": 9355098
  },
  "TRMK": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1256,7 +1256,7 @@
   "sell_val": 1899051
  },
  "YETI": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1312,7 +1312,7 @@
   "sell_val": 0
  },
  "SBSI": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-30",
   "buyers": 0,
   "buy_val": 0,
   "last_buy": null,
@@ -1334,5 +1334,21 @@
   "last_buy": "2026-12-02",
   "sellers": 5,
   "sell_val": 1810478
+ },
+ "FIVE": {
+  "asof": "2026-12-30",
+  "buyers": 1,
+  "buy_val": 93309,
+  "last_buy": "2026-06-29",
+  "sellers": 8,
+  "sell_val": 14239465
+ },
+ "WSM": {
+  "asof": "2026-12-30",
+  "buyers": 0,
+  "buy_val": 0,
+  "last_buy": null,
+  "sellers": 4,
+  "sell_val": 53351834
  }
 }

@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GM — General Motors Company · Quality-Dip Watchlist</title><style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#0e1730;--line:#1e2a45;--txt:#e6ecf7;--mut:#8fa3c8;--acc:#4da3ff;--up:#34d399;--dn:#f87171;--warn:#fbbf24;--rad:12px}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+/* ---- v3 shell: left sidebar + content ---- */
+.shell{display:flex;align-items:stretch;min-height:100vh}
+.sidebar{flex:0 0 232px;width:232px;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card2);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.brand{font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:.01em;line-height:1.3}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brandsub{color:var(--mut);font-size:11.5px;line-height:1.5;margin:2px 0 12px}
+.tabs{display:flex;flex-direction:column;gap:5px}
+.tab{padding:9px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap;display:block}
+.tab:hover{text-decoration:none;color:var(--txt);background:var(--card)}
+.tab.active{background:var(--acc);color:#081120}
+.sidefoot{margin-top:auto;color:var(--mut);font-size:11px;line-height:1.55;padding-top:14px}
+.main{flex:1;min-width:0;padding:20px 22px 60px;max-width:1240px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:24px;margin:0 0 4px;line-height:1.25} .sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.55}
+.sub b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px}
+.card .n{font-size:20px;font-weight:700} .card .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.controls input,.controls select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}
+.controls input{flex:1;min-width:180px}
+/* ---- v3 master-detail ---- */
+.master{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:16px;align-items:start}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--rad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+th,td{padding:7px 9px;font-size:13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none;background:var(--card2)}
+th:hover{color:var(--txt)} td.num,th.num{text-align:right} td.num{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tr:hover td{background:#14213d}
+tr.sel td{background:#1b2c52}
+tr.sel{outline:1px solid var(--acc);outline-offset:-1px}
+td.detail{display:none}
+td.wrap,th.wrap{white-space:normal}
+.sym{font-weight:700;font-size:14.5px} .nm{display:block;color:var(--mut);font-weight:400;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind{color:var(--mut)} .muted{color:var(--mut)}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.sb{background:#064e3b;color:#6ee7b7}.b{background:#0c3540;color:#67e8f9}.h{background:#3f3413;color:#fcd34d}.r{background:#450a0a;color:#fca5a5}.na{background:#1f2937;color:#9ca3af}
+.range{position:relative;width:86px;height:7px;background:#1e2a45;border-radius:4px;display:inline-block;vertical-align:middle}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);border-radius:4px;opacity:.85}
+.flag{color:#fca5a5} .foot{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.6}
+.star{color:#fbbf24}
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);max-height:calc(100vh - 32px);overflow-y:auto;padding:0}
+.phead{position:sticky;top:0;background:var(--card2);padding:11px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.phead .pt{font-weight:800;font-size:15px}
+.phead .pn{color:var(--mut);font-size:11.5px;display:block;font-weight:400}
+#pclose{display:none;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;font-size:16px;width:32px;height:32px;cursor:pointer}
+#pbody{padding:13px 16px 16px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+#pbody p{margin:6px 0;line-height:1.6}
+#pbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 5px}
+#pbody ul{margin:5px 0;padding-left:18px} #pbody li{margin:3px 0;line-height:1.55}
+#pbody table{margin:8px 0} #pbody td,#pbody th{white-space:normal;cursor:default}
+.pfull{display:inline-block;margin-top:12px;padding:9px 14px;background:var(--acc);color:#081120;font-weight:700;border-radius:9px}
+.pfull:hover{text-decoration:none;opacity:.9}
+.pkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pkpi{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pkpi .v{font-size:14.5px;font-weight:700} .pkpi .l{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.fbar{height:7px;background:#1e2a45;border-radius:4px;position:relative;margin:3px 0 8px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.crumb{font-size:13px;margin:2px 0 10px}
+.fgrade{display:inline-block;min-width:32px;text-align:center;padding:2px 5px;border-radius:6px;font-weight:700;font-size:11.5px;margin-right:3px}
+.biggrade{font-size:20px;font-weight:800;padding:5px 12px;border-radius:9px;display:inline-block}
+ul.kill{margin:6px 0;padding-left:20px} ul.kill li{line-height:1.6;font-size:14px;color:#dbe4f5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px}
+.kpi .v{font-size:19px;font-weight:700} .kpi .l{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;line-height:1.4}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin:14px 0}
+section h2{margin:0 0 8px;font-size:17px} section p{line-height:1.65;font-size:14.5px;color:#dbe4f5;margin:6px 0}
+section table{margin:10px 0}
+.bigchart{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
+.price{font-size:30px;font-weight:800}
+.legs{display:inline-flex;gap:4px;vertical-align:middle}
+.legdot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.legdot.pass{background:var(--up)} .legdot.mixed{background:var(--warn)} .legdot.fail{background:var(--dn)}
+.srcs{margin:6px 0;padding-left:18px} .srcs li{line-height:1.55;font-size:13px;margin:3px 0}
+.srcs .dom{color:var(--mut);font-size:11.5px}
+.audit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#13294d;color:#9ec2ff;border:1px solid #25497f}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;margin:14px 0}
+details.gloss summary{cursor:pointer;font-weight:700;font-size:14.5px}
+details.gloss p,details.gloss li{font-size:13.5px;line-height:1.6;color:#c4d2ec}
+details.gloss ul{margin:6px 0;padding-left:20px}
+.evline{font-size:11.5px;color:var(--mut);margin-top:4px}
+@media(min-width:901px){.master thead th{position:sticky;top:0;z-index:5}}
+@media(max-width:1080px){.master{grid-template-columns:minmax(0,1fr) 340px}}
+@media(max-width:900px){
+.shell{flex-direction:column}
+.sidebar{flex:none;width:100%;height:auto;position:sticky;top:0;padding:10px 12px 8px;border-right:none;border-bottom:1px solid var(--line)}
+.brandsub{display:none}.sidefoot{display:none}
+.tabs{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.tab{padding:7px 11px;font-size:12.5px}
+.main{padding:14px 12px 48px}
+.master{grid-template-columns:minmax(0,1fr)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:74vh;z-index:90;border-radius:16px 16px 0 0;transform:translateY(106%);transition:transform .25s ease;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.panel.open{transform:none}
+#pclose{display:block}
+.nm{max-width:104px}.hide-m{display:none}h1{font-size:20px}
+th,td{padding:6px 7px;font-size:12.3px}
+.cards{grid-template-columns:repeat(4,1fr);gap:7px}.card{padding:7px 9px}.card .n{font-size:16px}.card .l{font-size:9.5px}
+}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}
+.price{font-size:24px}.cards{grid-template-columns:repeat(2,1fr)}
+section{padding:14px 14px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="../index.html">◆ Quality-Dip Watchlist</a><div class="brandsub">Ten lenses on one universe — the 800 most-traded US stocks + every S&amp;P 1000 member.</div><nav class="tabs"><a class="tab" href="../index.html">📉 Quality Dips</a><a class="tab" href="../pro.html">🏦 Factor Grades</a><a class="tab" href="../sectors.html">🌍 Sector Impact</a><a class="tab" href="../validated.html">🏆 Vetted Buys</a><a class="tab" href="../macro.html">🌐 Theme Buys</a><a class="tab active" href="../holds.html">🟡 The Bench</a><a class="tab" href="../screener.html">🔎 Fallen & Cheap</a><a class="tab" href="../skin.html">🤝 Skin in the Game</a><a class="tab" href="../buzz.html">📣 Most Discussed</a><a class="tab" href="../common.html">🔁 Most Common</a></nav><div class="sidefoot">Prices refresh daily at 7:00 AM CT. Research verdicts are dated editions.<br>Not investment advice.</div></aside>
+<main class="main">
+<p class="crumb"><a href="../holds.html">← Back to The Bench</a></p>
+<h1>GM — General Motors Company</h1>
+<div class="sub">
+· Top 50 Holds — research bench</div>
+<div><span class="price">$90.62</span>
+<span class="dn" style="font-size:17px">-0.23% today</span>
+<span class="muted"> · as of 2026-12-29 close</span></div>
+<div class="kpis"><div class="kpi"><div class="v dn">-2.0%</div><div class="l">vs 52w high ($92.43)</div></div><div class="kpi"><div class="v ">91%</div><div class="l">of 52w range (low $72.39)</div></div><div class="kpi"><div class="v ">61</div><div class="l">RSI (14)</div></div><div class="kpi"><div class="v up">+7.3%</div><div class="l">Momentum (20d)</div></div><div class="kpi"><div class="v up">+6.8%</div><div class="l">Rel. strength vs S&amp;P 500 (20d)</div></div><div class="kpi"><div class="v up">+10.1%</div><div class="l">Performance (1y)</div></div><div class="kpi"><div class="v ">38.8%</div><div class="l">Volatility (30d, ann.)</div></div><div class="kpi"><div class="v ">31.7</div><div class="l">P/E</div></div><div class="kpi"><div class="v ">—</div><div class="l">Next earnings</div></div><div class="kpi"><div class="v up">+50%</div><div class="l">VPT trend (20d)</div></div></div>
+<div class="bigchart"><svg viewBox="0 0 860 250" width="100%"><line x1="0" y1="22.0" x2="860" y2="22.0" stroke="#fbbf24" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="17.0" fill="#fbbf24" font-size="12">52w high $92.43</text><line x1="0" y1="236.0" x2="860" y2="236.0" stroke="#f87171" stroke-dasharray="5 5" stroke-width="1"/><text x="6" y="251.0" fill="#f87171" font-size="12">52w low $72.39</text><polyline points="0.0,129.9 3.4,140.6 6.9,144.3 10.3,121.1 13.8,131.5 17.2,134.3 20.6,100.0 24.1,124.1 27.5,123.8 31.0,120.1 34.4,141.6 37.8,145.0 41.3,146.0 44.7,178.1 48.2,144.8 51.6,142.6 55.0,158.2 58.5,160.8 61.9,86.6 65.4,102.4 68.8,87.9 72.2,112.0 75.7,109.1 79.1,93.8 82.6,87.6 86.0,119.5 89.4,109.5 92.9,147.5 96.3,151.9 99.8,156.7 103.2,155.5 106.6,143.2 110.1,141.7 113.5,115.5 117.0,139.0 120.4,138.6 123.8,158.4 127.3,141.0 130.7,128.8 134.2,146.3 137.6,168.5 141.0,178.7 144.5,183.9 147.9,169.7 151.4,195.3 154.8,205.9 158.2,211.4 161.7,208.9 165.1,210.4 168.6,224.7 172.0,236.0 175.4,230.0 178.9,218.4 182.3,223.8 185.8,221.0 189.2,231.5 192.6,200.4 196.1,191.4 199.5,190.9 203.0,201.7 206.4,229.7 209.8,232.0 213.3,213.5 216.7,207.7 220.2,234.4 223.6,224.9 227.0,232.0 230.5,189.5 233.9,189.7 237.4,193.0 240.8,188.6 244.2,160.5 247.7,178.4 251.1,175.6 254.6,140.6 258.0,149.0 261.4,164.9 264.9,165.4 268.3,170.5 271.8,175.6 275.2,176.5 278.6,165.9 282.1,190.8 285.5,187.9 289.0,199.9 292.4,200.7 295.8,195.8 299.3,168.6 302.7,171.7 306.2,167.5 309.6,205.0 313.0,192.8 316.5,199.5 319.9,178.8 323.4,209.6 326.8,228.4 330.2,233.4 333.7,196.0 337.1,184.5 340.6,167.7 344.0,157.0 347.4,110.7 350.9,108.3 354.3,120.1 357.8,126.1 361.2,136.3 364.6,136.6 368.1,120.4 371.5,132.2 375.0,114.5 378.4,114.6 381.8,161.1 385.3,145.7 388.7,138.7 392.2,111.3 395.6,127.9 399.0,159.2 402.5,162.3 405.9,150.1 409.4,165.9 412.8,165.9 416.2,170.4 419.7,175.0 423.1,183.1 426.6,185.9 430.0,202.6 433.4,197.5 436.9,177.7 440.3,197.1 443.8,194.9 447.2,190.5 450.6,177.7 454.1,189.8 457.5,188.2 461.0,179.9 464.4,179.1 467.8,196.7 471.3,199.6 474.7,159.9 478.2,132.0 481.6,147.6 485.0,126.5 488.5,79.6 491.9,44.7 495.4,54.4 498.8,65.0 502.2,60.1 505.7,72.7 509.1,66.0 512.6,56.9 516.0,80.6 519.4,73.8 522.9,69.7 526.3,54.9 529.8,82.5 533.2,86.5 536.6,82.4 540.1,108.1 543.5,115.1 547.0,101.8 550.4,89.1 553.8,70.1 557.3,80.2 560.7,92.7 564.2,87.1 567.6,88.7 571.0,87.8 574.5,87.2 577.9,94.6 581.4,102.7 584.8,77.6 588.2,71.9 591.7,92.9 595.1,114.6 598.6,89.4 602.0,94.7 605.4,78.3 608.9,97.4 612.3,108.9 615.8,84.0 619.2,131.2 622.6,112.6 626.1,117.9 629.5,114.5 633.0,148.6 636.4,126.7 639.8,147.9 643.3,149.7 646.7,186.8 650.2,162.1 653.6,173.2 657.0,152.3 660.5,133.3 663.9,144.2 667.4,130.7 670.8,125.6 674.2,129.4 677.7,112.0 681.1,122.2 684.6,115.7 688.0,112.4 691.4,125.4 694.9,185.8 698.3,196.3 701.8,184.5 705.2,198.3 708.6,194.1 712.1,149.0 715.5,128.3 719.0,93.7 722.4,75.7 725.8,48.6 729.3,65.7 732.7,22.0 736.2,55.1 739.6,89.0 743.0,51.7 746.5,61.9 749.9,59.7 753.4,88.0 756.8,90.7 760.2,115.5 763.7,111.5 767.1,132.0 770.6,136.0 774.0,168.5 777.4,137.2 780.9,130.0 784.3,112.1 787.8,99.2 791.2,107.4 794.6,94.7 798.1,134.9 801.5,137.9 805.0,107.9 808.4,108.3 811.8,115.1 815.3,121.8 818.7,136.3 822.2,110.6 825.6,120.6 829.0,145.2 832.5,127.5 835.9,118.7 839.4,100.3 842.8,32.7 846.2,55.4 849.7,41.4 853.1,30.1 856.6,39.1 860.0,41.3" fill="none" stroke="#34d399" stroke-width="2"/></svg>
+<div class="muted" style="font-size:12px">One year of daily closes.</div></div>
+<section><h2>🏦 Professional lens</h2><p>Graded in the professional pool but outside its Top 50</p><p><span class="fgrade chip r" title="Profitability">Prof D</span> <span class="fgrade chip h" title="Revisions">Revi C+</span> <span class="fgrade chip b" title="Value">Valu B+</span> <span class="fgrade chip h" title="Safety">Safe C</span> <span class="fgrade chip r" title="Growth">Grow F</span></p><p>Piotroski F-score <b>5/9</b> · FCF yield <b>19.9%</b> · net debt/EBITDA <b>-1.4×</b> · avg EPS surprise (last 1) <b>+14.1%</b></p><p style='margin-top:10px'><b>Exit rules decided in advance (kill criteria):</b></p><ul class='kill'><li>Estimates: two straight negative EPS surprises, or a guidance cut at the next print — the professional exit signal.</li><li>Quality: Piotroski F-score slips below 3 (now 5/9).</li><li>Profitability: gross margin compresses for two straight fiscal years.</li><li>Price structure: a weekly close below the 52-week low of $72.39 — structure break, not noise.</li></ul><p class='muted'>Factor grades follow the professional composite style (profitability, revision momentum, value, safety, growth, momentum — percentile-ranked across the screened pool). Revisions use reported EPS-surprise history, the free proxy for analyst revision momentum.</p></section>
+<section><h2>🔬 Research verdict</h2><p><span class='chip h' style='font-size:15px'>HOLD</span> <span class='muted'>deep-researched 2026-10-25 · 🌐 Economics & Growth · Dip pool #169 · Pro pool #209 (D+)</span></p><p>GM's ICE engine is doing exactly what the thesis asks: Q3 2026 revenue of $50.02B and adj. EPS of $3.70 beat consensus, North American EBIT rose 43%, full-year FCF guidance was raised to $11.5–12.5B, and the board added a $20B buyback on top of a completed $6B program, with the share count already down to 849M. What caps it is that guidance was narrowed, not raised (EBIT midpoint unchanged at $15B), commodity costs are tracking to the ~$2B high end, and the market sold the print ~6% on slowing-sales concern — at ~5.7x guided EPS the value is obvious, but only three legs pass cleanly.</p><div class='tablewrap'><table><thead><tr><th>Rubric leg</th><th>Finding</th><th>Evidence</th></tr></thead><tbody><tr><td style='text-transform:capitalize'>catalyst</td><td><span class='chip sb'>pass</span></td><td>The $20B buyback executes from here, Q4/full-year print lands in January, and the all-new 2027 Silverado/Sierra launch cycle — GM's highest-profit franchise — begins within the window</td></tr><tr><td style='text-transform:capitalize'>quality</td><td><span class='chip sb'>pass</span></td><td>Q3 revenue +2.9% to $50.02B, adj. EPS $3.70 vs $3.63 consensus, adj. EBIT +21.6% with North America +43.4%, and FCF guidance raised ~$1.5B at the midpoint — execution intact, no guide cut</td></tr><tr><td style='text-transform:capitalize'>risk</td><td><span class='chip h'>mixed</span></td><td>Cost stack is building at the high end of every range — ~$2B commodity inflation (incl. DRAM), warranty at the high end of $1–1.5B, ~$1B of EV-pullback cash due in Q4 plus full-size pickup changeover costs; strong FCF keeps this from fail</td></tr><tr><td style='text-transform:capitalize'>sector</td><td><span class='chip h'>mixed</span></td><td>Autos sit downstream of map #8 consumer (Negative/High) and the tariff force: gross tariff costs of $2.5–3.5B are now tracking to the low end and NA pricing is a real offset, but high rates and slowing sales headlines keep the backdrop hostile</td></tr><tr><td style='text-transform:capitalize'>valuation</td><td><span class='chip sb'>pass</span></td><td>$75.92 is ~5.7x the narrowed FY26 adj. EPS guide midpoint of $13.25 and ~16% below the high, with a $20B buyback against that cash flow — cheap on any through-cycle framing</td></tr></tbody></table></div><p style='margin-top:10px'><b>Key risks:</b></p><ul><li>US auto demand slows into a 5% rate backdrop while commodity/DRAM costs stay at the high end, squeezing the NA truck margins that fund everything</li><li>Tariff refunds and payment timing flattered 2026 FCF (management concedes some upside does not repeat in 2027), so the cash guide may overstate run-rate</li></ul><p><b>What would change this verdict:</b> A Q4 print that raises (not just narrows) 2027 guidance with tariff costs contained would lift sector/risk and support BUY; a demand-driven EBIT guide cut would argue SELL despite the multiple.</p><p style='margin-top:10px'><b>Evidence — sources behind this card:</b></p><ul class='srcs'><li><a href='https://tradersagency.com/blog/gm-tops-q3-2026-estimates-narrows-full-year-ebit-guidance-and-approves-dollar20-billion-buyback' target='_blank' rel='noopener'>GM Tops Q3 2026 Estimates, Narrows Full-Year EBIT Guidance and Approves $20 Billion Buyback — Traders Agency</a> <span class='dom'>tradersagency.com</span></li><li><a href='https://www.quiverquant.com/news/General%20Motors%20($GM)%20Beats%20Q3%20Earnings%20Estimates,%20Announces%20%2420%20Billion%20Buyback' target='_blank' rel='noopener'>General Motors ($GM) Beats Q3 Earnings Estimates, Announces $20 Billion Buyback — Quiver Quantitative</a> <span class='dom'>quiverquant.com</span></li><li><a href='https://www.goodcarbadcar.net/gm-q3-2026-earnings-cash-outlook-profit-range/' target='_blank' rel='noopener'>GM Q3 2026 Earnings: Cash Outlook Up $1.5 Billion (tariff timing caveat) — GoodCarBadCar</a> <span class='dom'>goodcarbadcar.net</span></li><li><a href='https://teslanewswire.com/articles/gm-q3-2026-earnings-beat-shares-fall-20-billion-buyback-ev-sales-oct-20' target='_blank' rel='noopener'>GM Q3 2026 earnings: beat, $20B buyback, stock falls (guidance detail) — Tesla News Wire</a> <span class='dom'>teslanewswire.com</span></li></ul><p class='muted'>A structured research verdict from public sources, not a trade instruction.</p></section>
+<section><h2>Dig deeper</h2><p>
+<a href="https://finance.yahoo.com/quote/GM" target="_blank" rel="noopener">Yahoo Finance — GM</a> ·
+<a href="https://stockanalysis.com/stocks/gm/" target="_blank" rel="noopener">StockAnalysis — GM</a></p>
+<p class="muted">Research and education only — not investment advice.</p></section>
+</main></div></body></html>
